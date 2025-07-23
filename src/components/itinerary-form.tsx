@@ -12,19 +12,27 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft } from "lucide-react";
+import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState } from "react";
 import { useLanguage } from "@/context/language-context";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { Calendar } from "./ui/calendar";
+import { countries } from "@/lib/countries";
+import { DateRange } from "react-day-picker";
 
 const formSchema = z.object({
-  destination: z.string().min(2, { message: "Destination must be at least 2 characters." }),
-  travelDates: z.string().min(5, { message: "Please enter your travel dates." }),
+  destination: z.string({ required_error: "Please select a destination." }),
+  travelDates: z.object({
+      from: z.date(),
+      to: z.date(),
+  }, { required_error: "Please select your travel dates."}),
   company: z.string({ required_error: "Please select who you are traveling with." }),
   budget: z.string({ required_error: "Please select a budget." }),
   mood: z.string({ required_error: "Please select your current mood." }),
@@ -38,13 +46,13 @@ type ItineraryFormProps = {
 
 export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormProps) {
     const [step, setStep] = useState(1);
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       destination: "",
-      travelDates: "",
+      travelDates: undefined,
       company: "",
       budget: "",
       mood: "",
@@ -55,7 +63,11 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
   const watchedFields = useWatch({ control: form.control });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    onGenerate(values);
+    const formattedData = {
+        ...values,
+        travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`
+    };
+    onGenerate(formattedData);
   }
 
     const nextStep = () => setStep((s) => s + 1);
@@ -82,40 +94,82 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <CardContent>
               {step === 1 && (
-                  <>
+                  <div className="space-y-4">
                       <FormField
                         control={form.control}
                         name="destination"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>{t('form_destination_label')}</FormLabel>
-                            <div className="relative">
-                              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                              <FormControl>
-                                <Input placeholder={t('form_destination_placeholder')} {...field} className="pl-10" />
-                              </FormControl>
-                            </div>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="travelDates"
-                        render={({ field }) => (
-                          <FormItem className="mt-4">
-                            <FormLabel>{t('form_dates_label')}</FormLabel>
                              <div className="relative">
-                              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                              <FormControl>
-                                <Input placeholder={t('form_dates_placeholder')} {...field} className="pl-10"/>
-                              </FormControl>
+                               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <FormControl>
+                                    <SelectTrigger className="pl-10">
+                                        <SelectValue placeholder={t('form_destination_placeholder_select')} />
+                                    </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {countries[language].map((country) => (
+                                            <SelectItem key={country.value} value={country.value}>
+                                                {country.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </div>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                  </>
+                       <FormField
+                          control={form.control}
+                          name="travelDates"
+                          render={({ field }) => (
+                            <FormItem className="flex flex-col">
+                              <FormLabel>{t('form_dates_label')}</FormLabel>
+                              <Popover>
+                                <PopoverTrigger asChild>
+                                  <FormControl>
+                                    <Button
+                                      variant={"outline"}
+                                      className={cn(
+                                        "pl-3 text-left font-normal",
+                                        !field.value && "text-muted-foreground"
+                                      )}
+                                    >
+                                      {field.value?.from ? (
+                                        field.value.to ? (
+                                          <>
+                                            {format(field.value.from, "LLL dd, y")} -{" "}
+                                            {format(field.value.to, "LLL dd, y")}
+                                          </>
+                                        ) : (
+                                          format(field.value.from, "LLL dd, y")
+                                        )
+                                      ) : (
+                                        <span>{t('form_dates_placeholder_select')}</span>
+                                      )}
+                                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                    </Button>
+                                  </FormControl>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="start">
+                                  <Calendar
+                                    initialFocus
+                                    mode="range"
+                                    defaultMonth={field.value?.from}
+                                    selected={field.value as DateRange}
+                                    onSelect={field.onChange}
+                                    numberOfMonths={2}
+                                  />
+                                </PopoverContent>
+                              </Popover>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                  </div>
               )}
               {step === 2 && (
                    <FormField
