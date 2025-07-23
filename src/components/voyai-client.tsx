@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
 import { Globe, Languages } from 'lucide-react';
@@ -17,6 +17,7 @@ function VoyaiApp() {
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
   const { setLanguage, t } = useLanguage();
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const handleGenerate = async (data: GeneratePersonalizedItineraryInput) => {
     setIsLoading(true);
@@ -34,6 +35,9 @@ function VoyaiApp() {
       });
     } else if (result.itinerary) {
       setItinerary(result.itinerary);
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, 100)
     }
     
     setIsLoading(false);
@@ -85,7 +89,7 @@ function VoyaiApp() {
             <div className="lg:col-span-4 sticky top-20">
               <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
             </div>
-            <div className="lg:col-span-8">
+            <div ref={resultsRef} className="lg:col-span-8">
               <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
             </div>
           </div>
