@@ -92,8 +92,8 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
         </CardDescription>
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <CardContent>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0">
+          <CardContent className="space-y-6">
               {step === 1 && (
                   <div className="space-y-4">
                       <FormField
