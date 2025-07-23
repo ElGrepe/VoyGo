@@ -10,6 +10,7 @@ const itinerarySchema = z.object({
   travelDates: z.string().min(1, 'Travel dates are required.'),
   budget: z.string().min(1, 'Budget is required.'),
   preferences: z.string().min(1, 'Preferences are required.'),
+  mood: z.string().optional(),
 });
 
 export async function handleGenerateItinerary(data: GeneratePersonalizedItineraryInput) {
