@@ -18,6 +18,7 @@ import { Spinner } from './ui/spinner';
 import { handleAdaptItinerary } from '@/app/actions';
 import type { ItineraryDay } from '@/lib/types';
 import { Sparkles, Wand2 } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 type AdaptItineraryDialogProps = {
   day: ItineraryDay;
@@ -29,6 +30,7 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
   const [result, setResult] = useState<{ adaptedItinerary: string, reason: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   const currentItinerary = `
     Title: ${day.title}
@@ -39,7 +41,7 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
 
   const handleAdapt = async () => {
     if (!weather) {
-      setError("Please select a weather condition.");
+      setError(t('adapt_weather_error'));
       return;
     }
     setIsLoading(true);
@@ -77,30 +79,30 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
       <DialogTrigger asChild>
         <Button variant="outline">
           <Wand2 className="mr-2 h-4 w-4" />
-          Adapt this day
+          {t('adapt_button')}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="font-headline">Adapt Your Day</DialogTitle>
+          <DialogTitle className="font-headline">{t('adapt_title')}</DialogTitle>
           <DialogDescription>
-            Unexpected changes? Let's find an alternative for Day {day.day}.
+            {t('adapt_description_1')} {day.day}.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="weather" className="text-right">
-              Weather
+              {t('adapt_weather_label')}
             </Label>
             <Select onValueChange={setWeather} value={weather}>
               <SelectTrigger id="weather" className="col-span-3">
-                <SelectValue placeholder="Select current weather" />
+                <SelectValue placeholder={t('adapt_weather_placeholder')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Rainy">Rainy</SelectItem>
-                <SelectItem value="Sunny">Sunny</SelectItem>
-                <SelectItem value="Cold">Cold</SelectItem>
-                <SelectItem value="Hot">Hot</SelectItem>
+                <SelectItem value="Rainy">{t('adapt_weather_rainy')}</SelectItem>
+                <SelectItem value="Sunny">{t('adapt_weather_sunny')}</SelectItem>
+                <SelectItem value="Cold">{t('adapt_weather_cold')}</SelectItem>
+                <SelectItem value="Hot">{t('adapt_weather_hot')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -112,17 +114,17 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
         {result && (
           <Alert>
              <Sparkles className="h-4 w-4" />
-            <AlertTitle className="font-headline">New Suggestion!</AlertTitle>
+            <AlertTitle className="font-headline">{t('adapt_result_title')}</AlertTitle>
             <AlertDescription className="space-y-2">
-              <p><strong>Reason:</strong> {result.reason}</p>
-              <p><strong>New Plan:</strong> {result.adaptedItinerary}</p>
+              <p><strong>{t('adapt_result_reason')}:</strong> {result.reason}</p>
+              <p><strong>{t('adapt_result_new_plan')}:</strong> {result.adaptedItinerary}</p>
             </AlertDescription>
           </Alert>
         )}
 
         <DialogFooter>
           <Button onClick={handleAdapt} disabled={isLoading || !weather}>
-            {isLoading ? 'Adapting...' : 'Get Suggestion'}
+            {isLoading ? t('adapt_adapting_button') : t('adapt_get_suggestion_button')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -9,12 +9,14 @@ import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
+import { LanguageProvider, useLanguage } from "@/context/language-context";
 
-export default function VoyaiClient() {
+function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
+  const { setLanguage, t } = useLanguage();
 
   const handleGenerate = async (data: GeneratePersonalizedItineraryInput) => {
     setIsLoading(true);
@@ -27,7 +29,7 @@ export default function VoyaiClient() {
       setError(result.error);
       toast({
         variant: "destructive",
-        title: "Error",
+        title: t('error_title'),
         description: result.error,
       });
     } else if (result.itinerary) {
@@ -54,8 +56,8 @@ export default function VoyaiClient() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>English</DropdownMenuItem>
-                <DropdownMenuItem>Español</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage('es')}>Español</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -67,10 +69,10 @@ export default function VoyaiClient() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
               <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none font-headline">
-                Your Personal AI Travel Agent
+                {t('hero_title')}
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                Tell us your dream trip, and we'll handle the rest. Flights, hotels, and a personalized itinerary, all in one place.
+                {t('hero_subtitle')}
               </p>
             </div>
           </div>
@@ -91,10 +93,18 @@ export default function VoyaiClient() {
       <footer className="py-6 md:px-8 md:py-0 bg-card mt-12">
         <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            Built by VoyAI. Your AI-powered travel partner.
+            {t('footer_text')}
           </p>
         </div>
       </footer>
     </div>
   );
+}
+
+export default function VoyaiClient() {
+  return (
+    <LanguageProvider>
+      <VoyaiApp />
+    </LanguageProvider>
+  )
 }

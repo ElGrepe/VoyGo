@@ -8,6 +8,7 @@ import { AlertTriangle, Info, Plane, Hotel, Car } from 'lucide-react';
 import type { GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import type { ItineraryDay } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { useLanguage } from '@/context/language-context';
 
 type ItineraryDisplayProps = {
   itinerary: GeneratePersonalizedItineraryOutput | null;
@@ -16,6 +17,8 @@ type ItineraryDisplayProps = {
 };
 
 export default function ItineraryDisplay({ itinerary, isLoading, error }: ItineraryDisplayProps) {
+  const { t } = useLanguage();
+
   if (isLoading) {
     return <LoadingSkeleton />;
   }
@@ -24,7 +27,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
     return (
       <Alert variant="destructive">
         <AlertTriangle className="h-4 w-4" />
-        <AlertTitle>Error</AlertTitle>
+        <AlertTitle>{t('error_title')}</AlertTitle>
         <AlertDescription>{error}</AlertDescription>
       </Alert>
     );
@@ -34,8 +37,8 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
     return (
        <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-xl">
         <Info className="h-12 w-12 text-muted-foreground mb-4" />
-        <h3 className="text-xl font-semibold mb-2 font-headline">Your Itinerary Awaits</h3>
-        <p className="text-muted-foreground">Fill out the form to generate your personalized travel plan.</p>
+        <h3 className="text-xl font-semibold mb-2 font-headline">{t('itinerary_awaits_title')}</h3>
+        <p className="text-muted-foreground">{t('itinerary_awaits_subtitle')}</p>
       </div>
     );
   }
@@ -45,7 +48,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold font-headline mb-4">Your Personalized Trip</h2>
+        <h2 className="text-3xl font-bold font-headline mb-4">{t('your_trip_title')}</h2>
         <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
           {dailyItinerary.map((day: ItineraryDay, index: number) => (
             <DayCard key={index} day={day} index={index} />
@@ -54,9 +57,9 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
       </div>
 
       <div className="space-y-6">
-        <SuggestionSection title="Flight Suggestions" icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
-        <SuggestionSection title="Hotel Suggestions" icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
-        <SuggestionSection title="Car Rental Suggestions" icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
+        <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
+        <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
+        <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
       </div>
     </div>
   );

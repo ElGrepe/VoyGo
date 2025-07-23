@@ -20,6 +20,7 @@ import { Calendar, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft } f
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState } from "react";
+import { useLanguage } from "@/context/language-context";
 
 const formSchema = z.object({
   destination: z.string().min(2, { message: "Destination must be at least 2 characters." }),
@@ -37,6 +38,7 @@ type ItineraryFormProps = {
 
 export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormProps) {
     const [step, setStep] = useState(1);
+    const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -67,13 +69,13 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Create Your Trip</CardTitle>
+        <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
         <CardDescription>
-            {step === 1 && "Where are you dreaming of going?"}
-            {step === 2 && "Who are you traveling with?"}
-            {step === 3 && "What's your travel style?"}
-            {step === 4 && "How are you feeling today?"}
-            {step === 5 && "Any specific interests?"}
+            {step === 1 && t('form_step1_desc')}
+            {step === 2 && t('form_step2_desc')}
+            {step === 3 && t('form_step3_desc')}
+            {step === 4 && t('form_step4_desc')}
+            {step === 5 && t('form_step5_desc')}
         </CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -86,11 +88,11 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                         name="destination"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Destination</FormLabel>
+                            <FormLabel>{t('form_destination_label')}</FormLabel>
                             <div className="relative">
                               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                               <FormControl>
-                                <Input placeholder="e.g., Tokyo, Japan" {...field} className="pl-10" />
+                                <Input placeholder={t('form_destination_placeholder')} {...field} className="pl-10" />
                               </FormControl>
                             </div>
                             <FormMessage />
@@ -102,11 +104,11 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                         name="travelDates"
                         render={({ field }) => (
                           <FormItem className="mt-4">
-                            <FormLabel>Travel Dates</FormLabel>
+                            <FormLabel>{t('form_dates_label')}</FormLabel>
                              <div className="relative">
                               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                               <FormControl>
-                                <Input placeholder="e.g., October 10-15, 2024" {...field} className="pl-10"/>
+                                <Input placeholder={t('form_dates_placeholder')} {...field} className="pl-10"/>
                               </FormControl>
                             </div>
                             <FormMessage />
@@ -121,20 +123,20 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     name="company"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Traveling with</FormLabel>
+                        <FormLabel>{t('form_company_label')}</FormLabel>
                         <div className="relative">
                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger className="pl-10">
-                                <SelectValue placeholder="Select who you're traveling with" />
+                                <SelectValue placeholder={t('form_company_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="Solo">Solo</SelectItem>
-                              <SelectItem value="Couple">Couple</SelectItem>
-                              <SelectItem value="Family">Family</SelectItem>
-                              <SelectItem value="Friends">Friends</SelectItem>
+                              <SelectItem value="Solo">{t('form_company_solo')}</SelectItem>
+                              <SelectItem value="Couple">{t('form_company_couple')}</SelectItem>
+                              <SelectItem value="Family">{t('form_company_family')}</SelectItem>
+                              <SelectItem value="Friends">{t('form_company_friends')}</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -149,19 +151,19 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     name="budget"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Budget Level</FormLabel>
+                        <FormLabel>{t('form_budget_label')}</FormLabel>
                         <div className="relative">
                            <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger className="pl-10">
-                                <SelectValue placeholder="Select your budget" />
+                                <SelectValue placeholder={t('form_budget_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="Budget-Friendly">Budget-Friendly</SelectItem>
-                              <SelectItem value="Mid-Range">Mid-Range</SelectItem>
-                              <SelectItem value="Luxury">Luxury</SelectItem>
+                              <SelectItem value="Budget-Friendly">{t('form_budget_friendly')}</SelectItem>
+                              <SelectItem value="Mid-Range">{t('form_budget_mid')}</SelectItem>
+                              <SelectItem value="Luxury">{t('form_budget_luxury')}</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -176,20 +178,20 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     name="mood"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>How are you feeling today?</FormLabel>
+                        <FormLabel>{t('form_mood_label')}</FormLabel>
                         <div className="relative">
                            <Smile className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger className="pl-10">
-                                <SelectValue placeholder="Select your mood" />
+                                <SelectValue placeholder={t('form_mood_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="Adventurous">Adventurous</SelectItem>
-                              <SelectItem value="Relaxed">Relaxed</SelectItem>
-                              <SelectItem value="Romantic">Romantic</SelectItem>
-                              <SelectItem value="Spontaneous">Spontaneous</SelectItem>
+                              <SelectItem value="Adventurous">{t('form_mood_adventurous')}</SelectItem>
+                              <SelectItem value="Relaxed">{t('form_mood_relaxed')}</SelectItem>
+                              <SelectItem value="Romantic">{t('form_mood_romantic')}</SelectItem>
+                              <SelectItem value="Spontaneous">{t('form_mood_spontaneous')}</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -204,12 +206,12 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     name="preferences"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Preferences & Interests</FormLabel>
+                        <FormLabel>{t('form_prefs_label')}</FormLabel>
                          <div className="relative">
                           <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <FormControl>
                             <Textarea
-                              placeholder="e.g., I love anime, street food, and prefer not to walk too much. Interested in technology and temples."
+                              placeholder={t('form_prefs_placeholder')}
                               className="resize-none pl-10"
                               {...field}
                             />
@@ -225,7 +227,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
              {step > 1 && (
                 <Button variant="outline" type="button" onClick={prevStep} disabled={isLoading}>
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back
+                    {t('form_back_button')}
                 </Button>
             )}
             {step < 5 && (
@@ -235,7 +237,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     (step === 3 && !isStep3Valid) ||
                     (step === 4 && !isStep4Valid)
                  }>
-                    Next
+                    {t('form_next_button')}
                  </Button>
             )}
             {step === 5 && (
@@ -243,12 +245,12 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                   {isLoading ? (
                     <>
                       <Spinner className="mr-2 h-4 w-4" />
-                      Generating...
+                      {t('form_generating_button')}
                     </>
                   ) : (
                     <>
                       <Plane className="mr-2 h-4 w-4" />
-                      Generate My Trip
+                      {t('form_generate_button')}
                     </>
                   )}
                 </Button>

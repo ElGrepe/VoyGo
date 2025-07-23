@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles } from 'lucide-react';
 import type { ItineraryDay } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
+import { useLanguage } from '@/context/language-context';
 
 type DayCardProps = {
   day: ItineraryDay;
@@ -18,6 +19,7 @@ type Feedback = 'up' | 'down' | null;
 
 export default function DayCard({ day, index }: DayCardProps) {
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const { t } = useLanguage();
 
   const renderSection = (title: string, items: string[], icon: React.ReactNode) => {
     if (items.length === 0) return null;
@@ -41,19 +43,19 @@ export default function DayCard({ day, index }: DayCardProps) {
       <Card className="mb-4 shadow-md transition-shadow hover:shadow-xl">
         <AccordionTrigger className="p-6 text-lg font-headline hover:no-underline">
           <div className="flex items-center gap-4">
-             <Badge variant="outline" className="text-primary border-primary">{`Day ${day.day}`}</Badge>
+             <Badge variant="outline" className="text-primary border-primary">{t('day_badge')} {day.day}</Badge>
             <span>{day.title}</span>
           </div>
         </AccordionTrigger>
         <AccordionContent>
           <CardContent className="pt-0 space-y-6">
-            {renderSection('Activities', day.activities, <Activity className="h-5 w-5 text-primary" />)}
-            {renderSection('Food & Restaurants', day.food, <Utensils className="h-5 w-5 text-primary" />)}
-            {renderSection('Transportation', day.transport, <Train className="h-5 w-5 text-primary" />)}
+            {renderSection(t('activities_title'), day.activities, <Activity className="h-5 w-5 text-primary" />)}
+            {renderSection(t('food_title'), day.food, <Utensils className="h-5 w-5 text-primary" />)}
+            {renderSection(t('transport_title'), day.transport, <Train className="h-5 w-5 text-primary" />)}
           </CardContent>
           <CardFooter className="flex justify-between items-center bg-muted/50 p-4 rounded-b-lg">
             <div>
-              <p className="text-sm font-semibold text-muted-foreground">Was this day helpful?</p>
+              <p className="text-sm font-semibold text-muted-foreground">{t('feedback_prompt')}</p>
               <div className="flex gap-2 mt-1">
                  <Button variant={feedback === 'up' ? 'default' : 'outline'} size="sm" onClick={() => setFeedback('up')}>
                   <ThumbsUp className="h-4 w-4" />
