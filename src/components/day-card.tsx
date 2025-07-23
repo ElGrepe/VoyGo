@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from 'react';
+import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles } from 'lucide-react';
+import type { ItineraryDay } from "@/lib/parser";
+import AdaptItineraryDialog from './adapt-itinerary-dialog';
+
+type DayCardProps = {
+  day: ItineraryDay;
+  index: number;
+};
+
+type Feedback = 'up' | 'down' | null;
+
+export default function DayCard({ day, index }: DayCardProps) {
+  const [feedback, setFeedback] = useState<Feedback>(null);
+
+  const renderSection = (title: string, items: string[], icon: React.ReactNode) => {
+    if (items.length === 0) return null;
+    return (
+      <div>
+        <h4 className="font-semibold text-lg mb-2 flex items-center">
+          {icon}
+          <span className="ml-2">{title}</span>
+        </h4>
+        <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+          {items.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+
+  return (
+    <AccordionItem value={`item-${index}`} className="border-b-0">
+      <Card className="mb-4 shadow-md transition-shadow hover:shadow-xl">
+        <AccordionTrigger className="p-6 text-lg font-headline hover:no-underline">
+          <div className="flex items-center gap-4">
+             <Badge variant="outline" className="text-primary border-primary">{`Day ${day.day}`}</Badge>
+            <span>{day.title}</span>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent>
+          <CardContent className="pt-0 space-y-6">
+            {renderSection('Activities', day.activities, <Activity className="h-5 w-5 text-primary" />)}
+            {renderSection('Food & Restaurants', day.food, <Utensils className="h-5 w-5 text-primary" />)}
+            {renderSection('Transportation', day.transport, <Train className="h-5 w-5 text-primary" />)}
+          </CardContent>
+          <CardFooter className="flex justify-between items-center bg-muted/50 p-4 rounded-b-lg">
+            <div>
+              <p className="text-sm font-semibold text-muted-foreground">Was this day helpful?</p>
+              <div className="flex gap-2 mt-1">
+                 <Button variant={feedback === 'up' ? 'default' : 'outline'} size="sm" onClick={() => setFeedback('up')}>
+                  <ThumbsUp className="h-4 w-4" />
+                </Button>
+                 <Button variant={feedback === 'down' ? 'destructive' : 'outline'} size="sm" onClick={() => setFeedback('down')}>
+                  <ThumbsDown className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+            <AdaptItineraryDialog day={day} />
+          </CardFooter>
+        </AccordionContent>
+      </Card>
+    </AccordionItem>
+  );
+}
