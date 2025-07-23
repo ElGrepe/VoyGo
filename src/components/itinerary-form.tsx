@@ -15,12 +15,13 @@ import {
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft } from "lucide-react";
+import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Check, ChevronsUpDown } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState } from "react";
 import { useLanguage } from "@/context/language-context";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "./ui/command";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Calendar } from "./ui/calendar";
@@ -99,25 +100,56 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                         control={form.control}
                         name="destination"
                         render={({ field }) => (
-                          <FormItem>
+                          <FormItem className="flex flex-col">
                             <FormLabel>{t('form_destination_label')}</FormLabel>
-                             <div className="relative">
-                               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                    <FormControl>
-                                    <SelectTrigger className="pl-10">
-                                        <SelectValue placeholder={t('form_destination_placeholder_select')} />
-                                    </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                        {countries[language].map((country) => (
-                                            <SelectItem key={country.value} value={country.value}>
-                                                {country.label}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <FormControl>
+                                  <Button
+                                    variant="outline"
+                                    role="combobox"
+                                    className={cn(
+                                      "w-full justify-between",
+                                      !field.value && "text-muted-foreground"
+                                    )}
+                                  >
+                                    {field.value
+                                      ? countries[language].find(
+                                          (country) => country.value === field.value
+                                        )?.label
+                                      : t('form_destination_placeholder_select')}
+                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                  </Button>
+                                </FormControl>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                                <Command>
+                                  <CommandInput placeholder={t('form_destination_placeholder_search')} />
+                                  <CommandEmpty>{t('form_destination_no_results')}</CommandEmpty>
+                                  <CommandGroup>
+                                    {countries[language].map((country) => (
+                                      <CommandItem
+                                        value={country.label}
+                                        key={country.value}
+                                        onSelect={() => {
+                                          form.setValue("destination", country.value)
+                                        }}
+                                      >
+                                        <Check
+                                          className={cn(
+                                            "mr-2 h-4 w-4",
+                                            country.value === field.value
+                                              ? "opacity-100"
+                                              : "opacity-0"
+                                          )}
+                                        />
+                                        {country.label}
+                                      </CommandItem>
+                                    ))}
+                                  </CommandGroup>
+                                </Command>
+                              </PopoverContent>
+                            </Popover>
                             <FormMessage />
                           </FormItem>
                         )}
