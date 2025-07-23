@@ -4,12 +4,12 @@ import { useState } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
 import { Globe } from 'lucide-react';
-import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
+import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 
 export default function VoyaiClient() {
-  const [itinerary, setItinerary] = useState<string | null>(null);
+  const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();

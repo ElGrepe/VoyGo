@@ -27,10 +27,37 @@ export type GeneratePersonalizedItineraryInput = z.infer<
   typeof GeneratePersonalizedItineraryInputSchema
 >;
 
+const ItineraryDaySchema = z.object({
+    day: z.number().describe("The day number of the itinerary."),
+    title: z.string().describe("A creative and catchy title for the day's plan."),
+    activities: z.array(z.string()).describe("A list of activities for the day."),
+    food: z.array(z.string()).describe("A list of food and restaurant recommendations for the day."),
+    transport: z.array(z.string()).describe("A list of transportation suggestions for the day.")
+});
+
+const FlightSuggestionSchema = z.object({
+    airline: z.string().describe("The name of the airline."),
+    price: z.string().describe("The estimated price of the flight."),
+    details: z.string().describe("Additional details like flight duration or number of stops.")
+});
+
+const HotelSuggestionSchema = z.object({
+    name: z.string().describe("The name of the hotel or accommodation."),
+    price: z.string().describe("The estimated price per night."),
+    type: z.string().describe("The type of accommodation (e.g., Hotel, Airbnb, Hostel).")
+});
+
+const CarRentalSuggestionSchema = z.object({
+    company: z.string().describe("The name of the car rental company."),
+    price: z.string().describe("The estimated price per day."),
+    type: z.string().describe("The type of car suggested.")
+});
+
 const GeneratePersonalizedItineraryOutputSchema = z.object({
-  itinerary: z
-    .string()
-    .describe('The generated personalized day-by-day travel itinerary. It must include suggestions for flights, hotels and car rentals.'),
+  dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
+  flightSuggestions: z.array(FlightSuggestionSchema).describe("A list of up to 3 flight suggestions."),
+  hotelSuggestions: z.array(HotelSuggestionSchema).describe("A list of up to 3 hotel or accommodation suggestions."),
+  carRentalSuggestions: z.array(CarRentalSuggestionSchema).describe("A list of up to 3 car rental suggestions.")
 });
 export type GeneratePersonalizedItineraryOutput = z.infer<
   typeof GeneratePersonalizedItineraryOutputSchema
@@ -48,7 +75,9 @@ const prompt = ai.definePrompt({
   output: {schema: GeneratePersonalizedItineraryOutputSchema},
   prompt: `You are an expert travel agent specializing in creating personalized travel itineraries.
 
-You will use the following information to generate a detailed day-by-day travel itinerary for the user. The itinerary should include specific activities, restaurant recommendations, and transportation suggestions. At the end, you must provide a section with suggestions for flights, hotels, and car rentals.
+You will use the following information to generate a detailed day-by-day travel itinerary for the user. Each day should have a clear title, a list of activities, restaurant recommendations, and transportation suggestions.
+
+After the daily itinerary, you MUST provide a list of exactly 3 suggestions for flights, 3 for hotels, and 3 for car rentals based on the user's request.
 
 Destination: {{{destination}}}
 Travel Dates: {{{travelDates}}}
@@ -57,7 +86,7 @@ Traveling With: {{{company}}}
 User's Current Mood: {{{mood}}}
 Preferences: {{{preferences}}}
 
-Please format the itinerary in a readable and well-organized manner. Each day should have a clear title, a list of activities with times, restaurant suggestions with cuisine, and transportation suggestions.
+Please format the response strictly according to the output schema.
 `,
 });
 

@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles } from 'lucide-react';
-import type { ItineraryDay } from "@/lib/parser";
+import type { ItineraryDay } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
 
 type DayCardProps = {

@@ -16,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Spinner } from './ui/spinner';
 import { handleAdaptItinerary } from '@/app/actions';
-import type { ItineraryDay } from '@/lib/parser';
+import type { ItineraryDay } from '@/lib/types';
 import { Sparkles, Wand2 } from 'lucide-react';
 
 type AdaptItineraryDialogProps = {
