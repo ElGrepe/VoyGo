@@ -15,7 +15,7 @@ import {
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft } from "lucide-react";
+import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState } from "react";
@@ -25,10 +25,11 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Calendar } from "./ui/calendar";
 import { DateRange } from "react-day-picker";
-import { Input } from "./ui/input";
+import { countries, Country } from "@/lib/countries";
 
 const formSchema = z.object({
-  destination: z.string({ required_error: "Please enter a destination." }).min(2, "Please enter a valid destination."),
+  country: z.string({ required_error: "Please select a country." }),
+  city: z.string({ required_error: "Please select a city." }),
   travelDates: z.object({
       from: z.date({ required_error: "A start date is required."}),
       to: z.date({ required_error: "An end date is required."}),
@@ -52,11 +53,13 @@ type ItineraryFormProps = {
 export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormProps) {
     const [step, setStep] = useState(1);
     const { t } = useLanguage();
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
 
   const form = useForm<ItineraryFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      destination: "",
+      country: "",
+      city: "",
       travelDates: undefined,
       company: "",
       budget: "",
@@ -68,17 +71,26 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
   const watchedFields = useWatch({ control: form.control });
 
   function onSubmit(values: ItineraryFormValues) {
+    const destination = `${values.city}, ${values.country}`;
     const formattedData = {
         ...values,
+        destination,
         travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`
     };
     onGenerate(formattedData);
   }
 
+    const handleCountryChange = (countryName: string) => {
+        const country = countries.find(c => c.name === countryName) || null;
+        setSelectedCountry(country);
+        form.setValue("country", countryName);
+        form.setValue("city", ""); // Reset city when country changes
+    }
+
     const nextStep = () => setStep((s) => s + 1);
     const prevStep = () => setStep((s) => s - 1);
 
-    const isStep1Valid = watchedFields.destination && watchedFields.travelDates?.from && watchedFields.travelDates?.to;
+    const isStep1Valid = watchedFields.country && watchedFields.city && watchedFields.travelDates?.from && watchedFields.travelDates?.to;
     const isStep2Valid = isStep1Valid && watchedFields.company;
     const isStep3Valid = isStep2Valid && watchedFields.budget;
     const isStep4Valid = isStep3Valid && watchedFields.mood;
@@ -101,21 +113,58 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
               {step === 1 && (
                   <div className="space-y-4">
                       <FormField
-                        control={form.control}
-                        name="destination"
-                        render={({ field }) => (
-                           <FormItem>
-                            <FormLabel>{t('form_destination_label')}</FormLabel>
-                             <div className="relative">
-                               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                              <FormControl>
-                                <Input placeholder={t('form_destination_placeholder_search')} className="pl-10" {...field} />
-                              </FormControl>
-                            </div>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                          control={form.control}
+                          name="country"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>{t('form_destination_label')}</FormLabel>
+                              <div className="relative">
+                                <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Select onValueChange={handleCountryChange} defaultValue={field.value}>
+                                    <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                            <SelectValue placeholder="Select a country" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {countries.map(country => (
+                                            <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                              </div>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      {selectedCountry && (
+                           <FormField
+                            control={form.control}
+                            name="city"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>City</FormLabel>
+                                <div className="relative">
+                                    <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                        <SelectValue placeholder="Select a city" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {selectedCountry.cities.map(city => (
+                                            <SelectItem key={city} value={city}>{city}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                </div>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                      )}
+
                        <FormField
                           control={form.control}
                           name="travelDates"
