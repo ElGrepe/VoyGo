@@ -32,6 +32,8 @@ export type GeneratePersonalizedItineraryInput = z.infer<
 
 const ItineraryDaySchema = z.object({
     day: z.number().describe("The day number of the itinerary."),
+    date: z.string().describe("The specific date for this day of the itinerary, derived from the user's travel dates."),
+    weather: z.string().describe("The predicted weather for this day (e.g., Sunny, 25°C)."),
     title: z.string().describe("A creative and catchy title for the day's plan."),
     activities: z.array(z.string()).describe("A list of activities for the day."),
     food: z.array(z.string()).describe("A list of food and restaurant recommendations for the day."),
@@ -84,6 +86,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert travel agent specializing in creating personalized travel itineraries.
 
 You will use the following information to generate a detailed day-by-day travel itinerary for the user. Each day should have a clear title, a list of activities, restaurant recommendations, and transportation suggestions.
+For each day, you must provide the specific date based on the user's travel dates, and also a predicted weather for that day and location.
 
 Destination: {{{destination}}}
 Travel Dates: {{{travelDates}}}
@@ -93,7 +96,7 @@ User's Current Mood: {{{mood}}}
 Preferences: {{{preferences}}}
 Language: {{{language}}}
 
-IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, etc.) in the requested language: {{{language}}}.
+IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, date, weather, etc.) in the requested language: {{{language}}}.
 
 Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals. Do not include an imageUrl.
 Please format the response strictly according to the output schema.

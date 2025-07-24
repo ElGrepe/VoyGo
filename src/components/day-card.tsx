@@ -6,7 +6,7 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles } from 'lucide-react';
+import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays, CloudSun } from 'lucide-react';
 import type { ItineraryDay } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
 import { useLanguage } from '@/context/language-context';
@@ -64,10 +64,22 @@ export default function DayCard({ day, index }: DayCardProps) {
                   />
               </div>
           )}
-          <CardContent className="pt-0 space-y-6">
-            {renderSection(t('activities_title'), day.activities, <Activity className="h-5 w-5 text-primary" />)}
-            {renderSection(t('food_title'), day.food, <Utensils className="h-5 w-5 text-primary" />)}
-            {renderSection(t('transport_title'), day.transport, <Train className="h-5 w-5 text-primary" />)}
+           <CardContent className="pt-0">
+            <div className="flex justify-between items-center mb-4 text-sm text-muted-foreground border-b pb-2">
+                <div className="flex items-center gap-2">
+                    <CalendarDays className="h-4 w-4" />
+                    <span>{day.date}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <CloudSun className="h-4 w-4" />
+                    <span>{day.weather}</span>
+                </div>
+            </div>
+            <div className="space-y-6">
+                {renderSection(t('activities_title'), day.activities, <Activity className="h-5 w-5 text-primary" />)}
+                {renderSection(t('food_title'), day.food, <Utensils className="h-5 w-5 text-primary" />)}
+                {renderSection(t('transport_title'), day.transport, <Train className="h-5 w-5 text-primary" />)}
+            </div>
           </CardContent>
           <CardFooter className="flex justify-between items-center bg-muted/50 p-4 rounded-b-lg">
             <div>
