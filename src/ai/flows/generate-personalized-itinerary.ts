@@ -93,7 +93,7 @@ User's Current Mood: {{{mood}}}
 Preferences: {{{preferences}}}
 Language: {{{language}}}
 
-IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, etc.) in the requested language.
+IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, etc.) in the requested language: {{{language}}}.
 
 Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals. Do not include an imageUrl.
 Please format the response strictly according to the output schema.
