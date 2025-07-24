@@ -94,8 +94,7 @@ const getPlaceDetailsTool = ai.defineTool(
         name: 'getPlaceDetails',
         description: 'Get details for a place, such as user ratings and location coordinates. Use this for any recommended point of interest, like a restaurant, museum, or park.',
         inputSchema: z.object({ 
-            placeName: z.string().describe("The name of the place to look up."),
-            destination: z.string().describe("The overall travel destination, e.g., 'Paris, France'. Used to disambiguate places.")
+            placeName: z.string().describe("The name of the place to look up. Be as specific as possible."),
         }),
         outputSchema: z.object({
             rating: z.number().optional(),
@@ -106,7 +105,9 @@ const getPlaceDetailsTool = ai.defineTool(
         }),
     },
     async (input) => {
-        const details = await getPlaceDetails(input.placeName, input.destination);
+        // The destination is passed in the context of the prompt, so we can retrieve it here.
+        const context = ai.getFlowState().input as GeneratePersonalizedItineraryInput;
+        const details = await getPlaceDetails(input.placeName, context.destination);
         if (details) {
             return { rating: details.rating, location: details.location };
         }
@@ -141,7 +142,7 @@ Generate a day-by-day itinerary. For each day, you MUST provide:
 4.  **A list of activity recommendations:**
     -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
     -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
-    -   **USE THE TOOL!** For each place you recommend, use the \`getPlaceDetails\` tool to fetch its rating and location, and include it in your response.
+    -   **USE THE TOOL!** For each place you recommend, use the \`getPlaceDetails\` tool to fetch its rating and location. Pass a specific place name to the tool (e.g., "Louvre Museum").
 5.  **A list of food/restaurant recommendations:**
     -   Suggest specific restaurant names or unique local dishes to try.
     -   For EACH restaurant, provide a short description.
@@ -151,7 +152,7 @@ Generate a day-by-day itinerary. For each day, you MUST provide:
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **USE THE TOOL for all places, activities, and restaurants to get their rating and location.** Pass the user's overall destination to the tool to help with location accuracy.
+-   **USE THE TOOL for all places, activities, and restaurants to get their rating and location.**
 -   **STRICTLY ADHERE to the output schema.**
 -   **You MUST generate the entire response (titles, activities, food, transport, date, weather, etc.) in the requested language: {{{language}}}.**
 
@@ -186,3 +187,5 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     };
   }
 );
+
+    
