@@ -4,23 +4,9 @@
 import { adaptItinerary, type AdaptItineraryInput } from '@/ai/flows/dynamic-itinerary-adaptation';
 import { generatePersonalizedItinerary, type GeneratePersonalizedItineraryInput, type GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import { tourGuideChat, type TourGuideChatInput } from '@/ai/flows/tour-guide-chat';
-import { z } from 'zod';
-
-const itinerarySchema = z.object({
-  destination: z.string().min(1, 'Destination is required.'),
-  travelDates: z.string().min(1, 'Travel dates are required.'),
-  budget: z.string().min(1, 'Budget is required.'),
-  preferences: z.string().min(1, 'Preferences are required.'),
-  mood: z.string().optional(),
-  company: z.string().optional(),
-  language: z.string().optional(),
-});
 
 export async function handleGenerateItinerary(data: GeneratePersonalizedItineraryInput): Promise<{ itinerary?: GeneratePersonalizedItineraryOutput, error?: string, details?: any }> {
-    const validation = itinerarySchema.safeParse(data);
-    if (!validation.success) {
-        return { error: 'Please fill in all required fields.', details: validation.error.flatten().fieldErrors };
-    }
+    // The Zod validation is now handled client-side in the form component, so we can remove the server-side check.
     try {
         const result = await generatePersonalizedItinerary(data);
         return { itinerary: result };
