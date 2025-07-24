@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +9,6 @@ import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays
 import type { ItineraryDay } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
 import { useLanguage } from '@/context/language-context';
-import { Skeleton } from './ui/skeleton';
 
 type DayCardProps = {
   day: ItineraryDay;
@@ -21,7 +19,6 @@ type Feedback = 'up' | 'down' | null;
 
 export default function DayCard({ day, index }: DayCardProps) {
   const [feedback, setFeedback] = useState<Feedback>(null);
-  const [isImageLoading, setIsImageLoading] = useState(true);
   const { t } = useLanguage();
 
   const renderSection = (title: string, items: string[], icon: React.ReactNode) => {
@@ -51,19 +48,6 @@ export default function DayCard({ day, index }: DayCardProps) {
           </div>
         </AccordionTrigger>
         <AccordionContent>
-          {day.imageUrl && (
-              <div className="relative w-full h-64 mb-4">
-                  {isImageLoading && <Skeleton className="absolute inset-0 w-full h-full" />}
-                  <Image
-                      src={day.imageUrl}
-                      alt={day.title}
-                      layout="fill"
-                      objectFit="cover"
-                      className="transition-opacity duration-500"
-                      onLoad={() => setIsImageLoading(false)}
-                  />
-              </div>
-          )}
            <CardContent className="pt-0">
             <div className="flex justify-between items-center mb-4 text-sm text-muted-foreground border-b pb-2">
                 <div className="flex items-center gap-2">
