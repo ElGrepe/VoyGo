@@ -107,10 +107,10 @@ const getPlaceDetailsTool = ai.defineTool(
     },
     async (input) => {
         const details = await getPlaceDetails(input.placeName, input.destination);
-        if (details) {
-            return { rating: details.rating, location: details.location };
+        if (!details) {
+            return {};
         }
-        return {};
+        return { rating: details.rating, location: details.location };
     }
 );
 
@@ -141,11 +141,11 @@ Generate a day-by-day itinerary. For each day, you MUST provide:
 4.  **A list of activity recommendations:**
     -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
     -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
-    -   **USE THE TOOL!** For each place you recommend, you MUST use the \`getPlaceDetails\` tool to fetch its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Louvre Museum", destination: "{{{destination}}}" }).
+    -   **USE THE TOOL!** For each place you recommend, you MUST use the \`getPlaceDetails\` tool to fetch its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Louvre Museum", destination: "{{{destination}}}" }). If the tool returns no rating or location, do not include them in the output.
 5.  **A list of food/restaurant recommendations:**
     -   Suggest specific restaurant names or unique local dishes to try.
     -   For EACH restaurant, provide a short description.
-    -   **USE THE TOOL!** For each restaurant, you MUST use the \`getPlaceDetails\` tool to get its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Le Procope", destination: "{{{destination}}}" }).
+    -   **USE THE TOOL!** For each restaurant, you MUST use the \`getPlaceDetails\` tool to get its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Le Procope", destination: "{{{destination}}}" }). If the tool returns no rating or location, do not include them in the output.
 6.  **A list of transport suggestions:**
     -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
 

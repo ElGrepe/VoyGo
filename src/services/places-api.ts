@@ -57,6 +57,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 
     const place = searchResult.places[0];
     const placeId = place.id;
+    const placeLocation = place.location;
 
     // Step 2: Get Place Details using the Place ID
     const detailsUrl = `https://places.googleapis.com/v1/places/${placeId}?fields=id,displayName,rating,formattedAddress,location&key=${apiKey}`;
@@ -74,7 +75,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
       name: detailsResult.displayName || place.displayName,
       rating: detailsResult.rating || 0,
       address: detailsResult.formattedAddress || destination,
-      location: detailsResult.location || place.location || { lat: 0, lng: 0 },
+      location: detailsResult.location || placeLocation || { lat: 0, lng: 0 },
     };
 
   } catch (error) {
