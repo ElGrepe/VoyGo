@@ -1,3 +1,4 @@
+
 /**
  * @fileoverview Mock API service for fetching travel-related data.
  * In a real application, these functions would make API calls to external services.
@@ -34,7 +35,7 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
   const apiHost = process.env.RAPIDAPI_HOST;
 
   if (!apiKey || !apiHost) {
-    console.warn("RapidAPI key or host not found. Returning mock data.");
+    console.warn("RapidAPI key or host not found in .env file. Returning mock data.");
     return [
       { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
       { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
@@ -58,22 +59,24 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
     const response = await fetch(url, options);
     const result = await response.json();
 
-    if (result && result.data && result.data.vehicles) {
+    if (result && result.data && result.data.search_result) {
       // Map the response to the format our app expects
-      return result.data.vehicles.slice(0, 3).map((vehicle: any) => ({
-        company: vehicle.brand || 'Unknown Company',
-        price: `${vehicle.price_per_day}/day` || 'N/A',
-        type: vehicle.type || 'Car'
+      return result.data.search_result.slice(0, 3).map((vehicle: any) => ({
+        company: vehicle.car.brand || 'Unknown Company',
+        price: `${vehicle.pricing.price_per_day_formatted}` || 'N/A',
+        type: vehicle.car.type || 'Car'
       }));
+    } else {
+       console.warn("Unexpected response structure from RapidAPI:", result);
     }
   } catch (error) {
     console.error('Error fetching from RapidAPI:', error);
   }
 
-  // Fallback to mock data in case of an error
+  // Fallback to mock data in case of an error or empty response
   return [
-      { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
-      { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
-      { company: 'Speedy Devs', price: '$45/day', type: 'Compact' },
+      { company: 'AutoBots Car Rentals (Fallback)', price: '$50/day', type: 'Sedan' },
+      { company: 'Matrix Motors (Fallback)', price: '$75/day', type: 'SUV' },
+      { company: 'Speedy Devs (Fallback)', price: '$45/day', type: 'Compact' },
     ];
 }
