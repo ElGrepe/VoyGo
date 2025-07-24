@@ -75,6 +75,12 @@ const translations = {
     adapt_result_new_plan: 'New Plan',
     adapt_get_suggestion_button: 'Get Suggestion',
     adapt_adapting_button: 'Adapting...',
+
+    // TourGuideChat
+    chat_title: 'AI Tour Guide',
+    chat_placeholder: 'Ask about your destination...',
+    chat_tooltip: 'Ask the AI Tour Guide',
+    chat_greeting: 'Hello! How can I help you plan your trip today?',
   },
   es: {
     // VoyaiClient
@@ -152,6 +158,12 @@ const translations = {
     adapt_result_new_plan: 'Nuevo Plan',
     adapt_get_suggestion_button: 'Obtener Sugerencia',
     adapt_adapting_button: 'Adaptando...',
+
+    // TourGuideChat
+    chat_title: 'Guía Turístico IA',
+    chat_placeholder: 'Pregunta sobre tu destino...',
+    chat_tooltip: 'Pregúntale al Guía Turístico IA',
+    chat_greeting: '¡Hola! ¿Cómo puedo ayudarte a planificar tu viaje hoy?',
   },
   fr: {
     hero_title: 'Votre agent de voyage personnel IA',
@@ -220,6 +232,10 @@ const translations = {
     adapt_result_new_plan: 'Nouveau Plan',
     adapt_get_suggestion_button: 'Obtenir une suggestion',
     adapt_adapting_button: 'Adaptation...',
+    chat_title: 'Guide touristique IA',
+    chat_placeholder: 'Renseignez-vous sur votre destination...',
+    chat_tooltip: 'Demandez au guide touristique IA',
+    chat_greeting: 'Bonjour! Comment puis-je vous aider à planifier votre voyage aujourd\'hui ?',
   },
   de: {
     hero_title: 'Dein persönlicher KI-Reiseberater',
@@ -288,6 +304,10 @@ const translations = {
     adapt_result_new_plan: 'Neuer Plan',
     adapt_get_suggestion_button: 'Vorschlag erhalten',
     adapt_adapting_button: 'Anpassung...',
+    chat_title: 'KI-Reiseführer',
+    chat_placeholder: 'Fragen Sie nach Ihrem Reiseziel...',
+    chat_tooltip: 'Fragen Sie den KI-Reiseführer',
+    chat_greeting: 'Hallo! Wie kann ich Ihnen heute bei der Planung Ihrer Reise helfen?',
   },
 };
 

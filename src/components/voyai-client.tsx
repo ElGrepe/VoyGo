@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
+import TourGuideChat from "./tour-guide-chat";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -120,6 +121,7 @@ function VoyaiApp() {
           </p>
         </div>
       </footer>
+      <TourGuideChat />
     </div>
   );
 }
