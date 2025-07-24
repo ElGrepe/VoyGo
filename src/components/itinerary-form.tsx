@@ -31,17 +31,22 @@ import { DateRange } from "react-day-picker";
 const formSchema = z.object({
   destination: z.string({ required_error: "Please select a destination." }).min(1, "Please select a destination."),
   travelDates: z.object({
-      from: z.date({ required_error: "Please select a start date."}),
-      to: z.date({ required_error: "Please select an end date."}),
-  }, { required_error: "Please select your travel dates."}),
+      from: z.date({ required_error: "A start date is required."}),
+      to: z.date({ required_error: "An end date is required."}),
+  }, { required_error: "Please select your travel dates."}).refine(data => data.from < data.to, {
+      message: "Start date must be before end date.",
+      path: ["from"],
+  }),
   company: z.string({ required_error: "Please select who you are traveling with." }).min(1, "Please select who you are traveling with."),
   budget: z.string({ required_error: "Please select a budget." }).min(1, "Please select a budget."),
   mood: z.string({ required_error: "Please select your current mood." }).min(1, "Please select your current mood."),
   preferences: z.string().min(10, { message: "Tell us a bit more about your preferences." }),
 });
 
+type ItineraryFormValues = z.infer<typeof formSchema>;
+
 type ItineraryFormProps = {
-  onGenerate: (data: GeneratePersonalizedItineraryInput) => void;
+  onGenerate: (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => void;
   isLoading: boolean;
 };
 
@@ -49,7 +54,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     const [step, setStep] = useState(1);
     const { t, language } = useLanguage();
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<ItineraryFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       destination: "",
@@ -63,7 +68,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
 
   const watchedFields = useWatch({ control: form.control });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: ItineraryFormValues) {
     const formattedData = {
         ...values,
         travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`
@@ -347,5 +352,3 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     </Card>
   );
 }
-
-    

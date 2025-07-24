@@ -16,15 +16,15 @@ function VoyaiApp() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
-  const { setLanguage, t } = useLanguage();
+  const { setLanguage, t, language } = useLanguage();
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  const handleGenerate = async (data: GeneratePersonalizedItineraryInput) => {
+  const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => {
     setIsLoading(true);
     setError(null);
     setItinerary(null);
     
-    const result = await handleGenerateItinerary(data);
+    const result = await handleGenerateItinerary({ ...data, language });
 
     if (result.error) {
       setError(result.error);
@@ -46,6 +46,7 @@ function VoyaiApp() {
   const handleNewTrip = () => {
     setItinerary(null);
     setError(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (

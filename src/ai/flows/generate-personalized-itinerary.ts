@@ -23,6 +23,7 @@ const GeneratePersonalizedItineraryInputSchema = z.object({
     ),
   mood: z.string().optional().describe('The current mood of the user (e.g., adventurous, relaxed, romantic). This should influence the tone and type of activities.'),
   company: z.string().optional().describe('Who the user is traveling with (e.g., solo, couple, family, friends).'),
+  language: z.string().optional().describe('The language in which to generate the itinerary. Use ISO 639-1 format (e.g., "en", "es", "fr").'),
 });
 export type GeneratePersonalizedItineraryInput = z.infer<
   typeof GeneratePersonalizedItineraryInputSchema
@@ -88,6 +89,9 @@ Budget: {{{budget}}}
 Traveling With: {{{company}}}
 User's Current Mood: {{{mood}}}
 Preferences: {{{preferences}}}
+Language: {{{language}}}
+
+IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, etc.) in the requested language.
 
 Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals.
 Please format the response strictly according to the output schema.
