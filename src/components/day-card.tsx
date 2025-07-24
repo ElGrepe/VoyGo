@@ -5,8 +5,8 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays, CloudSun } from 'lucide-react';
-import type { ItineraryDay } from "@/lib/types";
+import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays, CloudSun, Star } from 'lucide-react';
+import type { ItineraryDay, Recommendation } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
 import { useLanguage } from '@/context/language-context';
 
@@ -17,11 +17,48 @@ type DayCardProps = {
 
 type Feedback = 'up' | 'down' | null;
 
+const renderStars = (rating?: number) => {
+    if (!rating || rating === 0) return null;
+    const fullStars = Math.floor(rating);
+    const halfStar = rating % 1 !== 0;
+    const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+    return (
+        <div className="flex items-center gap-0.5 text-amber-400">
+            {[...Array(fullStars)].map((_, i) => <Star key={`full-${i}`} className="h-4 w-4 fill-current" />)}
+            {halfStar && <Star key="half" className="h-4 w-4 fill-current" />}
+            {[...Array(emptyStars)].map((_, i) => <Star key={`empty-${i}`} className="h-4 w-4" />)}
+            <span className="text-xs text-muted-foreground ml-1">({rating.toFixed(1)})</span>
+        </div>
+    );
+};
+
 export default function DayCard({ day, index }: DayCardProps) {
   const [feedback, setFeedback] = useState<Feedback>(null);
   const { t } = useLanguage();
 
-  const renderSection = (title: string, items: string[], icon: React.ReactNode) => {
+  const renderSection = (title: string, items: Recommendation[], icon: React.ReactNode) => {
+    if (items.length === 0) return null;
+    return (
+      <div>
+        <h4 className="font-semibold text-lg mb-2 flex items-center">
+          {icon}
+          <span className="ml-2">{title}</span>
+        </h4>
+        <ul className="space-y-3 text-muted-foreground">
+          {items.map((item, i) => (
+            <li key={i} className="flex flex-col">
+              <span className="font-semibold text-card-foreground">{item.name}</span>
+              <p className="text-sm">{item.description}</p>
+              {renderStars(item.rating)}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+  
+  const renderTransportSection = (title: string, items: string[], icon: React.ReactNode) => {
     if (items.length === 0) return null;
     return (
       <div>
@@ -62,7 +99,7 @@ export default function DayCard({ day, index }: DayCardProps) {
             <div className="space-y-6">
                 {renderSection(t('activities_title'), day.activities, <Activity className="h-5 w-5 text-primary" />)}
                 {renderSection(t('food_title'), day.food, <Utensils className="h-5 w-5 text-primary" />)}
-                {renderSection(t('transport_title'), day.transport, <Train className="h-5 w-5 text-primary" />)}
+                {renderTransportSection(t('transport_title'), day.transport, <Train className="h-5 w-5 text-primary" />)}
             </div>
           </CardContent>
           <CardFooter className="flex justify-between items-center bg-muted/50 p-4 rounded-b-lg">
