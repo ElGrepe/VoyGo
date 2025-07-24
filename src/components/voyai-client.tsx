@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User, MapPinned } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -13,20 +13,6 @@ import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { Skeleton } from "./ui/skeleton";
-
-const MapDisplay = dynamic(() => import('@/components/map-display'), {
-  ssr: false,
-  loading: () => <MapSkeleton />,
-});
-
-const MapSkeleton = () => (
-    <div className="w-full h-full rounded-xl bg-muted animate-pulse flex flex-col items-center justify-center">
-        <MapPinned className="h-16 w-16 text-muted-foreground/50" />
-        <p className="mt-4 text-muted-foreground">Loading map...</p>
-    </div>
-)
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -35,20 +21,6 @@ function VoyaiApp() {
   const { toast } = useToast();
   const { setLanguage, t, language } = useLanguage();
   const resultsRef = useRef<HTMLDivElement>(null);
-
-  const mapPoints = useMemo(() => {
-    if (!itinerary?.dailyItinerary) return [];
-    
-    const points: { lat: number; lng: number; name: string }[] = [];
-    itinerary.dailyItinerary.forEach(day => {
-      [...day.activities, ...day.food].forEach(item => {
-        if (item.location) {
-          points.push({ ...item.location, name: item.name });
-        }
-      });
-    });
-    return points;
-  }, [itinerary]);
 
   const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => {
     setIsLoading(true);
@@ -79,8 +51,6 @@ function VoyaiApp() {
     setError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  const showTwoColumnLayout = isLoading || (itinerary && !error);
 
 
   return (
@@ -141,27 +111,14 @@ function VoyaiApp() {
         
         <div ref={resultsRef} className="container mx-auto px-4 py-8 md:py-12">
            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            {/* Form Column */}
-            <div className={showTwoColumnLayout ? 'hidden' : 'lg:col-span-4 lg:block'}>
+            <div className="lg:col-span-4">
               <div className="sticky top-24">
                 <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
               </div>
             </div>
-
-            {/* Itinerary Column */}
-            <div className={showTwoColumnLayout ? 'lg:col-span-7' : 'lg:col-span-8'}>
+            <div className="lg:col-span-8">
               <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
             </div>
-
-            {/* Map Column */}
-            {showTwoColumnLayout && (
-              <div className="hidden lg:block lg:col-span-5">
-                <div className="sticky top-24 h-[calc(100vh-7rem)] rounded-xl overflow-hidden shadow-lg">
-                  <MapDisplay points={mapPoints} />
-                </div>
-              </div>
-            )}
            </div>
         </div>
       </main>

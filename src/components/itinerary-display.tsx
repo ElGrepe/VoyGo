@@ -5,18 +5,11 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Accordion } from '@/components/ui/accordion';
 import DayCard from './day-card';
-import { AlertTriangle, Info, Plane, Hotel, Car, MapPinned } from 'lucide-react';
+import { AlertTriangle, Info, Plane, Hotel, Car } from 'lucide-react';
 import type { GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
-import type { ItineraryDay, Recommendation } from '@/lib/types';
+import type { ItineraryDay } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useLanguage } from '@/context/language-context';
-import { useMemo } from 'react';
-import dynamic from 'next/dynamic';
-
-const MapDisplay = dynamic(() => import('@/components/map-display'), {
-  ssr: false,
-  loading: () => <MapSkeleton />,
-});
 
 type ItineraryDisplayProps = {
   itinerary: GeneratePersonalizedItineraryOutput | null;
@@ -26,21 +19,6 @@ type ItineraryDisplayProps = {
 
 export default function ItineraryDisplay({ itinerary, isLoading, error }: ItineraryDisplayProps) {
   const { t } = useLanguage();
-
-  const mapPoints = useMemo(() => {
-    if (!itinerary?.dailyItinerary) return [];
-    
-    const points: { lat: number; lng: number; name: string }[] = [];
-    itinerary.dailyItinerary.forEach(day => {
-      [...day.activities, ...day.food].forEach(item => {
-        if (item.location) {
-          points.push({ ...item.location, name: item.name });
-        }
-      });
-    });
-    return points;
-  }, [itinerary]);
-
 
   if (isLoading) {
     return <LoadingSkeleton />;
@@ -71,6 +49,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
   return (
     <div className="space-y-8">
       <div>
+        <h2 className="text-3xl font-bold tracking-tight mb-4 font-headline">{t('your_trip_title')}</h2>
         <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
           {dailyItinerary.map((day: ItineraryDay, index: number) => (
             <DayCard key={index} day={day} index={index} />
@@ -78,7 +57,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
         </Accordion>
       </div>
 
-      <div className="space-y-6">
+      <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
         <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
         <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
         <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
@@ -110,34 +89,21 @@ const SuggestionSection = ({ title, icon, suggestions, renderItem }: { title: st
 
 
 const LoadingSkeleton = () => (
-  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-    <div className="lg:col-span-7 space-y-4">
-      <Skeleton className="h-10 w-3/4" />
+  <div className="space-y-6">
+    <Skeleton className="h-10 w-3/4" />
+    <div className="space-y-4">
       <div className="space-y-2">
         <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-48 w-full" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-12 w-full" />
+      </div>
+    </div>
+     <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6 pt-8">
+        <Skeleton className="h-32 w-full" />
+        <Skeleton className="h-32 w-full" />
         <Skeleton className="h-32 w-full" />
       </div>
-      <div className="space-y-2">
-        <Skeleton className="h-12 w-full" />
-      </div>
-      <div className="space-y-2 pt-8">
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-24 w-full" />
-      </div>
-      <div className="space-y-2 pt-4">
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-24 w-full" />
-      </div>
-    </div>
-    <div className="lg:col-span-5">
-      <MapSkeleton />
-    </div>
   </div>
 );
-
-const MapSkeleton = () => (
-    <div className="w-full h-[400px] lg:h-full rounded-xl bg-muted animate-pulse flex flex-col items-center justify-center">
-        <MapPinned className="h-16 w-16 text-muted-foreground/50" />
-        <p className="mt-4 text-muted-foreground">Loading map...</p>
-    </div>
-)
