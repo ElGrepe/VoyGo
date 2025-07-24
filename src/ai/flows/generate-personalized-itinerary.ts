@@ -34,7 +34,11 @@ export type GeneratePersonalizedItineraryInput = z.infer<
 const RecommendationSchema = z.object({
     name: z.string().describe("The specific name of the place, activity, or restaurant."),
     description: z.string().describe("A brief, compelling description of why this is a good recommendation for the user."),
-    rating: z.number().optional().describe("The user rating of the place, from 1 to 5.")
+    rating: z.number().optional().describe("The user rating of the place, from 1 to 5."),
+    location: z.object({
+        lat: z.number().describe("The latitude of the place."),
+        lng: z.number().describe("The longitude of the place.")
+    }).optional().describe("The geographical coordinates of the place."),
 });
 
 const ItineraryDaySchema = z.object({
@@ -88,19 +92,23 @@ export async function generatePersonalizedItinerary(
 const getPlaceDetailsTool = ai.defineTool(
     {
         name: 'getPlaceDetails',
-        description: 'Get details for a place, such as user ratings. Use this for any recommended point of interest, like a restaurant, museum, or park.',
+        description: 'Get details for a place, such as user ratings and location coordinates. Use this for any recommended point of interest, like a restaurant, museum, or park.',
         inputSchema: z.object({ 
             placeName: z.string().describe("The name of the place to look up."),
             destination: z.string().describe("The overall travel destination, e.g., 'Paris, France'. Used to disambiguate places.")
         }),
         outputSchema: z.object({
-            rating: z.number().optional()
+            rating: z.number().optional(),
+            location: z.object({
+                lat: z.number(),
+                lng: z.number()
+            }).optional()
         }),
     },
     async (input) => {
         const details = await getPlaceDetails(input.placeName, input.destination);
         if (details) {
-            return { rating: details.rating };
+            return { rating: details.rating, location: details.location };
         }
         return {};
     }
@@ -133,17 +141,17 @@ Generate a day-by-day itinerary. For each day, you MUST provide:
 4.  **A list of activity recommendations:**
     -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
     -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
-    -   **USE THE TOOL!** For each place you recommend, use the \`getPlaceDetails\` tool to fetch its rating and include it in your response.
+    -   **USE THE TOOL!** For each place you recommend, use the \`getPlaceDetails\` tool to fetch its rating and location, and include it in your response.
 5.  **A list of food/restaurant recommendations:**
     -   Suggest specific restaurant names or unique local dishes to try.
     -   For EACH restaurant, provide a short description.
-    -   **USE THE TOOL!** For each restaurant, use the \`getPlaceDetails\` tool to get its rating.
+    -   **USE THE TOOL!** For each restaurant, use the \`getPlaceDetails\` tool to get its rating and location.
 6.  **A list of transport suggestions:**
     -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **USE THE TOOL for all places, activities, and restaurants to get their rating.** Pass the user's overall destination to the tool to help with location accuracy.
+-   **USE THE TOOL for all places, activities, and restaurants to get their rating and location.** Pass the user's overall destination to the tool to help with location accuracy.
 -   **STRICTLY ADHERE to the output schema.**
 -   **You MUST generate the entire response (titles, activities, food, transport, date, weather, etc.) in the requested language: {{{language}}}.**
 

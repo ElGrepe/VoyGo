@@ -6,6 +6,10 @@ export interface PlaceDetails {
   name: string;
   rating: number;
   address: string;
+  location: {
+    lat: number;
+    lng: number;
+  };
 }
 
 /**
@@ -34,7 +38,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
         headers: {
             'Content-Type': 'application/json',
             'X-Goog-Api-Key': apiKey,
-            'X-Goog-FieldMask': 'places.id,places.displayName',
+            'X-Goog-FieldMask': 'places.id,places.displayName,places.location',
         },
         body: JSON.stringify({ textQuery: textSearchQuery }),
     });
@@ -51,11 +55,11 @@ export async function getPlaceDetails(placeName: string, destination: string): P
       return getMockPlaceDetails(placeName, destination);
     }
 
-    const placeId = searchResult.places[0].id;
-    const displayName = searchResult.places[0].displayName;
+    const place = searchResult.places[0];
+    const placeId = place.id;
 
     // Step 2: Get Place Details using the Place ID
-    const detailsUrl = `https://places.googleapis.com/v1/places/${placeId}?fields=id,displayName,rating,formattedAddress&key=${apiKey}`;
+    const detailsUrl = `https://places.googleapis.com/v1/places/${placeId}?fields=id,displayName,rating,formattedAddress,location&key=${apiKey}`;
     
     const detailsResponse = await fetch(detailsUrl);
     
@@ -67,9 +71,10 @@ export async function getPlaceDetails(placeName: string, destination: string): P
     const detailsResult = await detailsResponse.json();
 
     return {
-      name: detailsResult.displayName || displayName,
+      name: detailsResult.displayName || place.displayName,
       rating: detailsResult.rating || 0,
       address: detailsResult.formattedAddress || destination,
+      location: detailsResult.location || place.location || { lat: 0, lng: 0 },
     };
 
   } catch (error) {
@@ -83,20 +88,38 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 function getMockPlaceDetails(placeName: string, destination: string): Promise<PlaceDetails | null> {
   console.log(`Using mock place details for ${placeName} in ${destination}`);
   
-  // A simple hash function to get a consistent "random" rating for a given place name
   let hash = 0;
   for (let i = 0; i < placeName.length; i++) {
     const char = placeName.charCodeAt(i);
     hash = ((hash << 5) - hash) + char;
-    hash = hash & hash; // Convert to 32bit integer
+    hash = hash & hash;
   }
   
-  // Generate a rating between 3.5 and 5.0
   const rating = 3.5 + (Math.abs(hash) % 15) / 10;
+
+  // Mock lat/lng based on destination hash
+   let destHash = 0;
+    for (let i = 0; i < destination.length; i++) {
+        destHash += destination.charCodeAt(i);
+    }
+
+  const baseCoords: { [key: string]: { lat: number; lng: number } } = {
+        'Paris, France': { lat: 48.8566, lng: 2.3522 },
+        'Tokyo, Japan': { lat: 35.6762, lng: 139.6503 },
+        'New York, United States': { lat: 40.7128, lng: -74.0060 },
+        'default': { lat: 40.7128, lng: -74.0060 }
+  };
+  
+  const base = Object.values(baseCoords).find(c => destination.includes(Object.keys(baseCoords).find(k => baseCoords[k] === c) || '')) || baseCoords.default;
+
+  const lat = base.lat + (Math.abs(hash) % 100 - 50) * 0.001;
+  const lng = base.lng + (Math.abs(hash) % 100 - 50) * 0.001;
+
 
   return Promise.resolve({
     name: placeName,
     rating: parseFloat(rating.toFixed(1)),
     address: `${placeName}, ${destination}`,
+    location: { lat, lng }
   });
 }

@@ -4,11 +4,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Accordion } from '@/components/ui/accordion';
 import DayCard from './day-card';
-import { AlertTriangle, Info, Plane, Hotel, Car } from 'lucide-react';
+import { AlertTriangle, Info, Plane, Hotel, Car, Map } from 'lucide-react';
 import type { GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import type { ItineraryDay } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useLanguage } from '@/context/language-context';
+import MapDisplay from './map-display';
+import { useMemo } from 'react';
 
 type ItineraryDisplayProps = {
   itinerary: GeneratePersonalizedItineraryOutput | null;
@@ -18,6 +20,18 @@ type ItineraryDisplayProps = {
 
 export default function ItineraryDisplay({ itinerary, isLoading, error }: ItineraryDisplayProps) {
   const { t } = useLanguage();
+
+  const mapPoints = useMemo(() => {
+    if (!itinerary?.dailyItinerary) return [];
+    return itinerary.dailyItinerary.flatMap(day => 
+      [...day.activities, ...day.food]
+        .filter(item => !!item.location)
+        .map(item => ({
+          name: item.name,
+          ...item.location!
+        }))
+    );
+  }, [itinerary]);
 
   if (isLoading) {
     return <LoadingSkeleton />;
@@ -47,6 +61,22 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
 
   return (
     <div className="space-y-8">
+       {mapPoints.length > 0 && (
+         <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2 font-headline">
+                    <Map className="h-6 w-6 text-primary" />
+                    Trip Map
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-[400px] rounded-lg overflow-hidden">
+                <MapDisplay points={mapPoints} />
+              </div>
+            </CardContent>
+        </Card>
+      )}
+
       <div>
         <h2 className="text-3xl font-bold font-headline mb-4">{t('your_trip_title')}</h2>
         <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
@@ -90,6 +120,7 @@ const SuggestionSection = ({ title, icon, suggestions, renderItem }: { title: st
 const LoadingSkeleton = () => (
   <div className="space-y-4">
     <Skeleton className="h-10 w-3/4" />
+     <Skeleton className="h-[400px] w-full" />
     <div className="space-y-2">
       <Skeleton className="h-12 w-full" />
       <Skeleton className="h-32 w-full" />
