@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { getFlightSuggestions, getHotelSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
   destination: z.string().describe('The desired travel destination.'),
@@ -53,6 +54,10 @@ const CarRentalSuggestionSchema = z.object({
     type: z.string().describe("The type of car suggested.")
 });
 
+const DailyItinerarySchema = z.object({
+    dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
+});
+
 const GeneratePersonalizedItineraryOutputSchema = z.object({
   dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
   flightSuggestions: z.array(FlightSuggestionSchema).describe("A list of up to 3 flight suggestions."),
@@ -72,12 +77,10 @@ export async function generatePersonalizedItinerary(
 const prompt = ai.definePrompt({
   name: 'generatePersonalizedItineraryPrompt',
   input: {schema: GeneratePersonalizedItineraryInputSchema},
-  output: {schema: GeneratePersonalizedItineraryOutputSchema},
+  output: {schema: DailyItinerarySchema},
   prompt: `You are an expert travel agent specializing in creating personalized travel itineraries.
 
 You will use the following information to generate a detailed day-by-day travel itinerary for the user. Each day should have a clear title, a list of activities, restaurant recommendations, and transportation suggestions.
-
-After the daily itinerary, you MUST provide a list of exactly 3 suggestions for flights, 3 for hotels, and 3 for car rentals based on the user's request.
 
 Destination: {{{destination}}}
 Travel Dates: {{{travelDates}}}
@@ -86,6 +89,7 @@ Traveling With: {{{company}}}
 User's Current Mood: {{{mood}}}
 Preferences: {{{preferences}}}
 
+Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals.
 Please format the response strictly according to the output schema.
 `,
 });
@@ -97,7 +101,24 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     outputSchema: GeneratePersonalizedItineraryOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    // Parallel execution: Generate itinerary and fetch suggestions concurrently
+    const [itineraryResponse, flightSuggestions, hotelSuggestions, carRentalSuggestions] = await Promise.all([
+      prompt(input),
+      getFlightSuggestions(input.destination, input.travelDates, input.budget),
+      getHotelSuggestions(input.destination, input.travelDates, input.budget),
+      getCarRentalSuggestions(input.destination, input.budget)
+    ]);
+    
+    const itinerary = itineraryResponse.output;
+    if (!itinerary) {
+        throw new Error("Failed to generate itinerary.");
+    }
+
+    return {
+      dailyItinerary: itinerary.dailyItinerary,
+      flightSuggestions,
+      hotelSuggestions,
+      carRentalSuggestions,
+    };
   }
 );
