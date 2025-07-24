@@ -11,6 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { getFlightSuggestions, getHotelSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
+import { generateImage } from './generate-image-flow';
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
   destination: z.string().describe('The desired travel destination.'),
@@ -34,7 +35,8 @@ const ItineraryDaySchema = z.object({
     title: z.string().describe("A creative and catchy title for the day's plan."),
     activities: z.array(z.string()).describe("A list of activities for the day."),
     food: z.array(z.string()).describe("A list of food and restaurant recommendations for the day."),
-    transport: z.array(z.string()).describe("A list of transportation suggestions for the day.")
+    transport: z.array(z.string()).describe("A list of transportation suggestions for the day."),
+    imageUrl: z.string().optional().describe("A URL for a generated image representing the day's activities.")
 });
 
 const FlightSuggestionSchema = z.object({
@@ -93,7 +95,7 @@ Language: {{{language}}}
 
 IMPORTANT: You MUST generate the entire response (titles, activities, food, transport, etc.) in the requested language.
 
-Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals.
+Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals. Do not include an imageUrl.
 Please format the response strictly according to the output schema.
 `,
 });
@@ -105,7 +107,6 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     outputSchema: GeneratePersonalizedItineraryOutputSchema,
   },
   async input => {
-    // Parallel execution: Generate itinerary and fetch suggestions concurrently
     const [itineraryResponse, flightSuggestions, hotelSuggestions, carRentalSuggestions] = await Promise.all([
       prompt(input),
       getFlightSuggestions(input.destination, input.travelDates, input.budget),
@@ -117,9 +118,19 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     if (!itinerary) {
         throw new Error("Failed to generate itinerary.");
     }
+    
+    const imagePromises = itinerary.dailyItinerary.map(day => 
+      generateImage({ prompt: `${day.title} in ${input.destination}` })
+    );
+    const imageResults = await Promise.all(imagePromises);
+
+    const dailyItineraryWithImages = itinerary.dailyItinerary.map((day, index) => ({
+      ...day,
+      imageUrl: imageResults[index].imageUrl,
+    }));
 
     return {
-      dailyItinerary: itinerary.dailyItinerary,
+      dailyItinerary: dailyItineraryWithImages,
       flightSuggestions,
       hotelSuggestions,
       carRentalSuggestions,

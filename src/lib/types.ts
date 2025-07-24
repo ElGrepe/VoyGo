@@ -4,4 +4,5 @@ export interface ItineraryDay {
   activities: string[];
   food: string[];
   transport: string[];
+  imageUrl?: string;
 }
