@@ -19,7 +19,7 @@ export interface PlaceDetails {
 export async function getPlaceDetails(placeName: string, destination: string): Promise<PlaceDetails | null> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   if (!apiKey) {
-    console.error("Google Places API key is not set in .env file.");
+    console.log("Google Places API key not found. Falling back to mock data.");
     // Fallback to mock data if API key is not available
     return getMockPlaceDetails(placeName, destination);
   }
@@ -41,14 +41,14 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 
     if (!searchResponse.ok) {
         console.error(`Places API search request failed with status ${searchResponse.status}: ${await searchResponse.text()}`);
-        return null;
+        return getMockPlaceDetails(placeName, destination);
     }
 
     const searchResult = await searchResponse.json();
 
     if (!searchResult.places || searchResult.places.length === 0) {
-      console.log(`No place found for query: ${textSearchQuery}`);
-      return null;
+      console.log(`No real place found for query: ${textSearchQuery}. Using mock data.`);
+      return getMockPlaceDetails(placeName, destination);
     }
 
     const placeId = searchResult.places[0].id;
@@ -61,7 +61,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
     
     if (!detailsResponse.ok) {
         console.error(`Places API details request failed with status ${detailsResponse.status}: ${await detailsResponse.text()}`);
-        return null;
+        return getMockPlaceDetails(placeName, destination);
     }
 
     const detailsResult = await detailsResponse.json();
@@ -74,7 +74,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 
   } catch (error) {
     console.error('An error occurred while fetching place details:', error);
-    return null;
+    return getMockPlaceDetails(placeName, destination);
   }
 }
 
