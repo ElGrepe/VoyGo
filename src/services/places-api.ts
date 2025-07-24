@@ -38,6 +38,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
         headers: {
             'Content-Type': 'application/json',
             'X-Goog-Api-Key': apiKey,
+            // Request id, displayName, and location in the field mask
             'X-Goog-FieldMask': 'places.id,places.displayName,places.location',
         },
         body: JSON.stringify({ textQuery: textSearchQuery }),
@@ -57,9 +58,9 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 
     const place = searchResult.places[0];
     const placeId = place.id;
-    const placeLocation = place.location;
 
     // Step 2: Get Place Details using the Place ID
+    // We request rating, formattedAddress, and confirm location again.
     const detailsUrl = `https://places.googleapis.com/v1/places/${placeId}?fields=id,displayName,rating,formattedAddress,location&key=${apiKey}`;
     
     const detailsResponse = await fetch(detailsUrl);
@@ -75,7 +76,8 @@ export async function getPlaceDetails(placeName: string, destination: string): P
       name: detailsResult.displayName || place.displayName,
       rating: detailsResult.rating || 0,
       address: detailsResult.formattedAddress || destination,
-      location: detailsResult.location || placeLocation || { lat: 0, lng: 0 },
+      // Ensure we get location from either the details call or the initial search
+      location: detailsResult.location || place.location || { lat: 0, lng: 0 },
     };
 
   } catch (error) {
@@ -111,7 +113,9 @@ function getMockPlaceDetails(placeName: string, destination: string): Promise<Pl
         'default': { lat: 40.7128, lng: -74.0060 }
   };
   
-  const base = Object.values(baseCoords).find(c => destination.includes(Object.keys(baseCoords).find(k => baseCoords[k] === c) || '')) || baseCoords.default;
+  const destKey = Object.keys(baseCoords).find(key => destination.includes(key)) || 'default';
+  const base = baseCoords[destKey];
+
 
   const lat = base.lat + (Math.abs(hash) % 100 - 50) * 0.001;
   const lng = base.lng + (Math.abs(hash) % 100 - 50) * 0.001;
