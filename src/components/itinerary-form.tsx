@@ -29,14 +29,14 @@ import { countries } from "@/lib/countries";
 import { DateRange } from "react-day-picker";
 
 const formSchema = z.object({
-  destination: z.string({ required_error: "Please select a destination." }),
+  destination: z.string({ required_error: "Please select a destination." }).min(1, "Please select a destination."),
   travelDates: z.object({
-      from: z.date(),
-      to: z.date(),
+      from: z.date({ required_error: "Please select a start date."}),
+      to: z.date({ required_error: "Please select an end date."}),
   }, { required_error: "Please select your travel dates."}),
-  company: z.string({ required_error: "Please select who you are traveling with." }),
-  budget: z.string({ required_error: "Please select a budget." }),
-  mood: z.string({ required_error: "Please select your current mood." }),
+  company: z.string({ required_error: "Please select who you are traveling with." }).min(1, "Please select who you are traveling with."),
+  budget: z.string({ required_error: "Please select a budget." }).min(1, "Please select a budget."),
+  mood: z.string({ required_error: "Please select your current mood." }).min(1, "Please select your current mood."),
   preferences: z.string().min(10, { message: "Tell us a bit more about your preferences." }),
 });
 
@@ -74,25 +74,25 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     const nextStep = () => setStep((s) => s + 1);
     const prevStep = () => setStep((s) => s - 1);
 
-    const isStep1Valid = watchedFields.destination && watchedFields.travelDates;
+    const isStep1Valid = watchedFields.destination && watchedFields.travelDates?.from && watchedFields.travelDates?.to;
     const isStep2Valid = isStep1Valid && watchedFields.company;
     const isStep3Valid = isStep2Valid && watchedFields.budget;
     const isStep4Valid = isStep3Valid && watchedFields.mood;
 
   return (
     <Card className="shadow-lg">
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
-        <CardDescription>
-            {step === 1 && t('form_step1_desc')}
-            {step === 2 && t('form_step2_desc')}
-            {step === 3 && t('form_step3_desc')}
-            {step === 4 && t('form_step4_desc')}
-            {step === 5 && t('form_step5_desc')}
-        </CardDescription>
-      </CardHeader>
-      <Form {...form}>
+       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
+            <CardDescription>
+                {step === 1 && t('form_step1_desc')}
+                {step === 2 && t('form_step2_desc')}
+                {step === 3 && t('form_step3_desc')}
+                {step === 4 && t('form_step4_desc')}
+                {step === 5 && t('form_step5_desc')}
+            </CardDescription>
+          </CardHeader>
           <CardContent className="space-y-6">
               {step === 1 && (
                   <div className="space-y-4">
@@ -347,3 +347,5 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     </Card>
   );
 }
+
+    
