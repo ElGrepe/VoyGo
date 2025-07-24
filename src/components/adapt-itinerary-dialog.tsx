@@ -35,8 +35,8 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
 
   const currentItinerary = `
     Title: ${day.title}
-    Activities: ${day.activities.join(', ')}
-    Food: ${day.food.join(', ')}
+    Activities: ${day.activities.map(a => a.name).join(', ')}
+    Food: ${day.food.map(f => f.name).join(', ')}
     Transport: ${day.transport.join(', ')}
   `;
 
@@ -49,10 +49,6 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
     setError(null);
     setResult(null);
 
-    // This is where we get the user preferences from the form.
-    // In a real app, you would pass the actual preferences from the initial form.
-    // For this example, we'll retrieve it from localStorage or a state management solution.
-    // As a placeholder, we're using a mock value.
     const userPreferences = localStorage.getItem('voyai-preferences') || 'No specific preferences provided.';
 
 
