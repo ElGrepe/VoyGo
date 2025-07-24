@@ -87,14 +87,18 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
   const watchedFields = useWatch({ control: form.control });
 
   function onSubmit(values: ItineraryFormValues) {
-    // Save preferences to local storage to be used by the adapt itinerary dialog
     localStorage.setItem('voyai-preferences', values.preferences);
     
-    const destination = `${values.city}, ${values.country}`;
+    const countryObj = countries.find(c => c.name === values.country);
+    const destination = `${values.city}, ${countryObj?.name || values.country}`;
+
     const formattedData = {
-        ...values,
         destination,
-        travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`
+        travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`,
+        budget: values.budget,
+        preferences: values.preferences,
+        mood: values.mood,
+        company: values.company,
     };
     onGenerate(formattedData);
   }
@@ -103,7 +107,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
         const country = countries.find(c => c.name === countryName) || null;
         setSelectedCountry(country);
         form.setValue("country", countryName);
-        form.setValue("city", ""); // Reset city when country changes
+        form.setValue("city", "");
     }
 
     const nextStep = () => setStep((s) => s + 1);
