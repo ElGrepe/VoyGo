@@ -26,13 +26,54 @@ export async function getHotelSuggestions(destination: string, travelDates: stri
   ];
 }
 
-// Mock function to get car rental suggestions
+// Function to get car rental suggestions from RapidAPI
 export async function getCarRentalSuggestions(destination: string, budget: string) {
-  console.log(`Fetching car rentals for ${destination} with budget ${budget}`);
-  // In a real app, you would call an API like Hertz or Enterprise here.
+  console.log(`Fetching car rentals for ${destination} with budget ${budget} from RapidAPI`);
+
+  const apiKey = process.env.RAPIDAPI_KEY;
+  const apiHost = process.env.RAPIDAPI_HOST;
+
+  if (!apiKey || !apiHost) {
+    console.warn("RapidAPI key or host not found. Returning mock data.");
+    return [
+      { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
+      { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
+      { company: 'Speedy Devs', price: '$45/day', type: 'Compact' },
+    ];
+  }
+
+  // A real implementation would need to convert the destination to lat/long first.
+  // For now, we'll use a fixed location as an example.
+  const url = 'https://booking-com15.p.rapidapi.com/api/v1/cars/searchCarRentals?pick_up_latitude=40.639&pick_up_longitude=-73.779&drop_off_latitude=40.639&drop_off_longitude=-73.779&pick_up_time=10%3A00&drop_off_time=10%3A00&driver_age=30&currency_code=USD';
+  
+  const options = {
+    method: 'GET',
+    headers: {
+      'x-rapidapi-key': apiKey,
+      'x-rapidapi-host': apiHost
+    }
+  };
+
+  try {
+    const response = await fetch(url, options);
+    const result = await response.json();
+
+    if (result && result.data && result.data.vehicles) {
+      // Map the response to the format our app expects
+      return result.data.vehicles.slice(0, 3).map((vehicle: any) => ({
+        company: vehicle.brand || 'Unknown Company',
+        price: `${vehicle.price_per_day}/day` || 'N/A',
+        type: vehicle.type || 'Car'
+      }));
+    }
+  } catch (error) {
+    console.error('Error fetching from RapidAPI:', error);
+  }
+
+  // Fallback to mock data in case of an error
   return [
-    { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
-    { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
-    { company: 'Speedy Devs', price: '$45/day', type: 'Compact' },
-  ];
+      { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
+      { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
+      { company: 'Speedy Devs', price: '$45/day', type: 'Compact' },
+    ];
 }
