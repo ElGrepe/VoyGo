@@ -26,6 +26,7 @@ function VoyaiApp() {
     setError(null);
     setItinerary(null);
     
+    // The Zod validation is now handled client-side in the form component.
     const result = await handleGenerateItinerary({ ...data, language });
 
     if (result.error) {

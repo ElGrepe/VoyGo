@@ -35,10 +35,6 @@ const RecommendationSchema = z.object({
     name: z.string().describe("The specific name of the place, activity, or restaurant."),
     description: z.string().describe("A brief, compelling description of why this is a good recommendation for the user."),
     rating: z.number().optional().describe("The user rating of the place, from 1 to 5."),
-    location: z.object({
-        lat: z.number().describe("The latitude of the place."),
-        lng: z.number().describe("The longitude of the place.")
-    }).optional().describe("The geographical coordinates of the place."),
 });
 
 const ItineraryDaySchema = z.object({
@@ -69,10 +65,6 @@ const CarRentalSuggestionSchema = z.object({
     type: z.string().describe("The type of car suggested.")
 });
 
-const DailyItinerarySchema = z.object({
-    dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
-});
-
 const GeneratePersonalizedItineraryOutputSchema = z.object({
   dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
   flightSuggestions: z.array(FlightSuggestionSchema).describe("A list of up to 3 flight suggestions."),
@@ -92,38 +84,22 @@ export async function generatePersonalizedItinerary(
 const getPlaceDetailsTool = ai.defineTool(
     {
         name: 'getPlaceDetails',
-        description: 'Get details for a place, such as user ratings and location coordinates. Use this for any recommended point of interest, like a restaurant, museum, or park.',
-        inputSchema: z.object({ 
-            placeName: z.string().describe("The name of the place to look up. Be as specific as possible."),
-            destination: z.string().describe("The destination city and country, e.g., 'Paris, France'. This is required to provide context for the search.")
-        }),
-        outputSchema: z.object({
-            rating: z.number().optional(),
-            location: z.object({
-                lat: z.number(),
-                lng: z.number()
-            }).optional()
-        }),
+        description: 'Get details for a place, such as user ratings. Use this for any recommended point of interest, like a restaurant, museum, or park.',
+        inputSchema: z.object({ placeName: z.string() }),
+        outputSchema: z.object({ rating: z.number().optional() }),
     },
-    async (input) => {
-        const details = await getPlaceDetails(input.placeName, input.destination);
-        // Return an empty object if no details are found to avoid breaking the flow.
-        if (!details) {
-            return {};
-        }
-        return { rating: details.rating, location: details.location };
-    }
+    async (input) => await getPlaceDetails(input.placeName)
 );
 
 
 const prompt = ai.definePrompt({
   name: 'generatePersonalizedItineraryPrompt',
   input: {schema: GeneratePersonalizedItineraryInputSchema},
-  output: {schema: DailyItinerarySchema},
+  output: {schema: GeneratePersonalizedItineraryOutputSchema},
   tools: [getPlaceDetailsTool],
   prompt: `You are an expert travel agent and creative storyteller specializing in crafting unique, personalized travel itineraries. Your goal is to create a trip that feels magical and tailored, not generic.
 
-You will use the following information to generate a detailed day-by-day travel itinerary.
+You will use the following information to generate a detailed day-by-day travel itinerary, including flight, hotel, and car rental suggestions.
 
 **User Details:**
 - **Destination:** {{{destination}}}
@@ -135,28 +111,30 @@ You will use the following information to generate a detailed day-by-day travel 
 - **Language:** {{{language}}}
 
 **Your Task:**
-Generate a day-by-day itinerary. For each day, you MUST provide:
-1.  **A specific date** based on the user's travel dates.
-2.  **A predicted weather** for that day and location.
-3.  **A creative, catchy title** for the day's plan.
-4.  **A list of activity recommendations:**
-    -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
-    -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
-    -   **USE THE TOOL!** For each place you recommend, you MUST use the \`getPlaceDetails\` tool to fetch its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Louvre Museum", destination: "{{{destination}}}" }). If the tool returns no rating or location, do not include them in the output.
-5.  **A list of food/restaurant recommendations:**
-    -   Suggest specific restaurant names or unique local dishes to try.
-    -   For EACH restaurant, provide a short description.
-    -   **USE THE TOOL!** For each restaurant, you MUST use the \`getPlaceDetails\` tool to get its rating and location. You MUST pass both 'placeName' and 'destination' to the tool. For example: getPlaceDetails({ placeName: "Le Procope", destination: "{{{destination}}}" }). If the tool returns no rating or location, do not include them in the output.
-6.  **A list of transport suggestions:**
-    -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
+Generate a complete travel plan that includes:
+1.  **A list of up to 3 flight suggestions.**
+2.  **A list of up to 3 hotel/accommodation suggestions.**
+3.  **A list of up to 3 car rental suggestions.**
+4.  **A day-by-day itinerary.** For each day, you MUST provide:
+    -   **A specific date** based on the user's travel dates.
+    -   **A predicted weather** for that day and location.
+    -   **A creative, catchy title** for the day's plan.
+    -   **A list of activity recommendations:**
+        -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
+        -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
+        -   **USE THE TOOL!** For each place you recommend, you MUST use the \`getPlaceDetails\` tool to fetch its rating. For example: getPlaceDetails({ placeName: "Louvre Museum" }). If the tool returns no rating, do not include it in the output.
+    -   **A list of food/restaurant recommendations:**
+        -   Suggest specific restaurant names or unique local dishes to try.
+        -   For EACH restaurant, provide a short description.
+        -   **USE THE TOOL!** For each restaurant, you MUST use the \`getPlaceDetails\` tool to get its rating. For example: getPlaceDetails({ placeName: "Le Procope" }). If the tool returns no rating, do not include it in the output.
+    -   **A list of transport suggestions:**
+        -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating and location.** If the tool does not return a rating or location, simply omit those fields for that item. Do not make up data.
+-   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating.** If the tool does not return a rating, simply omit that field for that item. Do not make up data.
 -   **STRICTLY ADHERE to the output schema.**
--   **You MUST generate the entire response (titles, activities, food, transport, date, weather, etc.) in the requested language: {{{language}}}.**
-
-Please focus ONLY on the daily itinerary. Do not suggest flights, hotels, or car rentals.
+-   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
 `,
 });
 
@@ -167,23 +145,14 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     outputSchema: GeneratePersonalizedItineraryOutputSchema,
   },
   async input => {
-    const [itineraryResponse, flightSuggestions, hotelSuggestions, carRentalSuggestions] = await Promise.all([
-      prompt(input),
-      getFlightSuggestions(input.destination, input.travelDates, input.budget),
-      getHotelSuggestions(input.destination, input.travelDates, input.budget),
-      getCarRentalSuggestions(input.destination, input.budget)
-    ]);
+    // We are getting all suggestions (flights, hotels, etc.) directly from the main prompt now,
+    // so we don't need to call the separate mock API functions here.
+    const {output} = await prompt(input);
     
-    const itinerary = itineraryResponse.output;
-    if (!itinerary) {
-        throw new Error("Failed to generate itinerary. The AI model did not return a valid daily itinerary.");
+    if (!output) {
+        throw new Error("Failed to generate itinerary. The AI model did not return a valid response.");
     }
     
-    return {
-      dailyItinerary: itinerary.dailyItinerary,
-      flightSuggestions,
-      hotelSuggestions,
-      carRentalSuggestions,
-    };
+    return output;
   }
 );
