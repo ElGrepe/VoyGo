@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -48,11 +49,18 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
     setError(null);
     setResult(null);
 
+    // This is where we get the user preferences from the form.
+    // In a real app, you would pass the actual preferences from the initial form.
+    // For this example, we'll retrieve it from localStorage or a state management solution.
+    // As a placeholder, we're using a mock value.
+    const userPreferences = localStorage.getItem('voyai-preferences') || 'No specific preferences provided.';
+
+
     const response = await handleAdaptItinerary({
       itinerary: currentItinerary,
       weather,
-      location: 'User\'s current location', // Mocked location
-      preferences: 'User preferences from form', // Mocked preferences
+      location: 'User\'s current location', // This could be made dynamic in a real app
+      preferences: userPreferences,
       language: language,
     });
 

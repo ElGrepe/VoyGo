@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm, useWatch } from "react-hook-form";
@@ -71,6 +72,9 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
   const watchedFields = useWatch({ control: form.control });
 
   function onSubmit(values: ItineraryFormValues) {
+    // Save preferences to local storage to be used by the adapt itinerary dialog
+    localStorage.setItem('voyai-preferences', values.preferences);
+    
     const destination = `${values.city}, ${values.country}`;
     const formattedData = {
         ...values,

@@ -1,3 +1,4 @@
+
 // src/ai/flows/dynamic-itinerary-adaptation.ts
 'use server';
 
@@ -41,10 +42,9 @@ Current Itinerary: {{{itinerary}}}
 Weather Conditions: {{{weather}}}
 Current Location: {{{location}}}
 User Preferences: {{{preferences}}}
-Language: {{{language}}}
 
 Consider alternative indoor activities or nearby attractions based on the weather and location. Explain the reason for the changes. Return the adapted itinerary and the reason for the changes.
-IMPORTANT: You MUST generate the entire response in the requested language.`,
+IMPORTANT: You MUST generate the entire response (reason and new plan) in the requested language: {{{language}}}.`,
 });
 
 const adaptItineraryFlow = ai.defineFlow(
