@@ -41,6 +41,7 @@ const translations = {
     form_next_button: 'Next',
     form_generate_button: 'Generate My Trip',
     form_generating_button: 'Generating...',
+    form_new_trip_button: 'Create a New Trip',
 
     // ItineraryDisplay
     error_title: 'Error',
@@ -117,6 +118,7 @@ const translations = {
     form_next_button: 'Siguiente',
     form_generate_button: 'Generar Mi Viaje',
     form_generating_button: 'Generando...',
+    form_new_trip_button: 'Crear un Nuevo Viaje',
 
     // ItineraryDisplay
     error_title: 'Error',
@@ -190,6 +192,7 @@ const translations = {
     form_next_button: 'Suivant',
     form_generate_button: 'Générer Mon Voyage',
     form_generating_button: 'Génération...',
+    form_new_trip_button: 'Créer un nouveau voyage',
     error_title: 'Erreur',
     itinerary_awaits_title: 'Votre Itinéraire Vous Attend',
     itinerary_awaits_subtitle: 'Remplissez le formulaire pour générer votre plan de voyage personnalisé.',
@@ -257,6 +260,7 @@ const translations = {
     form_next_button: 'Nächste',
     form_generate_button: 'Meine Reise generieren',
     form_generating_button: 'Generiere...',
+    form_new_trip_button: 'Eine neue Reise erstellen',
     error_title: 'Fehler',
     itinerary_awaits_title: 'Ihre Reiseroute wartet',
     itinerary_awaits_subtitle: 'Füllen Sie das Formular aus, um Ihren persönlichen Reiseplan zu erstellen.',

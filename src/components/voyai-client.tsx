@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages } from 'lucide-react';
+import { Globe, Languages, PlusCircle } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -42,6 +42,11 @@ function VoyaiApp() {
     
     setIsLoading(false);
   };
+  
+  const handleNewTrip = () => {
+    setItinerary(null);
+    setError(null);
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
@@ -86,10 +91,21 @@ function VoyaiApp() {
         
         <div className="container mx-auto px-4 py-8 md:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 sticky top-20">
-              <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
-            </div>
-            <div ref={resultsRef} className="lg:col-span-8">
+            {!itinerary && !isLoading && (
+              <div className="lg:col-span-4 sticky top-20">
+                <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
+              </div>
+            )}
+            
+            <div ref={resultsRef} className={itinerary || isLoading ? "lg:col-span-12" : "lg:col-span-8"}>
+               {itinerary && !isLoading && (
+                 <div className="mb-8 text-center">
+                    <Button onClick={handleNewTrip} size="lg">
+                      <PlusCircle className="mr-2 h-5 w-5" />
+                      {t('form_new_trip_button')}
+                    </Button>
+                  </div>
+               )}
               <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
             </div>
           </div>
