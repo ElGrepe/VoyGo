@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -11,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import TourGuideChat from "./tour-guide-chat";
+import Link from "next/link";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -59,6 +60,12 @@ function VoyaiApp() {
             <span className="font-bold text-2xl font-headline text-primary">VoyAI</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
+            <Link href="/profile">
+              <Button variant="ghost" size="icon">
+                <User />
+                <span className="sr-only">Profile</span>
+              </Button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -88,7 +95,7 @@ function VoyaiApp() {
                  </h1>
               </div>
               <p className="text-lg text-muted-foreground md:text-xl">
-                 {t('hero_title')}
+                 Your Personal AI Travel Agent
               </p>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
                 {t('hero_subtitle')}

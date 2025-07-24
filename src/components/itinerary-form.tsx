@@ -19,7 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/language-context";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { cn } from "@/lib/utils";
@@ -68,6 +68,21 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
       preferences: "",
     },
   });
+
+  useEffect(() => {
+    try {
+      const savedPrefs = localStorage.getItem('voyai-user-preferences');
+      if (savedPrefs) {
+        const { company, budget, preferences } = JSON.parse(savedPrefs);
+        if (company) form.setValue('company', company);
+        if (budget) form.setValue('budget', budget);
+        if (preferences) form.setValue('preferences', preferences);
+      }
+    } catch (error) {
+        console.error("Failed to parse user preferences from localStorage", error);
+    }
+  }, [form]);
+
 
   const watchedFields = useWatch({ control: form.control });
 
