@@ -48,14 +48,14 @@ export async function getHotelSuggestions(destination: string) {
     const response = await fetch(url, options);
     const result = await response.json();
 
-    if (result && result.data && result.data.hotels) {
+    if (result && result.data && Array.isArray(result.data.hotels)) {
       return result.data.hotels.slice(0, 3).map((hotel: any) => ({
         name: hotel.hotel_name || 'Unknown Hotel',
         price: hotel.price_per_night_formatted || 'N/A',
         type: hotel.accommodation_type || 'Hotel'
       }));
     } else {
-      console.warn("Unexpected response structure from RapidAPI for hotels:", result);
+      console.warn("Unexpected response structure from RapidAPI for hotels or no hotels found:", result);
     }
 
   } catch (error) {
@@ -76,7 +76,7 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
   console.log(`Fetching car rentals for ${destination} with budget ${budget} from RapidAPI`);
 
   const apiKey = process.env.RAPIDAPI_KEY;
-  const apiHost = process.env.RAPIDAPI_HOST;
+  const apiHost = process.env.RAPIDAPI_HOST_CARS;
 
   if (!apiKey || !apiHost) {
     console.warn("RapidAPI key or host not found in .env file. Returning mock data.");
