@@ -16,16 +16,60 @@ export async function getFlightSuggestions(destination: string, travelDates: str
   ];
 }
 
-// Mock function to get hotel suggestions
-export async function getHotelSuggestions(destination: string, travelDates: string, budget: string) {
-  console.log(`Fetching hotels for ${destination} on ${travelDates} with budget ${budget}`);
-  // In a real app, you would call an API like Booking.com or Expedia here.
+// Function to get hotel suggestions from RapidAPI
+export async function getHotelSuggestions(destination: string) {
+  console.log(`Fetching hotels for ${destination} from RapidAPI`);
+  
+  const apiKey = process.env.RAPIDAPI_KEY;
+  const apiHost = process.env.RAPIDAPI_HOST;
+
+  if (!apiKey || !apiHost) {
+    console.warn("RapidAPI key or host not found in .env file. Returning mock data.");
+    return [
+      { name: 'The AI Palace (Mock)', price: '$150/night', type: 'Hotel' },
+      { name: 'Cloud-Nest B&B (Mock)', price: '$90/night', type: 'Airbnb' },
+      { name: 'The Coder\'s Hostel (Mock)', price: '$40/night', type: 'Hostel' },
+    ];
+  }
+
+  // A real implementation would need to convert the destination to a city ID first.
+  // For now, we'll use a fixed location as an example.
+  const url = `https://${apiHost}/api/v1/hotels/searchHotelsByCity?city_name=${encodeURIComponent(destination)}&currency_code=USD`;
+  
+  const options = {
+    method: 'GET',
+    headers: {
+      'x-rapidapi-key': apiKey,
+      'x-rapidapi-host': apiHost
+    }
+  };
+  
+  try {
+    const response = await fetch(url, options);
+    const result = await response.json();
+
+    if (result && result.data && result.data.hotels) {
+      return result.data.hotels.slice(0, 3).map((hotel: any) => ({
+        name: hotel.hotel_name || 'Unknown Hotel',
+        price: hotel.price_per_night_formatted || 'N/A',
+        type: hotel.accommodation_type || 'Hotel'
+      }));
+    } else {
+      console.warn("Unexpected response structure from RapidAPI for hotels:", result);
+    }
+
+  } catch (error) {
+     console.error('Error fetching hotels from RapidAPI:', error);
+  }
+
+  // Fallback to mock data
   return [
-    { name: 'The AI Palace', price: '$150/night', type: 'Hotel' },
-    { name: 'Cloud-Nest B&B', price: '$90/night', type: 'Airbnb' },
-    { name: 'The Coder\'s Hostel', price: '$40/night', type: 'Hostel' },
+    { name: 'The AI Palace (Fallback)', price: '$150/night', type: 'Hotel' },
+    { name: 'Cloud-Nest B&B (Fallback)', price: '$90/night', type: 'Airbnb' },
+    { name: 'The Coder\'s Hostel (Fallback)', price: '$40/night', type: 'Hostel' },
   ];
 }
+
 
 // Function to get car rental suggestions from RapidAPI
 export async function getCarRentalSuggestions(destination: string, budget: string) {
@@ -45,7 +89,7 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
 
   // A real implementation would need to convert the destination to lat/long first.
   // For now, we'll use a fixed location as an example.
-  const url = 'https://booking-com15.p.rapidapi.com/api/v1/cars/searchCarRentals?pick_up_latitude=40.639&pick_up_longitude=-73.779&drop_off_latitude=40.639&drop_off_longitude=-73.779&pick_up_time=10%3A00&drop_off_time=10%3A00&driver_age=30&currency_code=USD';
+  const url = `https://${apiHost}/api/v1/cars/searchCarRentals?pick_up_latitude=40.639&pick_up_longitude=-73.779&drop_off_latitude=40.639&drop_off_longitude=-73.779&pick_up_time=10%3A00&drop_off_time=10%3A00&driver_age=30&currency_code=USD`;
   
   const options = {
     method: 'GET',
