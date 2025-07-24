@@ -107,6 +107,7 @@ const getPlaceDetailsTool = ai.defineTool(
     },
     async (input) => {
         const details = await getPlaceDetails(input.placeName, input.destination);
+        // Return an empty object if no details are found to avoid breaking the flow.
         if (!details) {
             return {};
         }
@@ -151,7 +152,7 @@ Generate a day-by-day itinerary. For each day, you MUST provide:
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating and location.** This is not optional.
+-   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating and location.** If the tool does not return a rating or location, simply omit those fields for that item. Do not make up data.
 -   **STRICTLY ADHERE to the output schema.**
 -   **You MUST generate the entire response (titles, activities, food, transport, date, weather, etc.) in the requested language: {{{language}}}.**
 
@@ -175,7 +176,7 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     
     const itinerary = itineraryResponse.output;
     if (!itinerary) {
-        throw new Error("Failed to generate itinerary.");
+        throw new Error("Failed to generate itinerary. The AI model did not return a valid daily itinerary.");
     }
     
     return {

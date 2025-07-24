@@ -4,9 +4,9 @@
 
 export interface PlaceDetails {
   name: string;
-  rating: number;
-  address: string;
-  location: {
+  rating?: number;
+  address?: string;
+  location?: {
     lat: number;
     lng: number;
   };
@@ -23,7 +23,7 @@ export interface PlaceDetails {
 export async function getPlaceDetails(placeName: string, destination: string): Promise<PlaceDetails | null> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   if (!apiKey) {
-    console.log("Google Places API key not found. Falling back to mock data.");
+    // console.log("Google Places API key not found. Falling back to mock data.");
     // Fallback to mock data if API key is not available
     return getMockPlaceDetails(placeName, destination);
   }
@@ -39,7 +39,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
             'Content-Type': 'application/json',
             'X-Goog-Api-Key': apiKey,
             // Request id, displayName, and location in the field mask
-            'X-Goog-FieldMask': 'places.id,places.displayName,places.location',
+            'X-Goog-FieldMask': 'places.id,places.displayName,places.location,places.rating,places.formattedAddress',
         },
         body: JSON.stringify({ textQuery: textSearchQuery }),
     });
@@ -52,32 +52,17 @@ export async function getPlaceDetails(placeName: string, destination: string): P
     const searchResult = await searchResponse.json();
 
     if (!searchResult.places || searchResult.places.length === 0) {
-      console.log(`No real place found for query: ${textSearchQuery}. Using mock data.`);
+      // console.log(`No real place found for query: ${textSearchQuery}. Using mock data.`);
       return getMockPlaceDetails(placeName, destination);
     }
 
     const place = searchResult.places[0];
-    const placeId = place.id;
-
-    // Step 2: Get Place Details using the Place ID
-    // We request rating, formattedAddress, and confirm location again.
-    const detailsUrl = `https://places.googleapis.com/v1/places/${placeId}?fields=id,displayName,rating,formattedAddress,location&key=${apiKey}`;
-    
-    const detailsResponse = await fetch(detailsUrl);
-    
-    if (!detailsResponse.ok) {
-        console.error(`Places API details request failed with status ${detailsResponse.status}: ${await detailsResponse.text()}`);
-        return getMockPlaceDetails(placeName, destination);
-    }
-
-    const detailsResult = await detailsResponse.json();
 
     return {
-      name: detailsResult.displayName || place.displayName,
-      rating: detailsResult.rating || 0,
-      address: detailsResult.formattedAddress || destination,
-      // Ensure we get location from either the details call or the initial search
-      location: detailsResult.location || place.location || { lat: 0, lng: 0 },
+      name: place.displayName,
+      rating: place.rating,
+      address: place.formattedAddress,
+      location: place.location ? { lat: place.location.latitude, lng: place.location.longitude } : undefined,
     };
 
   } catch (error) {
@@ -89,7 +74,7 @@ export async function getPlaceDetails(placeName: string, destination: string): P
 
 // Mock function to get place details, used as a fallback.
 function getMockPlaceDetails(placeName: string, destination: string): Promise<PlaceDetails | null> {
-  console.log(`Using mock place details for ${placeName} in ${destination}`);
+  // console.log(`Using mock place details for ${placeName} in ${destination}`);
   
   let hash = 0;
   for (let i = 0; i < placeName.length; i++) {
@@ -107,13 +92,13 @@ function getMockPlaceDetails(placeName: string, destination: string): Promise<Pl
     }
 
   const baseCoords: { [key: string]: { lat: number; lng: number } } = {
-        'Paris, France': { lat: 48.8566, lng: 2.3522 },
-        'Tokyo, Japan': { lat: 35.6762, lng: 139.6503 },
-        'New York, United States': { lat: 40.7128, lng: -74.0060 },
+        'paris': { lat: 48.8566, lng: 2.3522 },
+        'tokyo': { lat: 35.6762, lng: 139.6503 },
+        'new york': { lat: 40.7128, lng: -74.0060 },
         'default': { lat: 40.7128, lng: -74.0060 }
   };
   
-  const destKey = Object.keys(baseCoords).find(key => destination.includes(key)) || 'default';
+  const destKey = Object.keys(baseCoords).find(key => destination.toLowerCase().includes(key)) || 'default';
   const base = baseCoords[destKey];
 
 
