@@ -81,9 +81,15 @@ function VoyaiApp() {
         <section className="w-full py-12 md:py-24 lg:py-28 bg-card shadow-sm">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
-              <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none font-headline">
-                {t('hero_title')}
-              </h1>
+              <div className="inline-flex items-center gap-4">
+                 <Globe className="h-16 w-16 text-primary" />
+                 <h1 className="text-6xl font-bold tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl/none font-headline">
+                    VoyAI
+                 </h1>
+              </div>
+              <p className="text-lg text-muted-foreground md:text-xl">
+                 {t('hero_title')}
+              </p>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
                 {t('hero_subtitle')}
               </p>
