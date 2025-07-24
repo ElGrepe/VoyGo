@@ -2,6 +2,10 @@ export interface Recommendation {
   name: string;
   description: string;
   rating?: number;
+  location?: {
+    lat: number;
+    lng: number;
+  }
 }
 
 export interface ItineraryDay {

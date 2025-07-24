@@ -15,7 +15,7 @@ type MapDisplayProps = {
 };
 
 export default function MapDisplay({ points }: MapDisplayProps) {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_PLACES_API_KEY;
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
   const center = useMemo(() => {
     if (points.length === 0) {
@@ -52,7 +52,7 @@ export default function MapDisplay({ points }: MapDisplayProps) {
         <MapPin className="h-8 w-8 mb-2" />
         <AlertTitle>Map is not available</AlertTitle>
         <AlertDescription>
-          A Google Maps API key is not configured. Please add `GOOGLE_PLACES_API_KEY` to your `.env` file to see the map.
+          A Google Maps API key is not configured. Please add `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` to your `.env` file to see the map.
         </AlertDescription>
       </Alert>
     );

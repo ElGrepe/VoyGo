@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User, Map } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -13,6 +13,8 @@ import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import MapDisplay from "./map-display";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -51,6 +53,15 @@ function VoyaiApp() {
     setError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  const mapPoints = useMemo(() => {
+    if (!itinerary) return [];
+    return itinerary.dailyItinerary.flatMap(day => 
+      [...day.activities, ...day.food]
+        .filter(item => !!item.location)
+        .map(item => ({...item.location!, name: item.name }))
+    );
+  }, [itinerary]);
 
 
   return (
@@ -93,31 +104,17 @@ function VoyaiApp() {
       </header>
 
       <main className="flex-1">
-        <section className="w-full py-12 md:py-16 lg:py-20 bg-card shadow-sm">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center space-y-4 text-center">
-              <div className="inline-flex items-center gap-4">
-                 <Globe className="h-16 w-16 text-primary" />
-                 <h1 className="text-6xl font-bold tracking-tighter sm:text-7xl md:text-8xl font-headline">
-                    VoyAI
-                 </h1>
-              </div>
-              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                {t('hero_subtitle')}
-              </p>
-            </div>
-          </div>
-        </section>
-        
-        <div ref={resultsRef} className="container mx-auto px-4 py-8 md:py-12">
+        <div className="container mx-auto px-4 py-8 md:py-12">
            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <div className="sticky top-24">
-                <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
+                 <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
               </div>
             </div>
             <div className="lg:col-span-8">
-              <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
+              <div ref={resultsRef} className="scroll-mt-24">
+                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} mapPoints={mapPoints} />
+              </div>
             </div>
            </div>
         </div>

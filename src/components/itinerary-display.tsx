@@ -5,19 +5,23 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Accordion } from '@/components/ui/accordion';
 import DayCard from './day-card';
-import { AlertTriangle, Info, Plane, Hotel, Car } from 'lucide-react';
+import { AlertTriangle, Info, Plane, Hotel, Car, Map as MapIcon, List } from 'lucide-react';
 import type { GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import type { ItineraryDay } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useLanguage } from '@/context/language-context';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import MapDisplay from './map-display';
+
 
 type ItineraryDisplayProps = {
   itinerary: GeneratePersonalizedItineraryOutput | null;
   isLoading: boolean;
   error: string | null;
+  mapPoints: { lat: number, lng: number, name: string }[];
 };
 
-export default function ItineraryDisplay({ itinerary, isLoading, error }: ItineraryDisplayProps) {
+export default function ItineraryDisplay({ itinerary, isLoading, error, mapPoints }: ItineraryDisplayProps) {
   const { t } = useLanguage();
 
   if (isLoading) {
@@ -36,7 +40,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
 
   if (!itinerary || !itinerary.dailyItinerary || itinerary.dailyItinerary.length === 0) {
     return (
-       <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-xl h-full">
+       <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-xl h-[60vh]">
         <Info className="h-12 w-12 text-muted-foreground mb-4" />
         <h3 className="text-xl font-semibold mb-2 font-headline">{t('itinerary_awaits_title')}</h3>
         <p className="text-muted-foreground">{t('itinerary_awaits_subtitle')}</p>
@@ -47,22 +51,38 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
   const { dailyItinerary, flightSuggestions, hotelSuggestions, carRentalSuggestions } = itinerary;
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight mb-4 font-headline">{t('your_trip_title')}</h2>
-        <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
-          {dailyItinerary.map((day: ItineraryDay, index: number) => (
-            <DayCard key={index} day={day} index={index} />
-          ))}
-        </Accordion>
+    <Tabs defaultValue="itinerary" className="w-full">
+      <div className="flex justify-between items-center mb-4">
+         <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
+        <TabsList>
+          <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>Itinerary</TabsTrigger>
+          <TabsTrigger value="map"><MapIcon className="w-4 h-4 mr-2"/>Map</TabsTrigger>
+        </TabsList>
       </div>
+      
+      <TabsContent value="itinerary">
+        <div className="space-y-8">
+            <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+            {dailyItinerary.map((day: ItineraryDay, index: number) => (
+                <DayCard key={index} day={day} index={index} />
+            ))}
+            </Accordion>
 
-      <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
-        <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
-        <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
-        <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
-      </div>
-    </div>
+            <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
+            <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
+            <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
+            <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
+            </div>
+        </div>
+      </TabsContent>
+
+       <TabsContent value="map">
+         <Card className="h-[calc(100vh-220px)] w-full overflow-hidden rounded-lg shadow-md">
+            <MapDisplay points={mapPoints} />
+         </Card>
+      </TabsContent>
+    </Tabs>
+
   );
 }
 
@@ -90,7 +110,10 @@ const SuggestionSection = ({ title, icon, suggestions, renderItem }: { title: st
 
 const LoadingSkeleton = () => (
   <div className="space-y-6">
-    <Skeleton className="h-10 w-3/4" />
+    <div className="flex justify-between items-center">
+        <Skeleton className="h-10 w-1/2" />
+        <Skeleton className="h-10 w-1/4" />
+    </div>
     <div className="space-y-4">
       <div className="space-y-2">
         <Skeleton className="h-12 w-full" />
