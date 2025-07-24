@@ -18,8 +18,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  devServer: {
-    allowedHosts: ['https://*.cloudworkstations.dev'],
+  experimental: {
+    allowedDevOrigins: ["https://*.cloudworkstations.dev"],
   },
 };
 
