@@ -17,6 +17,7 @@ const AdaptItineraryInputSchema = z.object({
   weather: z.string().describe('The current weather conditions.'),
   location: z.string().describe('The current location of the user.'),
   preferences: z.string().describe('The user preferences for the trip (food, activities, comfort level).'),
+  language: z.string().optional().describe('The language in which to generate the itinerary. Use ISO 639-1 format (e.g., "en", "es", "fr").'),
 });
 export type AdaptItineraryInput = z.infer<typeof AdaptItineraryInputSchema>;
 
@@ -40,8 +41,10 @@ Current Itinerary: {{{itinerary}}}
 Weather Conditions: {{{weather}}}
 Current Location: {{{location}}}
 User Preferences: {{{preferences}}}
+Language: {{{language}}}
 
-Consider alternative indoor activities or nearby attractions based on the weather and location. Explain the reason for the changes. Return the adapted itinerary and the reason for the changes.`, 
+Consider alternative indoor activities or nearby attractions based on the weather and location. Explain the reason for the changes. Return the adapted itinerary and the reason for the changes.
+IMPORTANT: You MUST generate the entire response in the requested language.`,
 });
 
 const adaptItineraryFlow = ai.defineFlow(

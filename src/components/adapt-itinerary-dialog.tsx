@@ -30,7 +30,7 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
   const [result, setResult] = useState<{ adaptedItinerary: string, reason: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const currentItinerary = `
     Title: ${day.title}
@@ -53,6 +53,7 @@ export default function AdaptItineraryDialog({ day }: AdaptItineraryDialogProps)
       weather,
       location: 'User\'s current location', // Mocked location
       preferences: 'User preferences from form', // Mocked preferences
+      language: language,
     });
 
     if (response.error) {
