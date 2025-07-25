@@ -11,7 +11,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { getFlightSuggestions, getHotelSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
+import { getFlightSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
   destination: z.string().describe('The desired travel destination.'),
@@ -143,10 +143,9 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
   async input => {
     
     // Call the main prompt and the external APIs in parallel
-    const [llmResponse, flightSuggestions, hotelSuggestions, carRentalSuggestions] = await Promise.all([
+    const [llmResponse, flightSuggestions, carRentalSuggestions] = await Promise.all([
         prompt(input),
         getFlightSuggestions(input.destination, input.travelDates, input.budget),
-        getHotelSuggestions(input.destination),
         getCarRentalSuggestions(input.destination, input.budget)
     ]);
     
@@ -160,7 +159,7 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     return {
         dailyItinerary: output.dailyItinerary,
         flightSuggestions: flightSuggestions,
-        hotelSuggestions: hotelSuggestions,
+        hotelSuggestions: input.hotelSuggestions || [],
         carRentalSuggestions: carRentalSuggestions
     };
   }

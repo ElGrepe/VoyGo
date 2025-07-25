@@ -6,21 +6,43 @@ import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
 import { Globe, Languages, PlusCircle, User } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
-import { handleGenerateItinerary } from "@/app/actions";
+import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
+import { HotelSuggestion } from "@/services/travel-api";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  const [hotelSuggestions, setHotelSuggestions] = useState<HotelSuggestion[] | null>(null);
+  const [isHotelLoading, setIsHotelLoading] = useState(false);
+  const [hotelError, setHotelError] = useState<string | null>(null);
+
   const { toast } = useToast();
   const { setLanguage, t, language } = useLanguage();
   const resultsRef = useRef<HTMLDivElement>(null);
+
+  const handleFetchHotels = async (destination: string) => {
+    setIsHotelLoading(true);
+    setHotelError(null);
+    setHotelSuggestions(null);
+
+    const result = await handleGetHotelSuggestions(destination);
+    
+    if (result.error) {
+        setHotelError(result.error);
+        toast({ variant: "destructive", title: "Error fetching hotels", description: result.error });
+    } else if (result.hotels) {
+        setHotelSuggestions(result.hotels);
+    }
+    setIsHotelLoading(false);
+  }
 
   const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => {
     setIsLoading(true);
@@ -49,6 +71,8 @@ function VoyaiApp() {
   const handleNewTrip = () => {
     setItinerary(null);
     setError(null);
+    setHotelSuggestions(null);
+    setHotelError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -61,7 +85,7 @@ function VoyaiApp() {
             <span className="font-bold text-2xl font-headline text-primary">VoyAI</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
-             {itinerary && !isLoading && (
+             {(itinerary || hotelSuggestions) && !isLoading && (
                 <Button onClick={handleNewTrip} variant="outline" size="sm">
                   <PlusCircle className="mr-2 h-4 w-4" />
                   {t('form_new_trip_button')}
@@ -96,7 +120,14 @@ function VoyaiApp() {
            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <div className="sticky top-24">
-                 <ItineraryForm onGenerate={handleGenerate} isLoading={isLoading} />
+                 <ItineraryForm 
+                    onGenerate={handleGenerate} 
+                    isLoading={isLoading} 
+                    onFetchHotels={handleFetchHotels}
+                    isHotelLoading={isHotelLoading}
+                    hotelSuggestions={hotelSuggestions}
+                    hotelError={hotelError}
+                 />
               </div>
             </div>
             <div className="lg:col-span-8">

@@ -16,7 +16,7 @@ import {
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe } from "lucide-react";
+import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe, Search, Hotel } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState, useEffect } from "react";
@@ -27,6 +27,8 @@ import { format } from "date-fns";
 import { Calendar } from "./ui/calendar";
 import { DateRange } from "react-day-picker";
 import { countries, Country } from "@/lib/countries";
+import HotelSuggestions from "./hotel-suggestions";
+import { HotelSuggestion } from "@/services/travel-api";
 
 const formSchema = z.object({
   country: z.string({ required_error: "Please select a country." }),
@@ -38,10 +40,10 @@ const formSchema = z.object({
       message: "Start date must be before end date.",
       path: ["from"],
   }),
-  company: z.string({ required_error: "Please select who you are traveling with." }).min(1, "Please select who you are traveling with."),
-  budget: z.string({ required_error: "Please select a budget." }).min(1, "Please select a budget."),
-  mood: z.string({ required_error: "Please select your current mood." }).min(1, "Please select your current mood."),
-  preferences: z.string().min(10, { message: "Tell us a bit more about your preferences." }),
+  company: z.string().optional(),
+  budget: z.string().optional(),
+  mood: z.string().optional(),
+  preferences: z.string().optional(),
 });
 
 type ItineraryFormValues = z.infer<typeof formSchema>;
@@ -49,12 +51,17 @@ type ItineraryFormValues = z.infer<typeof formSchema>;
 type ItineraryFormProps = {
   onGenerate: (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => void;
   isLoading: boolean;
+  onFetchHotels: (destination: string) => void;
+  isHotelLoading: boolean;
+  hotelSuggestions: HotelSuggestion[] | null;
+  hotelError: string | null;
 };
 
-export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormProps) {
+export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, isHotelLoading, hotelSuggestions, hotelError }: ItineraryFormProps) {
     const [step, setStep] = useState(1);
     const { t } = useLanguage();
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const [hotelsFetched, setHotelsFetched] = useState(false);
 
   const form = useForm<ItineraryFormValues>({
     resolver: zodResolver(formSchema),
@@ -83,11 +90,11 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     }
   }, [form]);
 
-
   const watchedFields = useWatch({ control: form.control });
 
   function onSubmit(values: ItineraryFormValues) {
-    localStorage.setItem('voyai-preferences', values.preferences);
+    if (!hotelsFetched) return;
+    localStorage.setItem('voyai-preferences', values.preferences || '');
     
     const countryObj = countries.find(c => c.name === values.country);
     const destination = `${values.city}, ${countryObj?.name || values.country}`;
@@ -95,28 +102,56 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
     const formattedData = {
         destination,
         travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`,
-        budget: values.budget,
-        preferences: values.preferences,
-        mood: values.mood,
-        company: values.company,
+        budget: values.budget || '',
+        preferences: values.preferences || '',
+        mood: values.mood || '',
+        company: values.company || '',
+        hotelSuggestions: hotelSuggestions || [],
     };
     onGenerate(formattedData);
   }
+
+  const handleFetchHotelsClick = () => {
+    const values = form.getValues();
+    const countryObj = countries.find(c => c.name === values.country);
+    const destination = `${values.city}, ${countryObj?.name || values.country}`;
+    onFetchHotels(destination);
+    setHotelsFetched(true);
+    setStep(2); // Move to the next step after fetching hotels
+  };
 
     const handleCountryChange = (countryName: string) => {
         const country = countries.find(c => c.name === countryName) || null;
         setSelectedCountry(country);
         form.setValue("country", countryName);
         form.setValue("city", "");
+        setHotelsFetched(false); // Reset when country changes
+    }
+    
+    const handleCityChange = (cityName: string) => {
+        form.setValue("city", cityName);
+        setHotelsFetched(false); // Reset when city changes
+    }
+    
+    const handleDateChange = (dateRange: DateRange | undefined) => {
+        form.setValue("travelDates", dateRange);
+        setHotelsFetched(false); // Reset when dates change
     }
 
     const nextStep = () => setStep((s) => s + 1);
-    const prevStep = () => setStep((s) => s - 1);
+    const prevStep = () => {
+        if (step === 2) {
+            setHotelsFetched(false);
+        }
+        setStep((s) => s - 1)
+    };
+    
 
-    const isStep1Valid = watchedFields.country && watchedFields.city && watchedFields.travelDates?.from && watchedFields.travelDates?.to;
-    const isStep2Valid = isStep1Valid && watchedFields.company;
+    const isStep1Valid = !!(watchedFields.country && watchedFields.city && watchedFields.travelDates?.from && watchedFields.travelDates?.to);
+    const isStep2Valid = isStep1Valid && hotelsFetched && watchedFields.company;
     const isStep3Valid = isStep2Valid && watchedFields.budget;
     const isStep4Valid = isStep3Valid && watchedFields.mood;
+    const isFinalStepValid = isStep4Valid && watchedFields.preferences && watchedFields.preferences.length >= 10;
 
   return (
     <Card className="shadow-lg">
@@ -125,11 +160,8 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
           <CardHeader>
             <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
             <CardDescription>
-                {step === 1 && t('form_step1_desc')}
-                {step === 2 && t('form_step2_desc')}
-                {step === 3 && t('form_step3_desc')}
-                {step === 4 && t('form_step4_desc')}
-                {step === 5 && t('form_step5_desc')}
+                {step === 1 && "First, let's find some hotels for your destination."}
+                {step > 1 && hotelsFetched && "Great! Now, let's personalize your itinerary."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -169,7 +201,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                                 <FormLabel>City</FormLabel>
                                 <div className="relative">
                                     <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <Select onValueChange={handleCityChange} defaultValue={field.value}>
                                     <FormControl>
                                         <SelectTrigger className="pl-10">
                                         <SelectValue placeholder="Select a city" />
@@ -226,7 +258,7 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                                     mode="range"
                                     defaultMonth={field.value?.from}
                                     selected={field.value as DateRange}
-                                    onSelect={field.onChange}
+                                    onSelect={handleDateChange}
                                     numberOfMonths={2}
                                   />
                                 </PopoverContent>
@@ -237,111 +269,122 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                         />
                   </div>
               )}
-              {step === 2 && (
-                   <FormField
-                    control={form.control}
-                    name="company"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('form_company_label')}</FormLabel>
-                        <div className="relative">
-                           <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="pl-10">
-                                <SelectValue placeholder={t('form_company_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="Solo">{t('form_company_solo')}</SelectItem>
-                              <SelectItem value="Couple">{t('form_company_couple')}</SelectItem>
-                              <SelectItem value="Family">{t('form_company_family')}</SelectItem>
-                              <SelectItem value="Friends">{t('form_company_friends')}</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-              )}
-               {step === 3 && (
-                  <FormField
-                    control={form.control}
-                    name="budget"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('form_budget_label')}</FormLabel>
-                        <div className="relative">
-                           <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="pl-10">
-                                <SelectValue placeholder={t('form_budget_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="Budget-Friendly">{t('form_budget_friendly')}</SelectItem>
-                              <SelectItem value="Mid-Range">{t('form_budget_mid')}</SelectItem>
-                              <SelectItem value="Luxury">{t('form_budget_luxury')}</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-               )}
-              {step === 4 && (
-                   <FormField
-                    control={form.control}
-                    name="mood"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('form_mood_label')}</FormLabel>
-                        <div className="relative">
-                           <Smile className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="pl-10">
-                                <SelectValue placeholder={t('form_mood_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="Adventurous">{t('form_mood_adventurous')}</SelectItem>
-                              <SelectItem value="Relaxed">{t('form_mood_relaxed')}</SelectItem>
-                              <SelectItem value="Romantic">{t('form_mood_romantic')}</SelectItem>
-                              <SelectItem value="Spontaneous">{t('form_mood_spontaneous')}</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-              )}
-              {step === 5 && (
-                   <FormField
-                    control={form.control}
-                    name="preferences"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('form_prefs_label')}</FormLabel>
-                         <div className="relative">
-                          <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                          <FormControl>
-                            <Textarea
-                              placeholder={t('form_prefs_placeholder')}
-                              className="resize-none pl-10"
-                              {...field}
+            
+            {hotelsFetched && (
+                <>
+                    <HotelSuggestions hotels={hotelSuggestions} isLoading={isHotelLoading} error={hotelError} />
+
+                    <div className="space-y-4 animate-in fade-in duration-500">
+                        {step === 2 && (
+                             <FormField
+                              control={form.control}
+                              name="company"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>{t('form_company_label')}</FormLabel>
+                                  <div className="relative">
+                                     <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                      <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                          <SelectValue placeholder={t('form_company_placeholder')} />
+                                        </SelectTrigger>
+                                      </FormControl>
+                                      <SelectContent>
+                                        <SelectItem value="Solo">{t('form_company_solo')}</SelectItem>
+                                        <SelectItem value="Couple">{t('form_company_couple')}</SelectItem>
+                                        <SelectItem value="Family">{t('form_company_family')}</SelectItem>
+                                        <SelectItem value="Friends">{t('form_company_friends')}</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
                             />
-                          </FormControl>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-              )}
+                        )}
+                         {step === 3 && (
+                            <FormField
+                              control={form.control}
+                              name="budget"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>{t('form_budget_label')}</FormLabel>
+                                  <div className="relative">
+                                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                      <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                          <SelectValue placeholder={t('form_budget_placeholder')} />
+                                        </SelectTrigger>
+                                      </FormControl>
+                                      <SelectContent>
+                                        <SelectItem value="Budget-Friendly">{t('form_budget_friendly')}</SelectItem>
+                                        <SelectItem value="Mid-Range">{t('form_budget_mid')}</SelectItem>
+                                        <SelectItem value="Luxury">{t('form_budget_luxury')}</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                         )}
+                        {step === 4 && (
+                             <FormField
+                              control={form.control}
+                              name="mood"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>{t('form_mood_label')}</FormLabel>
+                                  <div className="relative">
+                                     <Smile className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                      <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                          <SelectValue placeholder={t('form_mood_placeholder')} />
+                                        </SelectTrigger>
+                                      </FormControl>
+                                      <SelectContent>
+                                        <SelectItem value="Adventurous">{t('form_mood_adventurous')}</SelectItem>
+                                        <SelectItem value="Relaxed">{t('form_mood_relaxed')}</SelectItem>
+                                        <SelectItem value="Romantic">{t('form_mood_romantic')}</SelectItem>
+                                        <SelectItem value="Spontaneous">{t('form_mood_spontaneous')}</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                        )}
+                        {step === 5 && (
+                             <FormField
+                              control={form.control}
+                              name="preferences"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>{t('form_prefs_label')}</FormLabel>
+                                   <div className="relative">
+                                    <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                                    <FormControl>
+                                      <Textarea
+                                        placeholder={t('form_prefs_placeholder')}
+                                        className="resize-none pl-10"
+                                        {...field}
+                                      />
+                                    </FormControl>
+                                  </div>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                        )}
+                    </div>
+                </>
+            )}
+
+
           </CardContent>
           <CardFooter className="flex justify-between">
              {step > 1 && (
@@ -350,18 +393,26 @@ export default function ItineraryForm({ onGenerate, isLoading }: ItineraryFormPr
                     {t('form_back_button')}
                 </Button>
             )}
-            {step < 5 && (
+
+            {step === 1 && (
+                 <Button type="button" onClick={handleFetchHotelsClick} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground ml-auto" disabled={!isStep1Valid || isHotelLoading}>
+                    {isHotelLoading ? <Spinner /> : <><Hotel className="mr-2 h-4 w-4" /> Search Hotels</>}
+                 </Button>
+            )}
+
+            {step > 1 && step < 5 && hotelsFetched && (
                  <Button type="button" onClick={nextStep} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground ml-auto" disabled={
-                    (step === 1 && !isStep1Valid) ||
                     (step === 2 && !isStep2Valid) ||
                     (step === 3 && !isStep3Valid) ||
-                    (step === 4 && !isStep4Valid)
+                    (step === 4 && !isStep4Valid) ||
+                    isLoading
                  }>
                     {t('form_next_button')}
                  </Button>
             )}
-            {step === 5 && (
-                <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isLoading}>
+
+            {step === 5 && hotelsFetched && (
+                <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isLoading || !isFinalStepValid}>
                   {isLoading ? (
                     <>
                       <Spinner className="mr-2 h-4 w-4" />

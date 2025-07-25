@@ -4,6 +4,12 @@
  * In a real application, these functions would make API calls to external services.
  */
 
+export interface HotelSuggestion {
+    name: string;
+    price: string;
+    type: string;
+}
+
 // Mock function to get flight suggestions
 export async function getFlightSuggestions(destination: string, travelDates: string, budget: string) {
   console.log(`Fetching flights for ${destination} on ${travelDates} with budget ${budget}`);
@@ -17,7 +23,7 @@ export async function getFlightSuggestions(destination: string, travelDates: str
 }
 
 // Function to get hotel suggestions from RapidAPI
-export async function getHotelSuggestions(destination: string): Promise<{ name: string; price: string; type: string; }[]> {
+export async function getHotelSuggestions(destination: string): Promise<HotelSuggestion[]> {
   console.log(`Fetching real hotels for ${destination}`);
   const apiKey = process.env.RAPIDAPI_KEY;
   const apiHost = process.env.RAPIDAPI_HOST_HOTELS;
@@ -41,14 +47,13 @@ export async function getHotelSuggestions(destination: string): Promise<{ name: 
     });
 
     if (!searchDestResponse.ok) {
-        console.error(`API call to search-destination failed with status: ${searchDestResponse.status}`);
-        return getMockHotelSuggestions();
+        throw new Error(`API call to search-destination failed with status: ${searchDestResponse.status}`);
     }
     
     const destData = await searchDestResponse.json();
-    if (!destData || destData.length === 0 || !destData[0].dest_id) {
+    if (!destData || !Array.isArray(destData) || destData.length === 0 || !destData[0].dest_id) {
         console.warn(`Could not find a destination ID for ${city}`);
-        return getMockHotelSuggestions();
+        return []; // Return empty array if no destination found
     }
     const dest_id = destData[0].dest_id;
     const dest_type = destData[0].dest_type;
@@ -74,14 +79,13 @@ export async function getHotelSuggestions(destination: string): Promise<{ name: 
     });
 
     if (!response.ok) {
-        console.error(`API call to hotels/search failed with status: ${response.status}`);
-        return getMockHotelSuggestions();
+        throw new Error(`API call to hotels/search failed with status: ${response.status}`);
     }
 
     const result = await response.json();
     if (!result || !result.result || result.result.length === 0) {
         console.warn(`No hotels found for ${city}`);
-        return getMockHotelSuggestions();
+        return [];
     }
     
     // Map the API response to our HotelSuggestionSchema
@@ -93,12 +97,12 @@ export async function getHotelSuggestions(destination: string): Promise<{ name: 
 
   } catch (error) {
     console.error('An error occurred while fetching hotel suggestions:', error);
-    return getMockHotelSuggestions();
+    throw error;
   }
 }
 
 // Mock function for hotel suggestions as a fallback
-function getMockHotelSuggestions() {
+function getMockHotelSuggestions(): HotelSuggestion[] {
   return [
     { name: 'The AI Palace', price: '$150/night', type: 'Hotel' },
     { name: 'Cloud-Nest B&B', price: '$90/night', type: 'Airbnb' },
