@@ -31,8 +31,8 @@ import HotelSuggestions from "./hotel-suggestions";
 import { HotelSuggestion } from "@/services/travel-api";
 
 const formSchema = z.object({
-  country: z.string({ required_error: "Please select a country." }),
-  city: z.string({ required_error: "Please select a city." }),
+  country: z.string({ required_error: "Please select a country." }).min(1, "Please select a country."),
+  city: z.string({ required_error: "Please select a city." }).min(1, "Please select a city."),
   travelDates: z.object({
       from: z.date({ required_error: "A start date is required."}),
       to: z.date({ required_error: "An end date is required."}),
@@ -129,7 +129,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     }
     
     const handleDateChange = (dateRange: DateRange | undefined) => {
-        form.setValue("travelDates", dateRange);
+        form.setValue("travelDates", dateRange as { from: Date; to: Date; });
         setHotelsFetched(false);
     }
 
@@ -247,7 +247,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                                 variant={"outline"}
                                 className={cn(
                                 "pl-3 text-left font-normal",
-                                !field.value && "text-muted-foreground"
+                                !field.value?.from && "text-muted-foreground"
                                 )}
                             >
                                 {field.value?.from ? (
