@@ -33,12 +33,12 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
   if (!apiKey || !apiHost) {
     console.warn('RapidAPI key or host is not set. Returning mock hotel data.');
-    return getMockHotelSuggestions();
+    return getMockHotelSuggestions(destination);
   }
   
   try {
     // Returning mock data instead of calling the problematic API
-    return getMockHotelSuggestions();
+    return getMockHotelSuggestions(destination);
   } catch (error: any) {
     console.error('An error occurred while fetching hotel suggestions:', error);
     // Even with the mock data, we keep the error handling in case we re-enable it later.
@@ -47,12 +47,14 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
   }
 }
 
-// Mock function for hotel suggestions as a fallback
-function getMockHotelSuggestions(): HotelSuggestion[] {
+// Mock function for hotel suggestions as a fallback, now with dynamic names
+function getMockHotelSuggestions(destination: string): HotelSuggestion[] {
+  const city = destination.split(',')[0].trim();
+  
   return [
-    { name: 'The AI Palace', price: '$150/night', type: 'Hotel' },
-    { name: 'Cloud-Nest B&B', price: '$90/night', type: 'Airbnb' },
-    { name: 'The Coder\'s Hostel', price: '$40/night', type: 'Hostel' },
+    { name: `The ${city} Grand Hotel`, price: '$150/night', type: 'Hotel' },
+    { name: `${city} Central B&B`, price: '$90/night', type: 'Airbnb' },
+    { name: `The ${city} Wanderer Hostel`, price: '$40/night', type: 'Hostel' },
   ];
 }
 
@@ -67,4 +69,3 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
     { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
   ];
 }
-
