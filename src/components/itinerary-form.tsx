@@ -36,10 +36,7 @@ const formSchema = z.object({
   travelDates: z.object({
       from: z.date({ required_error: "A start date is required."}),
       to: z.date({ required_error: "An end date is required."}),
-  }, { required_error: "Please select your travel dates."}).refine(data => data.from < data.to, {
-      message: "Start date must be before end date.",
-      path: ["from"],
-  }),
+  }).optional(),
   company: z.string().optional(),
   budget: z.string().optional(),
   mood: z.string().optional(),
@@ -97,7 +94,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
 
     const formattedData = {
         destination,
-        travelDates: `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}`,
+        travelDates: values.travelDates ? `${format(values.travelDates.from, 'LLL dd, y')} - ${format(values.travelDates.to, 'LLL dd, y')}` : '',
         budget: values.budget || '',
         preferences: values.preferences || '',
         mood: values.mood || '',
@@ -162,7 +159,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                 )}
                 />
             </div>
-             <Button type="button" onClick={form.handleSubmit(onSubmit)} className="w-full text-lg py-6" disabled={isLoading}>
+             <Button type="button" onClick={form.handleSubmit(onSubmit)} variant="duo" className="w-full text-lg py-6" disabled={isLoading}>
                 {isLoading ? (
                 <>
                     <Spinner className="mr-2 h-4 w-4" />
@@ -246,7 +243,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             <Button
                                 variant={"outline"}
                                 className={cn(
-                                "pl-3 text-left font-normal",
+                                "pl-3 text-left font-normal normal-case",
                                 !field.value?.from && "text-muted-foreground"
                                 )}
                             >
@@ -283,7 +280,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                 />
             </div>
             
-            <Button type="button" onClick={handleFetchHotelsClick} className="w-full text-lg py-6" disabled={!isLocationStepValid || isHotelLoading}>
+            <Button type="button" onClick={handleFetchHotelsClick} variant="duo" className="w-full text-lg py-6" disabled={!isLocationStepValid || isHotelLoading}>
                 {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
             </Button>
         </form>
