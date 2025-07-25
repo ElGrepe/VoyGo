@@ -171,12 +171,12 @@ export default function VoyaiClient() {
                      <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-border shadow-xl rounded-2xl">
                        <div className="flex justify-center items-center">
                          <Image
-                            src="https://placehold.co/500x500.png"
-                            alt="A friendly travel character mascot"
+                            src="https://placehold.co/600x600.png"
+                            alt="An inspiring travel destination"
                             width={500}
                             height={500}
                             className="rounded-2xl"
-                            data-ai-hint="travel character mascot"
+                            data-ai-hint="travel landscape"
                          />
                       </div>
                        <div className="text-center md:text-left">
