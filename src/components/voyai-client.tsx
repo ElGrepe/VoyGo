@@ -52,8 +52,6 @@ export default function VoyaiClient() {
   const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language' | 'currency'>) => {
     setIsLoading(true);
     setError(null);
-    // Don't clear the whole itinerary, just update it. This feels better.
-    // setItinerary(null); 
     
     const result = await handleGenerateItinerary({ ...data, language, currency });
 
@@ -86,10 +84,10 @@ export default function VoyaiClient() {
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
-          <Link href="/" className="mr-4 flex items-center">
+          <a href="#" onClick={(e) => { e.preventDefault(); handleNewTrip(); }} className="mr-4 flex items-center cursor-pointer">
             <Globe className="h-7 w-7 mr-2 text-primary" />
             <span className="font-bold text-2xl font-headline">Voy</span>
-          </Link>
+          </a>
           <div className="ml-auto flex items-center gap-2">
             <TooltipProvider>
                 <Tooltip>
@@ -170,7 +168,7 @@ export default function VoyaiClient() {
             {!itinerary && (
                 <section className="py-12 md:py-24">
                   <div className="container">
-                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden">
+                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-border shadow-xl rounded-2xl">
                        <div className="flex justify-center items-center">
                          <Image
                             src="https://placehold.co/500x500.png"
