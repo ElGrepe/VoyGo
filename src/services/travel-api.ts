@@ -32,9 +32,12 @@ export async function getHotelSuggestions(destination: string) {
     ];
   }
 
+  // Extract the city name from the "City, Country" string
+  const cityName = destination.split(',')[0].trim();
+
   // A real implementation would need to convert the destination to a city ID first.
   // For now, we'll use a fixed location as an example.
-  const url = `https://${apiHost}/api/v1/hotels/searchHotelsByCity?city_name=${encodeURIComponent(destination)}&currency_code=USD`;
+  const url = `https://${apiHost}/api/v1/hotels/searchHotelsByCity?city_name=${encodeURIComponent(cityName)}&currency_code=USD`;
   
   const options = {
     method: 'GET',
@@ -49,6 +52,15 @@ export async function getHotelSuggestions(destination: string) {
     const result = await response.json();
 
     if (result && result.data && Array.isArray(result.data.hotels)) {
+      if (result.data.hotels.length === 0) {
+        console.warn(`No hotels found for city: ${cityName}`);
+        // Return fallback data if no hotels are found
+        return [
+          { name: 'The AI Palace (No Results)', price: '$150/night', type: 'Hotel' },
+          { name: 'Cloud-Nest B&B (No Results)', price: '$90/night', type: 'Airbnb' },
+          { name: 'The Coder\'s Hostel (No Results)', price: '$40/night', type: 'Hostel' },
+        ];
+      }
       return result.data.hotels.slice(0, 3).map((hotel: any) => ({
         name: hotel.hotel_name || 'Unknown Hotel',
         price: hotel.price_per_night_formatted || 'N/A',
