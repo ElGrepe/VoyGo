@@ -13,23 +13,28 @@ export interface HotelSuggestion {
 }
 
 // Mock function to get flight suggestions
-export async function getFlightSuggestions(origin: string, destination: string, travelDate: string) {
+export async function getFlightSuggestions(origin: string, destination: string, travelDate: string): Promise<any[]> {
     console.log(`Fetching flights from ${origin} to ${destination} on ${travelDate}`);
     
     const rapidApiKey = process.env.SKY_SCRAPPER_RAPIDAPI_KEY;
-    const rapidApiHost = process.env.SKY_SCRAPPER_RAPIDAPI_HOST;
+    const rapidApiHost = 'sky-scrapper.p.rapidapi.com';
 
     if (!rapidApiKey || !rapidApiHost) {
         console.warn('Sky Scrapper API key or host not found. Returning mock flight data.');
         return getMockFlightSuggestions();
     }
     
-    // Basic parsing of destination and dates. This could be improved for robustness.
     const destinationCode = getAirportCode(destination.split(',')[0].trim());
     const originCode = getAirportCode(origin.split(',')[0].trim());
+    
+    if (!originCode || !destinationCode) {
+        console.warn('Could not find airport code for origin or destination. Returning mock data.');
+        return getMockFlightSuggestions();
+    }
+
     const formattedDate = format(new Date(travelDate), 'yyyy-MM-dd');
 
-    const url = `https://${rapidApiHost}/api/v1/flights/search?origin=${originCode}&destination=${destinationCode}&date=${formattedDate}&currency=USD`;
+    const url = `https://${rapidApiHost}/api/v1/flights/searchFlight?origin=${originCode}&destination=${destinationCode}&date=${formattedDate}&currency=USD`;
     const options = {
         method: 'GET',
         headers: {
@@ -43,24 +48,35 @@ export async function getFlightSuggestions(origin: string, destination: string, 
         if (!response.ok) {
             const errorText = await response.text();
             console.error('Failed to fetch flight suggestions:', response.status, errorText);
-            return getMockFlightSuggestions(); // Fallback to mock data
+            throw new Error(`API Error: ${errorText}`);
         }
-        const data = await response.json();
+        const result = await response.json();
         
-        // Assuming the API returns a list of flight options, we format them.
-        // This part needs to be adapted to the actual API response structure.
-        if (data && data.data && data.data.length > 0) {
-            return data.data.slice(0, 3).map((flight: any) => ({
-                airline: flight.airline_name || 'Unknown Airline',
-                price: flight.price ? `$${flight.price}` : 'N/A',
-                details: flight.deep_link ? 'Details available' : 'No details'
-            }));
+        // The API returns an object with a 'data' property which is an array of flights
+        if (result && result.data && Array.isArray(result.data)) {
+             // Limit to 5 results for clarity
+            return result.data.slice(0, 5).map((flight: any) => {
+                const price = flight.price ? `$${flight.price}` : 'N/A';
+                // Find the itinerary details, assuming there's at least one leg.
+                const firstLeg = flight.itineraries?.[0]?.legs?.[0];
+                const airline = firstLeg?.carriers?.marketing?.[0]?.name || 'Unknown Airline';
+                const stops = firstLeg?.stop_count > 0 ? `${firstLeg.stop_count} stop(s)` : 'Direct flight';
+
+                return {
+                    airline: airline,
+                    price: price,
+                    details: stops
+                };
+            });
         }
-        return getMockFlightSuggestions();
+        // If the structure is not as expected, return an empty array.
+        console.warn('Flight API response format is not as expected.');
+        return [];
 
     } catch (error) {
         console.error('An error occurred while fetching flight suggestions:', error);
-        return getMockFlightSuggestions(); // Fallback on any error
+        // In case of any error during the fetch, re-throw it so the action can handle it.
+        throw error;
     }
 }
 
