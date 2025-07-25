@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
 import { Globe, Languages, PlusCircle, User, DollarSign, Plane } from 'lucide-react';
@@ -50,7 +51,8 @@ export default function VoyaiClient() {
   const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language' | 'currency'>) => {
     setIsLoading(true);
     setError(null);
-    setItinerary(null);
+    // Don't clear the whole itinerary, just update it. This feels better.
+    // setItinerary(null); 
     
     const result = await handleGenerateItinerary({ ...data, language, currency });
 
@@ -88,12 +90,6 @@ export default function VoyaiClient() {
             <span className="font-bold text-2xl font-headline">VoyAI</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
-             {(itinerary || hotelSuggestions) && !isLoading && (
-                <Button onClick={handleNewTrip} variant="outline" size="sm">
-                  <PlusCircle className="mr-2 h-4 w-4" />
-                  {t('form_new_trip_button')}
-                </Button>
-              )}
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger asChild>
@@ -170,25 +166,47 @@ export default function VoyaiClient() {
 
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8 md:py-12">
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4">
-              <div className="sticky top-24">
-                 <ItineraryForm 
-                    onGenerate={handleGenerate} 
-                    isLoading={isLoading} 
-                    onFetchHotels={handleFetchHotels}
-                    isHotelLoading={isHotelLoading}
-                    hotelSuggestions={hotelSuggestions}
-                    hotelError={hotelError}
-                 />
-              </div>
+            {!itinerary && (
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    <div className="hidden lg:flex justify-center items-center">
+                       <Image
+                        src="https://placehold.co/500x500.png"
+                        alt="Playful travel characters"
+                        width={500}
+                        height={500}
+                        className="rounded-2xl"
+                        data-ai-hint="playful travel characters"
+                       />
+                    </div>
+                    <div className="text-center lg:text-left">
+                        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">{t('form_title')}</h1>
+                        <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
+                         <ItineraryForm 
+                            onGenerate={handleGenerate} 
+                            isLoading={isLoading} 
+                            onFetchHotels={handleFetchHotels}
+                            isHotelLoading={isHotelLoading}
+                            hotelSuggestions={hotelSuggestions}
+                            hotelError={hotelError}
+                        />
+                    </div>
+                </div>
+            )}
+           
+            <div ref={resultsRef} className="scroll-mt-24">
+                {itinerary && (
+                     <>
+                        <div className="flex justify-between items-center mb-8">
+                             <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
+                             <Button onClick={handleNewTrip} variant="outline" size="sm">
+                                <PlusCircle className="mr-2 h-4 w-4" />
+                                {t('form_new_trip_button')}
+                            </Button>
+                        </div>
+                        <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
+                     </>
+                )}
             </div>
-            <div className="lg:col-span-8">
-              <div ref={resultsRef} className="scroll-mt-24">
-                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
-              </div>
-            </div>
-           </div>
         </div>
       </main>
       

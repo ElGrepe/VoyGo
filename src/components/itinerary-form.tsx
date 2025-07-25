@@ -16,7 +16,7 @@ import {
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe, Search, Hotel } from "lucide-react";
+import { Calendar as CalendarIcon, DollarSign, Heart, MapPin, Plane, Smile, Users, ArrowLeft, Building, Globe, Search, Hotel, Languages, User } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState, useEffect } from "react";
@@ -58,7 +58,6 @@ type ItineraryFormProps = {
 };
 
 export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, isHotelLoading, hotelSuggestions, hotelError }: ItineraryFormProps) {
-    const [step, setStep] = useState(1);
     const { t } = useLanguage();
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [hotelsFetched, setHotelsFetched] = useState(false);
@@ -69,9 +68,9 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
       country: "",
       city: "",
       travelDates: undefined,
-      company: "",
-      budget: "",
-      mood: "",
+      company: "Solo",
+      budget: "Mid-Range",
+      mood: "Adventurous",
       preferences: "",
     },
   });
@@ -90,10 +89,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     }
   }, [form]);
 
-  const watchedFields = useWatch({ control: form.control });
-
   function onSubmit(values: ItineraryFormValues) {
-    if (!hotelsFetched) return;
     localStorage.setItem('voyai-preferences', values.preferences || '');
     
     const countryObj = countries.find(c => c.name === values.country);
@@ -117,7 +113,6 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     const destination = `${values.city}, ${countryObj?.name || values.country}`;
     onFetchHotels(destination);
     setHotelsFetched(true);
-    setStep(2); // Move to the next step after fetching hotels
   };
 
     const handleCountryChange = (countryName: string) => {
@@ -125,312 +120,173 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
         setSelectedCountry(country);
         form.setValue("country", countryName);
         form.setValue("city", "");
-        setHotelsFetched(false); // Reset when country changes
+        setHotelsFetched(false);
     }
     
     const handleCityChange = (cityName: string) => {
         form.setValue("city", cityName);
-        setHotelsFetched(false); // Reset when city changes
+        setHotelsFetched(false); 
     }
     
     const handleDateChange = (dateRange: DateRange | undefined) => {
         form.setValue("travelDates", dateRange);
-        setHotelsFetched(false); // Reset when dates change
+        setHotelsFetched(false);
     }
 
-    const nextStep = () => setStep((s) => s + 1);
-    const prevStep = () => {
-        if (step === 2) {
-            setHotelsFetched(false);
-        }
-        setStep((s) => s - 1)
-    };
-    
+  const isLocationStepValid = !!(form.watch('country') && form.watch('city') && form.watch('travelDates.from') && form.watch('travelDates.to'));
+  
+  if (hotelsFetched) {
+      return (
+          <div className="space-y-6">
+            <HotelSuggestions hotels={hotelSuggestions} isLoading={isHotelLoading} error={hotelError} />
 
-    const isStep1Valid = !!(watchedFields.country && watchedFields.city && watchedFields.travelDates?.from && watchedFields.travelDates?.to);
-    const isStep2Valid = isStep1Valid && hotelsFetched && watchedFields.company;
-    const isStep3Valid = isStep2Valid && watchedFields.budget;
-    const isStep4Valid = isStep3Valid && watchedFields.mood;
-    const isFinalStepValid = isStep4Valid && watchedFields.preferences && watchedFields.preferences.length >= 10;
+            <div className="space-y-4 animate-in fade-in duration-500">
+                <FormField
+                control={form.control}
+                name="preferences"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{t('form_prefs_label')}</FormLabel>
+                    <div className="relative">
+                        <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                        <FormControl>
+                        <Textarea
+                            placeholder={t('form_prefs_placeholder')}
+                            className="resize-none pl-10"
+                            {...field}
+                        />
+                        </FormControl>
+                    </div>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+            </div>
+             <Button type="button" onClick={form.handleSubmit(onSubmit)} className="w-full text-lg py-6" disabled={isLoading}>
+                {isLoading ? (
+                <>
+                    <Spinner className="mr-2 h-4 w-4" />
+                    {t('form_generating_button')}
+                </>
+                ) : (
+                <>
+                    {t('form_generate_button')}
+                </>
+                )}
+            </Button>
+          </div>
+      )
+  }
 
   return (
-    <Card className="shadow-lg">
        <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
-            <CardDescription>
-                {step === 1 && t('form_step1_desc')}
-                {step > 1 && hotelsFetched && t('form_step_generic_desc')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-              {step === 1 && (
-                  <div className="space-y-4">
-                      <FormField
-                          control={form.control}
-                          name="country"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>{t('form_destination_label')}</FormLabel>
-                              <div className="relative">
-                                <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Select onValueChange={handleCountryChange} defaultValue={field.value}>
-                                    <FormControl>
-                                        <SelectTrigger className="pl-10">
-                                            <SelectValue placeholder={t('form_country_placeholder')} />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                        {countries.map(country => (
-                                            <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                              </div>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      {selectedCountry && (
-                           <FormField
-                            control={form.control}
-                            name="city"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>{t('form_city_label')}</FormLabel>
-                                <div className="relative">
-                                    <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Select onValueChange={handleCityChange} defaultValue={field.value}>
-                                    <FormControl>
-                                        <SelectTrigger className="pl-10">
-                                        <SelectValue placeholder={t('form_city_placeholder')} />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                        {selectedCountry.cities.map(city => (
-                                            <SelectItem key={city} value={city}>{city}</SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                    </Select>
-                                </div>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                      )}
+        <form className="space-y-6">
+            <div className="space-y-4">
+                <FormField
+                    control={form.control}
+                    name="country"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('form_destination_label')}</FormLabel>
+                        <div className="relative">
+                        <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Select onValueChange={handleCountryChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger className="pl-10">
+                                    <SelectValue placeholder={t('form_country_placeholder')} />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                {countries.map(country => (
+                                    <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        </div>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                {selectedCountry && (
+                    <FormField
+                    control={form.control}
+                    name="city"
+                    render={({ field }) => (
+                        <FormItem>
+                        <div className="relative">
+                            <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Select onValueChange={handleCityChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger className="pl-10">
+                                <SelectValue placeholder={t('form_city_placeholder')} />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                {selectedCountry.cities.map(city => (
+                                    <SelectItem key={city} value={city}>{city}</SelectItem>
+                                ))}
+                            </SelectContent>
+                            </Select>
+                        </div>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                )}
 
-                       <FormField
-                          control={form.control}
-                          name="travelDates"
-                          render={({ field }) => (
-                            <FormItem className="flex flex-col">
-                              <FormLabel>{t('form_dates_label')}</FormLabel>
-                              <Popover>
-                                <PopoverTrigger asChild>
-                                  <FormControl>
-                                    <Button
-                                      variant={"outline"}
-                                      className={cn(
-                                        "pl-3 text-left font-normal",
-                                        !field.value && "text-muted-foreground"
-                                      )}
-                                    >
-                                      {field.value?.from ? (
-                                        field.value.to ? (
-                                          <>
-                                            {format(field.value.from, "LLL dd, y")} -{" "}
-                                            {format(field.value.to, "LLL dd, y")}
-                                          </>
-                                        ) : (
-                                          format(field.value.from, "LLL dd, y")
-                                        )
-                                      ) : (
-                                        <span>{t('form_dates_placeholder_select')}</span>
-                                      )}
-                                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                    </Button>
-                                  </FormControl>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0" align="start">
-                                  <Calendar
-                                    initialFocus
-                                    mode="range"
-                                    defaultMonth={field.value?.from}
-                                    selected={field.value as DateRange}
-                                    onSelect={handleDateChange}
-                                    numberOfMonths={2}
-                                  />
-                                </PopoverContent>
-                              </Popover>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                  </div>
-              )}
+                <FormField
+                    control={form.control}
+                    name="travelDates"
+                    render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                        <FormLabel>{t('form_dates_label')}</FormLabel>
+                        <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                            <Button
+                                variant={"outline"}
+                                className={cn(
+                                "pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                                )}
+                            >
+                                {field.value?.from ? (
+                                field.value.to ? (
+                                    <>
+                                    {format(field.value.from, "LLL dd, y")} -{" "}
+                                    {format(field.value.to, "LLL dd, y")}
+                                    </>
+                                ) : (
+                                    format(field.value.from, "LLL dd, y")
+                                )
+                                ) : (
+                                <span>{t('form_dates_placeholder_select')}</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            initialFocus
+                            mode="range"
+                            defaultMonth={field.value?.from}
+                            selected={field.value as DateRange}
+                            onSelect={handleDateChange}
+                            numberOfMonths={2}
+                            />
+                        </PopoverContent>
+                        </Popover>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+            </div>
             
-            {hotelsFetched && (
-                <>
-                    <HotelSuggestions hotels={hotelSuggestions} isLoading={isHotelLoading} error={hotelError} />
-
-                    <div className="space-y-4 animate-in fade-in duration-500">
-                        {step === 2 && (
-                             <FormField
-                              control={form.control}
-                              name="company"
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormLabel>{t('form_company_label')}</FormLabel>
-                                  <div className="relative">
-                                     <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                      <FormControl>
-                                        <SelectTrigger className="pl-10">
-                                          <SelectValue placeholder={t('form_company_placeholder')} />
-                                        </SelectTrigger>
-                                      </FormControl>
-                                      <SelectContent>
-                                        <SelectItem value="Solo">{t('form_company_solo')}</SelectItem>
-                                        <SelectItem value="Couple">{t('form_company_couple')}</SelectItem>
-                                        <SelectItem value="Family">{t('form_company_family')}</SelectItem>
-                                        <SelectItem value="Friends">{t('form_company_friends')}</SelectItem>
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                        )}
-                         {step === 3 && (
-                            <FormField
-                              control={form.control}
-                              name="budget"
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormLabel>{t('form_budget_label')}</FormLabel>
-                                  <div className="relative">
-                                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                      <FormControl>
-                                        <SelectTrigger className="pl-10">
-                                          <SelectValue placeholder={t('form_budget_placeholder')} />
-                                        </SelectTrigger>
-                                      </FormControl>
-                                      <SelectContent>
-                                        <SelectItem value="Budget-Friendly">{t('form_budget_friendly')}</SelectItem>
-                                        <SelectItem value="Mid-Range">{t('form_budget_mid')}</SelectItem>
-                                        <SelectItem value="Luxury">{t('form_budget_luxury')}</SelectItem>
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                         )}
-                        {step === 4 && (
-                             <FormField
-                              control={form.control}
-                              name="mood"
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormLabel>{t('form_mood_label')}</FormLabel>
-                                  <div className="relative">
-                                     <Smile className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                      <FormControl>
-                                        <SelectTrigger className="pl-10">
-                                          <SelectValue placeholder={t('form_mood_placeholder')} />
-                                        </SelectTrigger>
-                                      </FormControl>
-                                      <SelectContent>
-                                        <SelectItem value="Adventurous">{t('form_mood_adventurous')}</SelectItem>
-                                        <SelectItem value="Relaxed">{t('form_mood_relaxed')}</SelectItem>
-                                        <SelectItem value="Romantic">{t('form_mood_romantic')}</SelectItem>
-                                        <SelectItem value="Spontaneous">{t('form_mood_spontaneous')}</SelectItem>
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                        )}
-                        {step === 5 && (
-                             <FormField
-                              control={form.control}
-                              name="preferences"
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormLabel>{t('form_prefs_label')}</FormLabel>
-                                   <div className="relative">
-                                    <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                                    <FormControl>
-                                      <Textarea
-                                        placeholder={t('form_prefs_placeholder')}
-                                        className="resize-none pl-10"
-                                        {...field}
-                                      />
-                                    </FormControl>
-                                  </div>
-                                  <FormMessage />
-                                </FormItem>
-                              )}
-                            />
-                        )}
-                    </div>
-                </>
-            )}
-
-
-          </CardContent>
-          <CardFooter className="flex justify-between">
-             {step > 1 && (
-                <Button variant="outline" type="button" onClick={prevStep} disabled={isLoading}>
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    {t('form_back_button')}
-                </Button>
-            )}
-
-            {step === 1 && (
-                 <Button type="button" onClick={handleFetchHotelsClick} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground ml-auto" disabled={!isStep1Valid || isHotelLoading}>
-                    {isHotelLoading ? <Spinner /> : <><Hotel className="mr-2 h-4 w-4" /> {t('form_hotel_button')}</>}
-                 </Button>
-            )}
-
-            {step > 1 && step < 5 && hotelsFetched && (
-                 <Button type="button" onClick={nextStep} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground ml-auto" disabled={
-                    (step === 2 && !isStep2Valid) ||
-                    (step === 3 && !isStep3Valid) ||
-                    (step === 4 && !isStep4Valid) ||
-                    isLoading
-                 }>
-                    {t('form_next_button')}
-                 </Button>
-            )}
-
-            {step === 5 && hotelsFetched && (
-                <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isLoading || !isFinalStepValid}>
-                  {isLoading ? (
-                    <>
-                      <Spinner className="mr-2 h-4 w-4" />
-                      {t('form_generating_button')}
-                    </>
-                  ) : (
-                    <>
-                      <Plane className="mr-2 h-4 w-4" />
-                      {t('form_generate_button')}
-                    </>
-                  )}
-                </Button>
-            )}
-          </CardFooter>
+            <Button type="button" onClick={handleFetchHotelsClick} className="w-full text-lg py-6" disabled={!isLocationStepValid || isHotelLoading}>
+                {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
+            </Button>
         </form>
       </Form>
-    </Card>
   );
 }
-
-    
