@@ -178,18 +178,21 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     
     const augmentedInput = { ...input, hotelSuggestions };
 
-    const [llmResponse, flightSuggestions, carRentalSuggestions] = await Promise.all([
-        prompt(augmentedInput),
-        getFlightSuggestions(input.destination, input.travelDates, input.budget),
-        getCarRentalSuggestions(input.destination, input.budget)
-    ]);
+    // Now, call the main prompt with the hotel suggestions as context
+    const llmResponse = await prompt(augmentedInput);
     
     const output = llmResponse.output;
     if (!output) {
         throw new Error("Failed to generate itinerary. The AI model did not return a valid response.");
     }
     
-    // Combine the results into a single output object
+    // Fetch flight and car suggestions in parallel
+    const [flightSuggestions, carRentalSuggestions] = await Promise.all([
+        getFlightSuggestions(input.destination, input.travelDates, input.budget),
+        getCarRentalSuggestions(input.destination, input.budget)
+    ]);
+    
+    // Combine all results into a single output object
     return {
         dailyItinerary: output.dailyItinerary,
         flightSuggestions: flightSuggestions,
