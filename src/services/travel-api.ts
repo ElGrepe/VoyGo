@@ -17,7 +17,7 @@ export async function getFlightSuggestions(destination: string, travelDates: str
 }
 
 // Function to get hotel suggestions from RapidAPI
-export async function getHotelSuggestions(destination: string) {
+export async function getHotelSuggestions(destination: string): Promise<{ name: string; price: string; type: string; }[]> {
   console.log(`Fetching real hotels for ${destination}`);
   const apiKey = process.env.RAPIDAPI_KEY;
   const apiHost = process.env.RAPIDAPI_HOST_HOTELS;
@@ -28,10 +28,44 @@ export async function getHotelSuggestions(destination: string) {
   }
 
   const city = destination.split(',')[0].trim();
-  const url = `https://${apiHost}/v1/hotels/search?locale=en-gb&units=metric&room_number=1&adults_number=2&checkout_date=2024-09-15&checkin_date=2024-09-14&filter_by_currency=USD&dest_type=city&dest_id=-1456928&order_by=popularity&page_number=0&categories_filter_ids=class::2,class::4,free_cancellation::1&children_number=2&children_ages=5,0`;
 
   try {
-    const response = await fetch(url, {
+    // Step 1: Get the destination ID for the given city
+    const searchDestUrl = `https://${apiHost}/v1/hotels/search-destination?query=${city}`;
+    const searchDestResponse = await fetch(searchDestUrl, {
+      method: 'GET',
+      headers: {
+        'x-rapidapi-key': apiKey,
+        'x-rapidapi-host': apiHost
+      }
+    });
+
+    if (!searchDestResponse.ok) {
+        console.error(`API call to search-destination failed with status: ${searchDestResponse.status}`);
+        return getMockHotelSuggestions();
+    }
+    
+    const destData = await searchDestResponse.json();
+    if (!destData || destData.length === 0 || !destData[0].dest_id) {
+        console.warn(`Could not find a destination ID for ${city}`);
+        return getMockHotelSuggestions();
+    }
+    const dest_id = destData[0].dest_id;
+    const dest_type = destData[0].dest_type;
+
+    // Step 2: Search for hotels using the destination ID
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dayAfter = new Date(tomorrow);
+    dayAfter.setDate(dayAfter.getDate() + 1);
+    
+    const checkin_date = tomorrow.toISOString().split('T')[0];
+    const checkout_date = dayAfter.toISOString().split('T')[0];
+
+    const searchUrl = `https://${apiHost}/v1/hotels/search?locale=en-gb&units=metric&room_number=1&adults_number=2&checkout_date=${checkout_date}&checkin_date=${checkin_date}&filter_by_currency=USD&dest_type=${dest_type}&dest_id=${dest_id}&order_by=popularity&page_number=0&categories_filter_ids=class::2,class::4,free_cancellation::1`;
+
+    const response = await fetch(searchUrl, {
       method: 'GET',
       headers: {
         'x-rapidapi-key': apiKey,
@@ -40,7 +74,7 @@ export async function getHotelSuggestions(destination: string) {
     });
 
     if (!response.ok) {
-        console.error(`API call failed with status: ${response.status}`);
+        console.error(`API call to hotels/search failed with status: ${response.status}`);
         return getMockHotelSuggestions();
     }
 
