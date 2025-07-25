@@ -4,7 +4,7 @@
 import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User, DollarSign } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User, DollarSign, Plane } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -95,6 +95,19 @@ export default function VoyaiClient() {
                 </Button>
               )}
             <TooltipProvider>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Link href="/flight-test">
+                        <Button variant="ghost" size="icon">
+                            <Plane />
+                            <span className="sr-only">Flight Test</span>
+                        </Button>
+                        </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Flight Test</p>
+                    </TooltipContent>
+                </Tooltip>
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <Link href="/profile">
