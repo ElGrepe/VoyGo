@@ -160,8 +160,8 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
           <CardHeader>
             <CardTitle className="font-headline text-2xl">{t('form_title')}</CardTitle>
             <CardDescription>
-                {step === 1 && "First, let's find some hotels for your destination."}
-                {step > 1 && hotelsFetched && "Great! Now, let's personalize your itinerary."}
+                {step === 1 && t('form_step1_desc')}
+                {step > 1 && hotelsFetched && t('form_step_generic_desc')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -178,7 +178,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                                 <Select onValueChange={handleCountryChange} defaultValue={field.value}>
                                     <FormControl>
                                         <SelectTrigger className="pl-10">
-                                            <SelectValue placeholder="Select a country" />
+                                            <SelectValue placeholder={t('form_country_placeholder')} />
                                         </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
@@ -198,13 +198,13 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             name="city"
                             render={({ field }) => (
                                 <FormItem>
-                                <FormLabel>City</FormLabel>
+                                <FormLabel>{t('form_city_label')}</FormLabel>
                                 <div className="relative">
                                     <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                     <Select onValueChange={handleCityChange} defaultValue={field.value}>
                                     <FormControl>
                                         <SelectTrigger className="pl-10">
-                                        <SelectValue placeholder="Select a city" />
+                                        <SelectValue placeholder={t('form_city_placeholder')} />
                                         </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
@@ -396,7 +396,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
 
             {step === 1 && (
                  <Button type="button" onClick={handleFetchHotelsClick} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground ml-auto" disabled={!isStep1Valid || isHotelLoading}>
-                    {isHotelLoading ? <Spinner /> : <><Hotel className="mr-2 h-4 w-4" /> Search Hotels</>}
+                    {isHotelLoading ? <Spinner /> : <><Hotel className="mr-2 h-4 w-4" /> {t('form_hotel_button')}</>}
                  </Button>
             )}
 
@@ -432,3 +432,5 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     </Card>
   );
 }
+
+    

@@ -1,21 +1,20 @@
+
 const translations = {
   en: {
-    // VoyaiClient
-    hero_title: 'Your Personal AI Travel Agent',
-    hero_subtitle: 'Tell us your dream trip, and we\'ll handle the rest. Flights, hotels, and a personalized itinerary, all in one place.',
+    // VoyaiClient & Header
     footer_text: 'Built by VoyAI. Your AI-powered travel partner.',
+    profile_tooltip: 'Profile',
+    currency_tooltip: 'Change currency',
+    language_tooltip: 'Change language',
 
     // ItineraryForm
     form_title: 'Create Your Trip',
-    form_step1_desc: 'Where are you dreaming of going?',
-    form_step2_desc: 'Who are you traveling with?',
-    form_step3_desc: 'What\'s your travel style?',
-    form_step4_desc: 'How are you feeling today?',
-    form_step5_desc: 'Any specific interests?',
+    form_step1_desc: 'First, let\'s find some hotels for your destination.',
+    form_step_generic_desc: 'Great! Now, let\'s personalize your itinerary.',
     form_destination_label: 'Destination',
-    form_destination_placeholder_select: 'e.g., Paris, France',
-    form_destination_placeholder_search: 'e.g., Tokyo, Japan',
-    form_destination_no_results: 'No country found.',
+    form_country_placeholder: 'Select a country',
+    form_city_label: 'City',
+    form_city_placeholder: 'Select a city',
     form_dates_label: 'Travel Dates',
     form_dates_placeholder_select: 'Select your travel dates',
     form_company_label: 'Traveling with',
@@ -39,6 +38,7 @@ const translations = {
     form_prefs_placeholder: 'e.g., I love anime, street food, and prefer not to walk too much. Interested in technology and temples.',
     form_back_button: 'Back',
     form_next_button: 'Next',
+    form_hotel_button: 'Search Hotels',
     form_generate_button: 'Generate My Trip',
     form_generating_button: 'Generating...',
     form_new_trip_button: 'Create a New Trip',
@@ -81,24 +81,46 @@ const translations = {
     chat_placeholder: 'Ask about your destination...',
     chat_tooltip: 'Ask the AI Tour Guide',
     chat_greeting: 'Hello! How can I help you plan your trip today?',
+
+    // HotelSuggestions
+    hotel_error_title: 'Error Fetching Hotels',
+    hotel_no_results_title: 'No Hotels Found',
+    hotel_no_results_desc: 'We couldn\'t find any hotels for the selected destination. Please try another city.',
+
+    // Profile Page
+    profile_page_title: 'My Profile',
+    profile_back_button: 'Back to Home',
+    profile_title: 'Your Travel Preferences',
+    profile_desc: 'Save your default preferences here to make trip planning even faster.',
+    profile_company_label: 'Default Travel Company',
+    profile_budget_label: 'Default Budget Level',
+    profile_prefs_label: 'General Interests & Preferences',
+    profile_save_button: 'Save Preferences',
+
+    // Toasts
+    toast_hotel_error_title: 'Error fetching hotels',
+    toast_profile_load_error_title: 'Error',
+    toast_profile_load_error_desc: 'Could not load your saved preferences.',
+    toast_profile_save_success_title: 'Preferences Saved',
+    toast_profile_save_success_desc: 'Your travel preferences have been updated successfully.',
+    toast_profile_save_error_title: 'Error',
+    toast_profile_save_error_desc: 'Could not save your preferences. Please try again.',
   },
   es: {
-    // VoyaiClient
-    hero_title: 'Tu Agente de Viajes Personal con IA',
-    hero_subtitle: 'Dinos el viaje de tus sueños y nosotros nos encargamos del resto. Vuelos, hoteles y un itinerario personalizado, todo en un solo lugar.',
+    // VoyaiClient & Header
     footer_text: 'Creado por VoyAI. Tu compañero de viajes impulsado por IA.',
+    profile_tooltip: 'Perfil',
+    currency_tooltip: 'Cambiar moneda',
+    language_tooltip: 'Cambiar idioma',
 
     // ItineraryForm
     form_title: 'Crea Tu Viaje',
-    form_step1_desc: '¿A dónde sueñas con ir?',
-    form_step2_desc: '¿Con quién viajas?',
-    form_step3_desc: '¿Cuál es tu estilo de viaje?',
-    form_step4_desc: '¿Cómo te sientes hoy?',
-    form_step5_desc: '¿Algún interés específico?',
+    form_step1_desc: 'Primero, busquemos algunos hoteles para tu destino.',
+    form_step_generic_desc: '¡Genial! Ahora, personalicemos tu itinerario.',
     form_destination_label: 'Destino',
-    form_destination_placeholder_select: 'ej., París, Francia',
-    form_destination_placeholder_search: 'ej., Tokio, Japón',
-    form_destination_no_results: 'No se encontraron países.',
+    form_country_placeholder: 'Selecciona un país',
+    form_city_label: 'Ciudad',
+    form_city_placeholder: 'Selecciona una ciudad',
     form_dates_label: 'Fechas de Viaje',
     form_dates_placeholder_select: 'Selecciona tus fechas de viaje',
     form_company_label: 'Viajo con',
@@ -122,6 +144,7 @@ const translations = {
     form_prefs_placeholder: 'ej., Me encanta el anime, la comida callejera y prefiero no caminar mucho. Me interesa la tecnología y los templos.',
     form_back_button: 'Atrás',
     form_next_button: 'Siguiente',
+    form_hotel_button: 'Buscar Hoteles',
     form_generate_button: 'Generar Mi Viaje',
     form_generating_button: 'Generando...',
     form_new_trip_button: 'Crear un Nuevo Viaje',
@@ -164,21 +187,46 @@ const translations = {
     chat_placeholder: 'Pregunta sobre tu destino...',
     chat_tooltip: 'Pregúntale al Guía Turístico IA',
     chat_greeting: '¡Hola! ¿Cómo puedo ayudarte a planificar tu viaje hoy?',
+
+    // HotelSuggestions
+    hotel_error_title: 'Error al buscar hoteles',
+    hotel_no_results_title: 'No se encontraron hoteles',
+    hotel_no_results_desc: 'No pudimos encontrar hoteles para el destino seleccionado. Por favor, intenta con otra ciudad.',
+
+    // Profile Page
+    profile_page_title: 'Mi Perfil',
+    profile_back_button: 'Volver al Inicio',
+    profile_title: 'Tus Preferencias de Viaje',
+    profile_desc: 'Guarda tus preferencias predeterminadas aquí para que la planificación de viajes sea aún más rápida.',
+    profile_company_label: 'Compañía de Viaje Predeterminada',
+    profile_budget_label: 'Nivel de Presupuesto Predeterminado',
+    profile_prefs_label: 'Intereses y Preferencias Generales',
+    profile_save_button: 'Guardar Preferencias',
+
+    // Toasts
+    toast_hotel_error_title: 'Error al buscar hoteles',
+    toast_profile_load_error_title: 'Error',
+    toast_profile_load_error_desc: 'No se pudieron cargar tus preferencias guardadas.',
+    toast_profile_save_success_title: 'Preferencias Guardadas',
+    toast_profile_save_success_desc: 'Tus preferencias de viaje se han actualizado correctamente.',
+    toast_profile_save_error_title: 'Error',
+    toast_profile_save_error_desc: 'No se pudieron guardar tus preferencias. Por favor, inténtalo de nuevo.',
   },
   fr: {
-    hero_title: 'Votre agent de voyage personnel IA',
-    hero_subtitle: 'Dites-nous votre voyage de rêve, et nous nous occupons du reste. Vols, hôtels et un itinéraire personnalisé, tout en un seul endroit.',
+    // VoyaiClient & Header
     footer_text: 'Construit par VoyAI. Votre partenaire de voyage alimenté par l\'IA.',
+    profile_tooltip: 'Profil',
+    currency_tooltip: 'Changer de devise',
+    language_tooltip: 'Changer de langue',
+
+    // ItineraryForm
     form_title: 'Créez Votre Voyage',
-    form_step1_desc: 'Où rêvez-vous d\'aller ?',
-    form_step2_desc: 'Avec qui voyagez-vous ?',
-    form_step3_desc: 'Quel est votre style de voyage ?',
-    form_step4_desc: 'Comment vous sentez-vous aujourd\'hui ?',
-    form_step5_desc: 'Des intérêts spécifiques ?',
+    form_step1_desc: 'Tout d\'abord, trouvons des hôtels pour votre destination.',
+    form_step_generic_desc: 'Super ! Maintenant, personnalisons votre itinéraire.',
     form_destination_label: 'Destination',
-    form_destination_placeholder_select: 'ex: Paris, France',
-    form_destination_placeholder_search: 'ex: Tokyo, Japon',
-    form_destination_no_results: 'Aucun pays trouvé.',
+    form_country_placeholder: 'Sélectionnez un pays',
+    form_city_label: 'Ville',
+    form_city_placeholder: 'Sélectionnez une ville',
     form_dates_label: 'Dates de voyage',
     form_dates_placeholder_select: 'Sélectionnez vos dates de voyage',
     form_company_label: 'Voyager avec',
@@ -202,9 +250,12 @@ const translations = {
     form_prefs_placeholder: 'ex: J\'aime les animes, la street food, et je préfère ne pas trop marcher. Intéressé par la technologie et les temples.',
     form_back_button: 'Retour',
     form_next_button: 'Suivant',
+    form_hotel_button: 'Rechercher des hôtels',
     form_generate_button: 'Générer Mon Voyage',
     form_generating_button: 'Génération...',
     form_new_trip_button: 'Créer un nouveau voyage',
+    
+    // ItineraryDisplay
     error_title: 'Erreur',
     itinerary_awaits_title: 'Votre Itinéraire Vous Attend',
     itinerary_awaits_subtitle: 'Remplissez le formulaire pour générer votre plan de voyage personnalisé.',
@@ -212,11 +263,15 @@ const translations = {
     flight_suggestions_title: 'Suggestions de Vols',
     hotel_suggestions_title: 'Suggestions d\'Hôtels',
     car_suggestions_title: 'Suggestions de Location de Voiture',
+
+    // DayCard
     day_badge: 'Jour',
     activities_title: 'Activités',
     food_title: 'Nourriture et Restaurants',
     transport_title: 'Transport',
     feedback_prompt: 'Cette journée a-t-elle été utile ?',
+    
+    // AdaptItineraryDialog
     adapt_button: 'Adapter cette journée',
     adapt_title: 'Adaptez Votre Journée',
     adapt_description_1: 'Changements inattendus ? Trouvons une alternative pour le jour',
@@ -232,25 +287,52 @@ const translations = {
     adapt_result_new_plan: 'Nouveau Plan',
     adapt_get_suggestion_button: 'Obtenir une suggestion',
     adapt_adapting_button: 'Adaptation...',
+
+    // TourGuideChat
     chat_title: 'Guide touristique IA',
     chat_placeholder: 'Renseignez-vous sur votre destination...',
     chat_tooltip: 'Demandez au guide touristique IA',
     chat_greeting: 'Bonjour! Comment puis-je vous aider à planifier votre voyage aujourd\'hui ?',
+
+    // HotelSuggestions
+    hotel_error_title: 'Erreur lors de la recherche d\'hôtels',
+    hotel_no_results_title: 'Aucun hôtel trouvé',
+    hotel_no_results_desc: 'Nous n\'avons trouvé aucun hôtel pour la destination sélectionnée. Veuillez essayer une autre ville.',
+
+    // Profile Page
+    profile_page_title: 'Mon Profil',
+    profile_back_button: 'Retour à l\'accueil',
+    profile_title: 'Vos Préférences de Voyage',
+    profile_desc: 'Enregistrez vos préférences par défaut ici pour rendre la planification de voyage encore plus rapide.',
+    profile_company_label: 'Compagnie de Voyage par Défaut',
+    profile_budget_label: 'Niveau de Budget par Défaut',
+    profile_prefs_label: 'Intérêts et Préférences Générales',
+    profile_save_button: 'Enregistrer les Préférences',
+
+    // Toasts
+    toast_hotel_error_title: 'Erreur lors de la recherche d\'hôtels',
+    toast_profile_load_error_title: 'Erreur',
+    toast_profile_load_error_desc: 'Impossible de charger vos préférences enregistrées.',
+    toast_profile_save_success_title: 'Préférences enregistrées',
+    toast_profile_save_success_desc: 'Vos préférences de voyage ont été mises à jour avec succès.',
+    toast_profile_save_error_title: 'Erreur',
+    toast_profile_save_error_desc: 'Impossible d\'enregistrer vos préférences. Veuillez réessayer.',
   },
   de: {
-    hero_title: 'Dein persönlicher KI-Reiseberater',
-    hero_subtitle: 'Nennen Sie uns Ihre Traumreise, und wir kümmern uns um den Rest. Flüge, Hotels und eine personalisierte Reiseroute, alles an einem Ort.',
+    // VoyaiClient & Header
     footer_text: 'Erstellt von VoyAI. Ihr KI-gestützter Reisepartner.',
+    profile_tooltip: 'Profil',
+    currency_tooltip: 'Währung ändern',
+    language_tooltip: 'Sprache ändern',
+    
+    // ItineraryForm
     form_title: 'Erstellen Sie Ihre Reise',
-    form_step1_desc: 'Wohin träumen Sie zu gehen?',
-    form_step2_desc: 'Mit wem reisen Sie?',
-    form_step3_desc: 'Was ist Ihr Reisestil?',
-    form_step4_desc: 'Wie fühlen Sie sich heute?',
-    form_step5_desc: 'Besondere Interessen?',
+    form_step1_desc: 'Zuerst, lassen Sie uns einige Hotels für Ihr Reiseziel finden.',
+    form_step_generic_desc: 'Großartig! Lassen Sie uns nun Ihre Reiseroute personalisieren.',
     form_destination_label: 'Reiseziel',
-    form_destination_placeholder_select: 'z.B. Paris, Frankreich',
-    form_destination_placeholder_search: 'z.B. Tokio, Japan',
-    form_destination_no_results: 'Kein Land gefunden.',
+    form_country_placeholder: 'Wählen Sie ein Land',
+    form_city_label: 'Stadt',
+    form_city_placeholder: 'Wählen Sie eine Stadt',
     form_dates_label: 'Reisedaten',
     form_dates_placeholder_select: 'Wählen Sie Ihre Reisedaten',
     form_company_label: 'Reisen mit',
@@ -274,9 +356,12 @@ const translations = {
     form_prefs_placeholder: 'z.B. Ich liebe Anime, Street Food und laufe nicht gerne zu viel. Interessiert an Technologie und Tempeln.',
     form_back_button: 'Zurück',
     form_next_button: 'Nächste',
+    form_hotel_button: 'Hotels suchen',
     form_generate_button: 'Meine Reise generieren',
     form_generating_button: 'Generiere...',
     form_new_trip_button: 'Eine neue Reise erstellen',
+    
+    // ItineraryDisplay
     error_title: 'Fehler',
     itinerary_awaits_title: 'Ihre Reiseroute wartet',
     itinerary_awaits_subtitle: 'Füllen Sie das Formular aus, um Ihren persönlichen Reiseplan zu erstellen.',
@@ -284,11 +369,15 @@ const translations = {
     flight_suggestions_title: 'Flugvorschläge',
     hotel_suggestions_title: 'Hotelvorschläge',
     car_suggestions_title: 'Mietwagenvorschläge',
+    
+    // DayCard
     day_badge: 'Tag',
     activities_title: 'Aktivitäten',
     food_title: 'Essen & Restaurants',
     transport_title: 'Transport',
     feedback_prompt: 'War dieser Tag hilfreich?',
+    
+    // AdaptItineraryDialog
     adapt_button: 'Diesen Tag anpassen',
     adapt_title: 'Passen Sie Ihren Tag an',
     adapt_description_1: 'Unerwartete Änderungen? Lassen Sie uns eine Alternative für Tag finden',
@@ -304,11 +393,39 @@ const translations = {
     adapt_result_new_plan: 'Neuer Plan',
     adapt_get_suggestion_button: 'Vorschlag erhalten',
     adapt_adapting_button: 'Anpassung...',
+    
+    // TourGuideChat
     chat_title: 'KI-Reiseführer',
     chat_placeholder: 'Fragen Sie nach Ihrem Reiseziel...',
     chat_tooltip: 'Fragen Sie den KI-Reiseführer',
     chat_greeting: 'Hallo! Wie kann ich Ihnen heute bei der Planung Ihrer Reise helfen?',
+
+    // HotelSuggestions
+    hotel_error_title: 'Fehler beim Abrufen der Hotels',
+    hotel_no_results_title: 'Keine Hotels gefunden',
+    hotel_no_results_desc: 'Wir konnten keine Hotels für das ausgewählte Reiseziel finden. Bitte versuchen Sie es mit einer anderen Stadt.',
+
+    // Profile Page
+    profile_page_title: 'Mein Profil',
+    profile_back_button: 'Zurück zur Startseite',
+    profile_title: 'Ihre Reisevorlieben',
+    profile_desc: 'Speichern Sie hier Ihre Standardeinstellungen, um die Reiseplanung noch schneller zu machen.',
+    profile_company_label: 'Standard-Reisegesellschaft',
+    profile_budget_label: 'Standard-Budgetniveau',
+    profile_prefs_label: 'Allgemeine Interessen & Vorlieben',
+    profile_save_button: 'Vorlieben speichern',
+
+    // Toasts
+    toast_hotel_error_title: 'Fehler beim Abrufen der Hotels',
+    toast_profile_load_error_title: 'Fehler',
+    toast_profile_load_error_desc: 'Ihre gespeicherten Vorlieben konnten nicht geladen werden.',
+    toast_profile_save_success_title: 'Vorlieben gespeichert',
+    toast_profile_save_success_desc: 'Ihre Reisevorlieben wurden erfolgreich aktualisiert.',
+    toast_profile_save_error_title: 'Fehler',
+    toast_profile_save_error_desc: 'Ihre Vorlieben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.',
   },
 };
 
 export default translations;
+
+    

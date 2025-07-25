@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/context/language-context';
 
 // Dynamically import the ProfileForm with SSR disabled
 const ProfileForm = dynamic(() => import('@/components/profile-form'), {
@@ -44,17 +45,18 @@ const ProfileFormSkeleton = () => (
 
 
 export default function ProfilePage() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
          <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="container flex h-14 items-center justify-between">
                 <Link href="/" className="mr-4 flex items-center">
                     <User className="h-6 w-6 mr-2 text-primary" />
-                    <span className="font-bold text-xl font-headline text-primary">My Profile</span>
+                    <span className="font-bold text-xl font-headline text-primary">{t('profile_page_title')}</span>
                 </Link>
                 <Link href="/">
                     <Button variant="outline">
-                        Back to Home
+                        {t('profile_back_button')}
                     </Button>
                 </Link>
             </div>
@@ -69,3 +71,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    

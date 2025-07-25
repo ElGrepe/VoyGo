@@ -15,6 +15,7 @@ import { CurrencyProvider, useCurrency } from "@/context/currency-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -39,7 +40,7 @@ function VoyaiApp() {
     
     if (result.error) {
         setHotelError(result.error);
-        toast({ variant: "destructive", title: "Error fetching hotels", description: result.error });
+        toast({ variant: "destructive", title: t('toast_hotel_error_title'), description: result.error });
     } else if (result.hotels) {
         setHotelSuggestions(result.hotels);
     }
@@ -93,40 +94,63 @@ function VoyaiApp() {
                   {t('form_new_trip_button')}
                 </Button>
               )}
-            <Link href="/profile">
-              <Button variant="ghost" size="icon">
-                <User />
-                <span className="sr-only">Profile</span>
-              </Button>
-            </Link>
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <DollarSign />
-                  <span className="sr-only">Change currency</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setCurrency('USD')}>USD ($)</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setCurrency('EUR')}>EUR (€)</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setCurrency('MXN')}>MXN ($)</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setCurrency('JPY')}>JPY (¥)</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Languages />
-                  <span className="sr-only">Change language</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage('es')}>Español</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage('fr')}>Français</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage('de')}>Deutsch</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <TooltipProvider>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Link href="/profile">
+                        <Button variant="ghost" size="icon">
+                            <User />
+                            <span className="sr-only">{t('profile_tooltip')}</span>
+                        </Button>
+                        </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>{t('profile_tooltip')}</p>
+                    </TooltipContent>
+                </Tooltip>
+                 <Tooltip>
+                    <TooltipTrigger asChild>
+                        <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                            <DollarSign />
+                            <span className="sr-only">{t('currency_tooltip')}</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => setCurrency('USD')}>USD ($)</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setCurrency('EUR')}>EUR (€)</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setCurrency('MXN')}>MXN ($)</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setCurrency('JPY')}>JPY (¥)</DropdownMenuItem>
+                        </DropdownMenuContent>
+                        </DropdownMenu>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>{t('currency_tooltip')}</p>
+                    </TooltipContent>
+                </Tooltip>
+                 <Tooltip>
+                    <TooltipTrigger asChild>
+                        <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                            <Languages />
+                            <span className="sr-only">{t('language_tooltip')}</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setLanguage('es')}>Español</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setLanguage('fr')}>Français</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setLanguage('de')}>Deutsch</DropdownMenuItem>
+                        </DropdownMenuContent>
+                        </DropdownMenu>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>{t('language_tooltip')}</p>
+                    </TooltipContent>
+                </Tooltip>
+            </TooltipProvider>
           </div>
         </div>
       </header>
@@ -176,3 +200,5 @@ export default function VoyaiClient() {
     </LanguageProvider>
   )
 }
+
+    

@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Hotel, AlertTriangle, Info } from 'lucide-react';
 import type { HotelSuggestion } from '@/services/travel-api';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { useLanguage } from "@/context/language-context";
 
 type HotelSuggestionsProps = {
   hotels: HotelSuggestion[] | null;
@@ -14,6 +15,8 @@ type HotelSuggestionsProps = {
 };
 
 export default function HotelSuggestions({ hotels, isLoading, error }: HotelSuggestionsProps) {
+  const { t } = useLanguage();
+
   if (isLoading) {
     return <LoadingSkeleton />;
   }
@@ -22,7 +25,7 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
     return (
       <Alert variant="destructive">
         <AlertTriangle className="h-4 w-4" />
-        <AlertTitle>Error Fetching Hotels</AlertTitle>
+        <AlertTitle>{t('hotel_error_title')}</AlertTitle>
         <AlertDescription>{error}</AlertDescription>
       </Alert>
     );
@@ -36,8 +39,8 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
       return (
         <Alert>
             <Info className="h-4 w-4" />
-            <AlertTitle>No Hotels Found</AlertTitle>
-            <AlertDescription>We couldn't find any hotels for the selected destination. Please try another city.</AlertDescription>
+            <AlertTitle>{t('hotel_no_results_title')}</AlertTitle>
+            <AlertDescription>{t('hotel_no_results_desc')}</AlertDescription>
         </Alert>
       )
   }
@@ -47,7 +50,7 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
         <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
                 <Hotel className="h-6 w-6 text-primary" />
-                Hotel Suggestions
+                {t('hotel_suggestions_title')}
             </CardTitle>
         </CardHeader>
         <CardContent>
@@ -72,3 +75,5 @@ const LoadingSkeleton = () => (
     </div>
   </div>
 );
+
+    
