@@ -179,10 +179,10 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     // Combine all results into a single output object
     // The daily itinerary comes from the AI, the suggestions come from the real APIs.
     return {
-        dailyItinerary: output.dailyItinerary || [],
+        dailyItinerary: output.dailyItinerary,
         flightSuggestions: flightSuggestions,
         hotelSuggestions: hotelSuggestions,
-        carRentalSuggestions: carRentalSuggestions,
+        carRentalSuggestions: carRentalSuggestions
     };
   }
 );
