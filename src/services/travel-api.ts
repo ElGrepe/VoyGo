@@ -34,7 +34,7 @@ export async function getFlightSuggestions(origin: string, destination: string, 
 
     const formattedDate = format(new Date(travelDate), 'yyyy-MM-dd');
 
-    const url = `https://${rapidApiHost}/api/v1/flights/searchFlight?origin=${originCode}&destination=${destinationCode}&date=${formattedDate}&currency=USD`;
+    const url = `https://${rapidApiHost}/api/v1/flights/searchPrices?originCode=${originCode}&destinationCode=${destinationCode}&date=${formattedDate}&currency=USD`;
     const options = {
         method: 'GET',
         headers: {
@@ -52,30 +52,21 @@ export async function getFlightSuggestions(origin: string, destination: string, 
         }
         const result = await response.json();
         
-        // The API returns an object with a 'data' property which is an array of flights
         if (result && result.data && Array.isArray(result.data)) {
-             // Limit to 5 results for clarity
             return result.data.slice(0, 5).map((flight: any) => {
-                const price = flight.price ? `$${flight.price}` : 'N/A';
-                // Find the itinerary details, assuming there's at least one leg.
-                const firstLeg = flight.itineraries?.[0]?.legs?.[0];
-                const airline = firstLeg?.carriers?.marketing?.[0]?.name || 'Unknown Airline';
-                const stops = firstLeg?.stop_count > 0 ? `${firstLeg.stop_count} stop(s)` : 'Direct flight';
-
+                const price = flight.price?.amount ? `$${flight.price.amount}` : 'N/A';
                 return {
-                    airline: airline,
+                    airline: flight.legs?.[0]?.carriers?.[0]?.name || 'Unknown Airline',
                     price: price,
-                    details: stops
+                    details: `${flight.legs?.[0]?.stopsCount > 0 ? `${flight.legs[0].stopsCount} stop(s)` : 'Direct flight'}`
                 };
             });
         }
-        // If the structure is not as expected, return an empty array.
         console.warn('Flight API response format is not as expected.');
         return [];
 
     } catch (error) {
         console.error('An error occurred while fetching flight suggestions:', error);
-        // In case of any error during the fetch, re-throw it so the action can handle it.
         throw error;
     }
 }
@@ -147,7 +138,7 @@ function getMockHotelSuggestions(destination: string, currency: string): HotelSu
   
   return [
     { name: `The ${city} Grand Hotel`, price: `${getPrice(150)}/night`, type: 'Hotel' },
-    { name: `${city} Central B&B`, price: `${getPrice(90)}/night`, type: 'Airbnb' },
+    { name: `${city} Central B&B`, price: `${getPrice(90)}/night`, type: 'B&B' },
     { name: `The ${city} Wanderer Hostel`, price: `${getPrice(40)}/night`, type: 'Hostel' },
   ];
 }
