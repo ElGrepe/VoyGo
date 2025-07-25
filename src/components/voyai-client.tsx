@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User, Map } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -13,8 +13,6 @@ import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import MapDisplay from "./map-display";
 
 function VoyaiApp() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -53,16 +51,6 @@ function VoyaiApp() {
     setError(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  const mapPoints = useMemo(() => {
-    if (!itinerary) return [];
-    return itinerary.dailyItinerary.flatMap(day => 
-      [...day.activities, ...day.food]
-        .filter(item => !!item.location)
-        .map(item => ({...item.location!, name: item.name }))
-    );
-  }, [itinerary]);
-
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
@@ -113,7 +101,7 @@ function VoyaiApp() {
             </div>
             <div className="lg:col-span-8">
               <div ref={resultsRef} className="scroll-mt-24">
-                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} mapPoints={mapPoints} />
+                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} mapPoints={[]} />
               </div>
             </div>
            </div>

@@ -6,10 +6,6 @@ export interface PlaceDetails {
   name: string;
   rating?: number;
   address?: string;
-  location?: {
-    lat: number;
-    lng: number;
-  }
 }
 
 /**
@@ -41,7 +37,6 @@ export async function getPlaceDetails(placeName: string, destination: string): P
       name: place.name,
       rating: place.rating,
       address: place.formatted_address,
-      location: place.geometry?.location,
     };
 
   } catch (error) {
@@ -66,6 +61,5 @@ async function getMockPlaceDetails(placeName: string): Promise<PlaceDetails | nu
     name: placeName,
     rating: parseFloat(rating.toFixed(1)),
     address: `123 Mock Street, ${placeName}`,
-    location: { lat: 48.8584, lng: 2.2945 } // Default mock location
   });
 }

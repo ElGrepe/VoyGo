@@ -11,7 +11,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { getPlaceDetails } from '@/services/places-api';
 import { getFlightSuggestions, getHotelSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
@@ -86,37 +85,10 @@ export async function generatePersonalizedItinerary(
   return generatePersonalizedItineraryFlow(input);
 }
 
-const getPlaceDetailsTool = ai.defineTool(
-    {
-        name: 'getPlaceDetails',
-        description: 'Get details for a place, such as user ratings. Use this for any recommended point of interest, like a restaurant, museum, or park.',
-        inputSchema: z.object({ 
-            placeName: z.string(),
-        }),
-        outputSchema: z.object({ 
-            rating: z.number().optional(),
-        }),
-    },
-    async ({ placeName }, context) => {
-        // We need to get the original destination from the flow's input for context
-        const destination = (context?.flow?.input as GeneratePersonalizedItineraryInput)?.destination;
-        if (!destination) {
-            // This case should ideally not happen if the prompt is well-behaved
-            return { rating: undefined };
-        }
-        const details = await getPlaceDetails(placeName, destination);
-        return {
-            rating: details?.rating,
-        };
-    }
-);
-
-
 const prompt = ai.definePrompt({
   name: 'generatePersonalizedItineraryPrompt',
   input: {schema: GeneratePersonalizedItineraryInputSchema},
   output: {schema: GeneratePersonalizedItineraryOutputSchema},
-  tools: [getPlaceDetailsTool],
   prompt: `You are an expert travel agent and creative storyteller specializing in crafting unique, personalized travel itineraries. Your goal is to create a trip that feels magical and tailored, not generic.
 
 You will use the following information to generate a detailed day-by-day travel itinerary.
@@ -139,17 +111,16 @@ Generate a complete travel plan that includes:
     -   **A list of activity recommendations:**
         -   **BE SPECIFIC.** Instead of "visit a museum," suggest "Explore the Louvre Museum".
         -   For EACH activity, provide a short, compelling description explaining **why this activity is a good fit** for the user based on their preferences, mood, and company.
-        -   **USE THE TOOL!** For each place you recommend, you MUST use the \`getPlaceDetails\` tool to fetch its rating. For example: getPlaceDetails({ placeName: "Louvre Museum" }). If the tool returns no data, do not include it in the output.
+        -   Provide a fictional user rating between 3.5 and 5.0.
     -   **A list of food/restaurant recommendations:**
         -   Suggest specific restaurant names or unique local dishes to try.
         -   For EACH restaurant, provide a short description.
-        -   **USE THE TOOL!** For each restaurant, you MUST use the \`getPlaceDetails\` tool to get its rating. For example: getPlaceDetails({ placeName: "Le Procope" }). If the tool returns no data, do not include it in the output.
+        -   Provide a fictional user rating between 3.5 and 5.0.
     -   **A list of transport suggestions:**
         -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating.** If the tool does not return a value, simply omit that field for that item. Do not make up data.
 -   **STRICTLY ADHERE to the output schema. YOU MUST NOT generate suggestions for flights, hotels, or car rentals. Only generate the 'dailyItinerary'.** The other fields will be populated by other services.
 -   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
 `,
