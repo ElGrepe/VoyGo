@@ -4,6 +4,8 @@
  * In a real application, these functions would make API calls to external services.
  */
 
+import { format } from 'date-fns';
+
 export interface HotelSuggestion {
     name: string;
     price: string;
@@ -12,15 +14,97 @@ export interface HotelSuggestion {
 
 // Mock function to get flight suggestions
 export async function getFlightSuggestions(destination: string, travelDates: string, budget: string) {
-  console.log(`Fetching flights for ${destination} on ${travelDates} with budget ${budget}`);
-  // In a real app, you would call an API like Skyscanner here.
-  // For now, return mock data.
+    console.log(`Fetching flights for ${destination} on ${travelDates} with budget ${budget}`);
+    
+    const rapidApiKey = process.env.SKY_SCRAPPER_RAPIDAPI_KEY;
+    const rapidApiHost = process.env.SKY_SCRAPPER_RAPIDAPI_HOST;
+
+    if (!rapidApiKey || !rapidApiHost) {
+        console.warn('Sky Scrapper API key or host not found. Returning mock flight data.');
+        return getMockFlightSuggestions();
+    }
+    
+    // Basic parsing of destination and dates. This could be improved for robustness.
+    const destinationCode = getAirportCode(destination.split(',')[0].trim());
+    const date = travelDates.split(' - ')[0];
+    const formattedDate = format(new Date(date), 'yyyy-MM-dd');
+    
+    // For this example, we'll use a fixed origin.
+    const originCode = 'LAX'; 
+
+    const url = `https://${rapidApiHost}/api/v1/flights/search?origin=${originCode}&destination=${destinationCode}&date=${formattedDate}&currency=USD`;
+    const options = {
+        method: 'GET',
+        headers: {
+            'x-rapidapi-key': rapidApiKey,
+            'x-rapidapi-host': rapidApiHost
+        }
+    };
+
+    try {
+        const response = await fetch(url, options);
+        if (!response.ok) {
+            console.error('Failed to fetch flight suggestions:', response.statusText);
+            return getMockFlightSuggestions(); // Fallback to mock data
+        }
+        const data = await response.json();
+        
+        // Assuming the API returns a list of flight options, we format them.
+        // This part needs to be adapted to the actual API response structure.
+        if (data && data.data && data.data.length > 0) {
+            return data.data.slice(0, 3).map((flight: any) => ({
+                airline: flight.airline || 'Unknown Airline',
+                price: flight.price ? `$${flight.price}` : 'N/A',
+                details: flight.deep_link ? 'Details available' : 'No details'
+            }));
+        }
+        return getMockFlightSuggestions();
+
+    } catch (error) {
+        console.error('An error occurred while fetching flight suggestions:', error);
+        return getMockFlightSuggestions(); // Fallback on any error
+    }
+}
+
+function getMockFlightSuggestions() {
   return [
     { airline: 'VoyAI Air', price: '$500', details: 'Direct flight, 8h 30m' },
     { airline: 'Genkit Airlines', price: '$450', details: '1 stop, 10h 15m' },
     { airline: 'Firebase Flights', price: '$550', details: 'Direct flight, 8h 15m (Premium)' },
   ];
 }
+
+// A simple helper to get IATA codes for demo purposes.
+function getAirportCode(city: string): string {
+    const codes: { [key: string]: string } = {
+        'New York': 'JFK',
+        'Los Angeles': 'LAX',
+        'Chicago': 'ORD',
+        'Miami': 'MIA',
+        'Paris': 'CDG',
+        'Marseille': 'MRS',
+        'Lyon': 'LYS',
+        'Nice': 'NCE',
+        'Madrid': 'MAD',
+        'Barcelona': 'BCN',
+        'Seville': 'SVQ',
+        'Valencia': 'VLC',
+        'Tokyo': 'HND',
+        'Kyoto': 'KIX', // Kansai International Airport for Kyoto
+        'Osaka': 'KIX',
+        'Sapporo': 'CTS',
+        'Berlin': 'BER',
+        'Munich': 'MUC',
+        'Hamburg': 'HAM',
+        'Frankfurt': 'FRA',
+        'Mexico City': 'MEX',
+        'Cancun': 'CUN',
+        'Guadalajara': 'GDL',
+        'Tijuana': 'TIJ',
+    };
+    return codes[city] || 'LHR'; // Default to London Heathrow
+}
+
 
 // Function to get hotel suggestions. It currently returns mock data.
 export async function getHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
