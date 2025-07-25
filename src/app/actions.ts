@@ -12,7 +12,8 @@ export async function handleGenerateItinerary(data: GeneratePersonalizedItinerar
         return { itinerary: result };
     } catch (e) {
         console.error(e);
-        return { error: 'An unexpected error occurred while generating your itinerary. Please try again later.' };
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while generating your itinerary. ${errorMessage}` };
     }
 }
 
@@ -22,7 +23,8 @@ export async function handleAdaptItinerary(data: AdaptItineraryInput) {
         return { adaptedItinerary: result.adaptedItinerary!, reason: result.reason! };
     } catch(e) {
         console.error(e);
-        return { error: 'An unexpected error occurred while adapting your itinerary. Please try again later.' };
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while adapting your itinerary. ${errorMessage}` };
     }
 }
 
@@ -33,7 +35,8 @@ export async function handleTourGuideChat(data: TourGuideChatInput) {
         return { answer: result.answer };
     } catch(e) {
         console.error(e);
-        return { error: 'An unexpected error occurred while chatting with the tour guide. Please try again later.' };
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while chatting with the tour guide. ${errorMessage}` };
     }
 }
 
@@ -43,6 +46,7 @@ export async function handleGetHotelSuggestions(destination: string): Promise<{ 
         return { hotels };
     } catch (e) {
         console.error(e);
-        return { error: 'An unexpected error occurred while fetching hotel suggestions.' };
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while fetching hotel suggestions. Details: ${errorMessage}` };
     }
 }

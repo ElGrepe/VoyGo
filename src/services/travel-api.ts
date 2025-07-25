@@ -37,7 +37,7 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
   try {
     // Step 1: Get the destination ID for the given city
-    const searchDestUrl = `https://${apiHost}/v1/hotels/search-destination?query=${city}`;
+    const searchDestUrl = `https://${apiHost}/v1/hotels/search-destination?query=${encodeURIComponent(city)}`;
     const searchDestResponse = await fetch(searchDestUrl, {
       method: 'GET',
       headers: {
@@ -47,7 +47,8 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
     });
 
     if (!searchDestResponse.ok) {
-        throw new Error(`API call to search-destination failed with status: ${searchDestResponse.status}`);
+        const errorBody = await searchDestResponse.json().catch(() => ({ message: 'Could not parse error response.' }));
+        throw new Error(`API call to search-destination failed with status: ${searchDestResponse.status}. Message: ${errorBody.message || 'Unknown error'}`);
     }
     
     const destData = await searchDestResponse.json();
@@ -79,7 +80,8 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
     });
 
     if (!response.ok) {
-        throw new Error(`API call to hotels/search failed with status: ${response.status}`);
+        const errorBody = await response.json().catch(() => ({ message: 'Could not parse error response.' }));
+        throw new Error(`API call to hotels/search failed with status: ${response.status}. Message: ${errorBody.message || 'Unknown error'}`);
     }
 
     const result = await response.json();
@@ -97,8 +99,8 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
   } catch (error) {
     console.error('An error occurred while fetching hotel suggestions:', error);
-    // Throw the error so it can be caught by the server action and reported to the user.
-    throw new Error('Failed to communicate with the hotel service API.');
+    // Re-throw the error so it can be caught by the server action and reported to the user.
+    throw error;
   }
 }
 
