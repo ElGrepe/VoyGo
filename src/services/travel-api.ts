@@ -32,11 +32,13 @@ export async function getHotelSuggestions(destination: string) {
     ];
   }
 
-  // Extract the city name from the "City, Country" string
+  // Extract the city name from the "City, Country" string, as the API expects just the city.
   const cityName = destination.split(',')[0].trim();
+  if (!cityName) {
+    console.warn(`Could not extract city name from destination: ${destination}`);
+    return getFallbackHotelData();
+  }
 
-  // A real implementation would need to convert the destination to a city ID first.
-  // For now, we'll use a fixed location as an example.
   const url = `https://${apiHost}/api/v1/hotels/searchHotelsByCity?city_name=${encodeURIComponent(cityName)}&currency_code=USD`;
   
   const options = {
@@ -51,35 +53,31 @@ export async function getHotelSuggestions(destination: string) {
     const response = await fetch(url, options);
     const result = await response.json();
 
-    if (result && result.data && Array.isArray(result.data.hotels)) {
-      if (result.data.hotels.length === 0) {
-        console.warn(`No hotels found for city: ${cityName}`);
-        // Return fallback data if no hotels are found
-        return [
-          { name: 'The AI Palace (No Results)', price: '$150/night', type: 'Hotel' },
-          { name: 'Cloud-Nest B&B (No Results)', price: '$90/night', type: 'Airbnb' },
-          { name: 'The Coder\'s Hostel (No Results)', price: '$40/night', type: 'Hostel' },
-        ];
-      }
+    if (result && result.data && Array.isArray(result.data.hotels) && result.data.hotels.length > 0) {
       return result.data.hotels.slice(0, 3).map((hotel: any) => ({
         name: hotel.hotel_name || 'Unknown Hotel',
         price: hotel.price_per_night_formatted || 'N/A',
         type: hotel.accommodation_type || 'Hotel'
       }));
     } else {
-      console.warn("Unexpected response structure from RapidAPI for hotels or no hotels found:", result);
+      console.warn("Unexpected response structure from RapidAPI or no hotels found for city:", cityName, result);
+      return getFallbackHotelData();
     }
 
   } catch (error) {
      console.error('Error fetching hotels from RapidAPI:', error);
   }
 
-  // Fallback to mock data
-  return [
-    { name: 'The AI Palace (Fallback)', price: '$150/night', type: 'Hotel' },
-    { name: 'Cloud-Nest B&B (Fallback)', price: '$90/night', type: 'Airbnb' },
-    { name: 'The Coder\'s Hostel (Fallback)', price: '$40/night', type: 'Hostel' },
-  ];
+  // Fallback to mock data in case of any error
+  return getFallbackHotelData();
+}
+
+function getFallbackHotelData() {
+    return [
+      { name: 'The AI Palace (Fallback)', price: '$150/night', type: 'Hotel' },
+      { name: 'Cloud-Nest B&B (Fallback)', price: '$90/night', type: 'Airbnb' },
+      { name: 'The Coder\'s Hostel (Fallback)', price: '$40/night', type: 'Hostel' },
+    ];
 }
 
 
@@ -87,11 +85,11 @@ export async function getHotelSuggestions(destination: string) {
 export async function getCarRentalSuggestions(destination: string, budget: string) {
   console.log(`Fetching car rentals for ${destination} with budget ${budget} from RapidAPI`);
 
-  const apiKey = process.env.RAPIDAPI_KEY;
+  const apiKey = process.env.RAPIDAPI_KEY_CARS;
   const apiHost = process.env.RAPIDAPI_HOST_CARS;
 
   if (!apiKey || !apiHost) {
-    console.warn("RapidAPI key or host not found in .env file. Returning mock data.");
+    console.warn("RapidAPI key or host not found in .env file for cars. Returning mock data.");
     return [
       { company: 'AutoBots Car Rentals', price: '$50/day', type: 'Sedan' },
       { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
@@ -123,10 +121,10 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
         type: vehicle.car.type || 'Car'
       }));
     } else {
-       console.warn("Unexpected response structure from RapidAPI:", result);
+       console.warn("Unexpected response structure from RapidAPI for cars:", result);
     }
   } catch (error) {
-    console.error('Error fetching from RapidAPI:', error);
+    console.error('Error fetching from RapidAPI for cars:', error);
   }
 
   // Fallback to mock data in case of an error or empty response
