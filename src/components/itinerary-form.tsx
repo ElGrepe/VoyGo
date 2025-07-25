@@ -27,6 +27,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { countries, Country } from "@/lib/countries";
 import HotelSuggestions from "./hotel-suggestions";
 import { HotelSuggestion } from "@/services/travel-api";
+import CountryInfoCard from "./country-info-card";
 
 const formSchema = z.object({
   country: z.string({ required_error: "Please select a country." }).min(1, "Please select a country."),
@@ -34,7 +35,7 @@ const formSchema = z.object({
   travelDates: z.object({
       from: z.date({ required_error: "A start date is required."}),
       to: z.date({ required_error: "An end date is required."}),
-  }),
+  }).optional(),
   preferences: z.string().optional(),
 });
 
@@ -118,7 +119,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     setSelectedCountry(country);
     form.setValue("country", countryName);
     form.setValue("city", ""); // Reset city when country changes
-    form.trigger(["country", "city"]);
+    form.trigger(["country"]);
   }
 
   const handleHotelSelect = (hotel: HotelSuggestion) => {
@@ -164,30 +165,34 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                         )}
                     />
                     {selectedCountry && (
-                        <FormField
-                        control={form.control}
-                        name="city"
-                        render={({ field }) => (
-                            <FormItem>
-                            <div className="relative">
-                                <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                    <SelectTrigger className="pl-10">
-                                    <SelectValue placeholder={t('form_city_placeholder')} />
-                                    </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                    {selectedCountry.cities.map(city => (
-                                        <SelectItem key={city} value={city}>{city}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                                </Select>
-                            </div>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                        <>
+                            <CountryInfoCard country={selectedCountry} />
+                            <FormField
+                            control={form.control}
+                            name="city"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>City</FormLabel>
+                                <div className="relative">
+                                    <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ""}>
+                                    <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                        <SelectValue placeholder={t('form_city_placeholder')} />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {selectedCountry.cities.map(city => (
+                                            <SelectItem key={city} value={city}>{city}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                </div>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        </>
                     )}
 
                     <FormField
@@ -200,12 +205,13 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             <PopoverTrigger asChild>
                                 <FormControl>
                                 <Button
-                                    variant={"outline"}
+                                    variant={"duo-secondary"}
                                     className={cn(
-                                    "pl-3 text-left font-normal normal-case h-10",
+                                    "pl-3 text-left font-normal normal-case h-10 w-full justify-start",
                                     !field.value?.from && "text-muted-foreground"
                                     )}
                                 >
+                                    <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
                                     {field.value?.from ? (
                                     field.value.to ? (
                                         <>
@@ -218,7 +224,6 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                                     ) : (
                                     <span>{t('form_dates_placeholder_select')}</span>
                                     )}
-                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
                                 </FormControl>
                             </PopoverTrigger>
