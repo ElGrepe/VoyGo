@@ -4,7 +4,7 @@
 import { adaptItinerary, type AdaptItineraryInput } from '@/ai/flows/dynamic-itinerary-adaptation';
 import { generatePersonalizedItinerary, type GeneratePersonalizedItineraryInput, type GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import { tourGuideChat, type TourGuideChatInput } from '@/ai/flows/tour-guide-chat';
-import { getHotelSuggestions as fetchHotelSuggestions, getFlightSuggestions, type HotelSuggestion } from '@/services/travel-api';
+import { getHotelSuggestions as fetchHotelSuggestions, getFlightSuggestions as fetchFlightSuggestions, type HotelSuggestion } from '@/services/travel-api';
 
 export async function handleGenerateItinerary(data: GeneratePersonalizedItineraryInput): Promise<{ itinerary?: GeneratePersonalizedItineraryOutput, error?: string, details?: any }> {
     try {
@@ -43,10 +43,7 @@ export async function handleTourGuideChat(data: TourGuideChatInput) {
 export async function handleGetHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
     try {
         const result = await fetchHotelSuggestions(destination, currency);
-        if (result.error) {
-            return { error: result.error };
-        }
-        return { hotels: result.hotels };
+        return { hotels: result };
     } catch (e) {
         console.error(e);
         const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
@@ -54,9 +51,10 @@ export async function handleGetHotelSuggestions(destination: string, currency: s
     }
 }
 
-export async function handleGetFlightSuggestionsForTest(origin: string, destination: string, date: string): Promise<{ flights?: any[], error?: string }> {
+
+export async function handleGetFlightSuggestionsForTest(destination: string): Promise<{ flights?: any[], error?: string }> {
     try {
-        const flights = await getFlightSuggestions(origin, destination, date);
+        const flights = await fetchFlightSuggestions(destination);
         return { flights };
     } catch (e) {
         console.error(e);

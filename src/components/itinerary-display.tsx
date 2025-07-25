@@ -7,22 +7,37 @@ import { Accordion } from '@/components/ui/accordion';
 import DayCard from './day-card';
 import { AlertTriangle, Info, Plane, Hotel, Car, Map as MapIcon, List } from 'lucide-react';
 import type { GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
-import type { ItineraryDay } from '@/lib/types';
+import type { ItineraryDay, Place } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useLanguage } from '@/context/language-context';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import MapDisplay from './map-display';
+import { useMemo } from 'react';
 
 
 type ItineraryDisplayProps = {
   itinerary: GeneratePersonalizedItineraryOutput | null;
   isLoading: boolean;
   error: string | null;
-  mapPoints: { lat: number, lng: number, name: string }[];
 };
 
-export default function ItineraryDisplay({ itinerary, isLoading, error, mapPoints }: ItineraryDisplayProps) {
+export default function ItineraryDisplay({ itinerary, isLoading, error }: ItineraryDisplayProps) {
   const { t } = useLanguage();
+
+  const mapPoints = useMemo(() => {
+    if (!itinerary?.dailyItinerary) return [];
+    
+    const points: { lat: number, lng: number, name: string }[] = [];
+    itinerary.dailyItinerary.forEach(day => {
+        [...day.activities, ...day.food].forEach(place => {
+            if (place.coords) {
+                points.push({ ...place.coords, name: place.name });
+            }
+        });
+    });
+    return points;
+  }, [itinerary]);
+
 
   if (isLoading) {
     return <LoadingSkeleton />;
@@ -56,7 +71,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error, mapPoint
          <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
         <TabsList>
           <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>Itinerary</TabsTrigger>
-          <TabsTrigger value="map"><MapIcon className="w-4 h-4 mr-2"/>Map</TabsTrigger>
+          <TabsTrigger value="map" disabled={mapPoints.length === 0}><MapIcon className="w-4 h-4 mr-2"/>Map</TabsTrigger>
         </TabsList>
       </div>
       
@@ -116,17 +131,17 @@ const LoadingSkeleton = () => (
     </div>
     <div className="space-y-4">
       <div className="space-y-2">
-        <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-48 w-full" />
+        <Skeleton className="h-12 w-full rounded-lg" />
+        <Skeleton className="h-48 w-full rounded-lg" />
       </div>
       <div className="space-y-2">
-        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full rounded-lg" />
       </div>
     </div>
      <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6 pt-8">
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-32 w-full" />
+        <Skeleton className="h-32 w-full rounded-lg" />
+        <Skeleton className="h-32 w-full rounded-lg" />
+        <Skeleton className="h-32 w-full rounded-lg" />
       </div>
   </div>
 );

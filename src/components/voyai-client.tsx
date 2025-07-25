@@ -85,7 +85,7 @@ export default function VoyaiClient() {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
             <Globe className="h-7 w-7 mr-2 text-primary" />
-            <span className="font-bold text-2xl font-headline text-primary">VoyAI</span>
+            <span className="font-bold text-2xl font-headline">VoyAI</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
              {(itinerary || hotelSuggestions) && !isLoading && (
@@ -185,7 +185,7 @@ export default function VoyaiClient() {
             </div>
             <div className="lg:col-span-8">
               <div ref={resultsRef} className="scroll-mt-24">
-                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} mapPoints={[]} />
+                 <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
               </div>
             </div>
            </div>

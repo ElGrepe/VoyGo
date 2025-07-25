@@ -5,8 +5,8 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays, CloudSun, Star } from 'lucide-react';
-import type { ItineraryDay, Recommendation } from "@/lib/types";
+import { Activity, Utensils, Train, ThumbsUp, ThumbsDown, Sparkles, CalendarDays, CloudSun, Star, MapPin } from 'lucide-react';
+import type { ItineraryDay, Place } from "@/lib/types";
 import AdaptItineraryDialog from './adapt-itinerary-dialog';
 import { useLanguage } from '@/context/language-context';
 
@@ -37,7 +37,7 @@ export default function DayCard({ day, index }: DayCardProps) {
   const [feedback, setFeedback] = useState<Feedback>(null);
   const { t } = useLanguage();
 
-  const renderSection = (title: string, items: Recommendation[], icon: React.ReactNode) => {
+  const renderSection = (title: string, items: Place[], icon: React.ReactNode) => {
     if (items.length === 0) return null;
     return (
       <div>
@@ -45,12 +45,17 @@ export default function DayCard({ day, index }: DayCardProps) {
           {icon}
           <span className="ml-2">{title}</span>
         </h4>
-        <ul className="space-y-3 text-muted-foreground">
+        <ul className="space-y-4 text-muted-foreground">
           {items.map((item, i) => (
             <li key={i} className="flex flex-col">
               <span className="font-semibold text-card-foreground">{item.name}</span>
-              <p className="text-sm">{item.description}</p>
-              {renderStars(item.rating)}
+              <p className="text-sm mt-1">{item.description}</p>
+              {item.address && (
+                  <p className="text-xs mt-1 flex items-center gap-1.5"><MapPin className="h-3 w-3" /> {item.address}</p>
+              )}
+              <div className="mt-1">
+                {renderStars(item.rating)}
+              </div>
             </li>
           ))}
         </ul>
@@ -77,7 +82,7 @@ export default function DayCard({ day, index }: DayCardProps) {
 
   return (
     <AccordionItem value={`item-${index}`} className="border-b-0">
-      <Card className="mb-4 shadow-md transition-shadow hover:shadow-xl overflow-hidden">
+      <Card className="mb-4 shadow-md transition-shadow hover:shadow-xl overflow-hidden rounded-lg">
         <AccordionTrigger className="p-6 text-lg font-headline hover:no-underline">
           <div className="flex items-center gap-4">
              <Badge variant="outline" className="text-primary border-primary">{t('day_badge')} {day.day}</Badge>

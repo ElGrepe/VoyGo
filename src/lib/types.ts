@@ -1,7 +1,12 @@
-export interface Recommendation {
+export interface Place {
   name: string;
   description: string;
   rating?: number;
+  address?: string;
+  coords?: {
+    lat: number;
+    lng: number;
+  };
 }
 
 export interface ItineraryDay {
@@ -9,7 +14,7 @@ export interface ItineraryDay {
   date: string;
   weather: string;
   title: string;
-  activities: Recommendation[];
-  food: Recommendation[];
+  activities: Place[];
+  food: Place[];
   transport: string[];
 }

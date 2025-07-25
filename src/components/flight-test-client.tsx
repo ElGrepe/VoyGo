@@ -35,7 +35,7 @@ export default function FlightTestClient() {
     setIsLoading(true);
     setError(null);
     setFlights([]);
-    const result = await handleGetFlightSuggestionsForTest(originCity, destinationCity, date);
+    const result = await handleGetFlightSuggestionsForTest(destinationCity);
     if (result.error) {
       setError(result.error);
     } else if (result.flights) {
@@ -58,7 +58,7 @@ export default function FlightTestClient() {
 
 
   return (
-    <div className="container mx-auto p-8">
+    <div className="container mx-auto p-8 font-body">
       <header className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold font-headline text-primary flex items-center gap-2">
             <Plane /> Flight API Test Page
@@ -180,7 +180,7 @@ export default function FlightTestClient() {
           <CardContent>
             <ul className="space-y-2">
               {flights.map((flight, index) => (
-                <li key={index} className="p-2 bg-muted rounded-md">
+                <li key={index} className="p-2 bg-muted rounded-md font-code">
                   <strong>{flight.airline}</strong> - {flight.price} ({flight.details})
                 </li>
               ))}

@@ -12,6 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { getFlightSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
+import { getPlaceDetails } from '@/services/places-api';
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
   destination: z.string().describe('The desired travel destination.'),
@@ -36,10 +37,15 @@ export type GeneratePersonalizedItineraryInput = z.infer<
   typeof GeneratePersonalizedItineraryInputSchema
 >;
 
-const RecommendationSchema = z.object({
+const PlaceSchema = z.object({
     name: z.string().describe("The specific name of the place, activity, or restaurant."),
     description: z.string().describe("A brief, compelling description of why this is a good recommendation for the user."),
     rating: z.number().optional().describe("A fictional user rating for the place, from 3.5 to 5.0."),
+    address: z.string().optional().describe("The physical address of the place."),
+    coords: z.object({
+        lat: z.number(),
+        lng: z.number(),
+    }).optional().describe("The geographic coordinates of the place."),
 });
 
 const ItineraryDaySchema = z.object({
@@ -47,8 +53,8 @@ const ItineraryDaySchema = z.object({
     date: z.string().describe("The specific date for this day of the itinerary, derived from the user's travel dates."),
     weather: z.string().describe("The predicted weather for this day (e.g., Sunny, 25°C)."),
     title: z.string().describe("A creative and catchy title for the day's plan."),
-    activities: z.array(RecommendationSchema).describe("A list of specific and detailed activity recommendations for the day."),
-    food: z.array(RecommendationSchema).describe("A list of specific food and restaurant recommendations for the day."),
+    activities: z.array(PlaceSchema).describe("A list of specific and detailed activity recommendations for the day."),
+    food: z.array(PlaceSchema).describe("A list of specific food and restaurant recommendations for the day."),
     transport: z.array(z.string()).describe("A list of transportation suggestions for the day. Be specific, e.g., 'Take the Metro Line 5 to...' or 'A 20-minute walk through the park'."),
 });
 
@@ -134,8 +140,30 @@ Generate a complete travel plan that includes:
 -   **GENERATE THE 'dailyItinerary' ONLY.** You MUST NOT generate suggestions for flights, hotels, or car rentals in the output. The other fields will be populated by other services.
 -   **All prices and budget considerations should be in the specified currency: {{{currency}}}.**
 -   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
+-   **DO NOT include the 'address' or 'coords' fields in your output.** These will be populated by an external API.
 `,
 });
+
+async function addPlaceDetailsToItinerary(itinerary: GeneratePersonalizedItineraryOutput, destination: string) {
+    for (const day of itinerary.dailyItinerary) {
+        const allPlaces = [...day.activities, ...day.food];
+        const placePromises = allPlaces.map(place => getPlaceDetails(place.name, destination));
+        const placeDetails = await Promise.all(placePromises);
+
+        placeDetails.forEach((details, index) => {
+            if (details) {
+                allPlaces[index].address = details.address;
+                allPlaces[index].coords = details.coords;
+                // The AI rating is often better, so we can keep it as a fallback
+                if (!allPlaces[index].rating) {
+                    allPlaces[index].rating = details.rating;
+                }
+            }
+        });
+    }
+    return itinerary;
+}
+
 
 const generatePersonalizedItineraryFlow = ai.defineFlow(
   {
@@ -148,14 +176,17 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     // Call the main prompt and the external APIs in parallel
     const [llmResponse, flightSuggestions, carRentalSuggestions] = await Promise.all([
         prompt(input),
-        getFlightSuggestions("LAX", input.destination, input.travelDates), // Assuming a fixed origin for now
+        getFlightSuggestions(input.destination),
         getCarRentalSuggestions(input.destination, input.budget)
     ]);
     
-    const output = llmResponse.output;
+    let output = llmResponse.output;
     if (!output) {
         throw new Error("Failed to generate itinerary. The AI model did not return a valid response.");
     }
+    
+    // Enrich the itinerary with real place details like coordinates and addresses
+    output = await addPlaceDetailsToItinerary(output, input.destination);
     
     // Combine all results into a single output object
     // The daily itinerary comes from the AI, the suggestions come from the real APIs.

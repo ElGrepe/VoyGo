@@ -1,4 +1,5 @@
 import type {Config} from 'tailwindcss';
+import { fontFamily } from 'tailwindcss/defaultTheme';
 
 export default {
   darkMode: ['class'],
@@ -10,9 +11,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['PT Sans', 'sans-serif'],
-        code: ['monospace'],
+        body: ['var(--font-geist-sans)', ...fontFamily.sans],
+        headline: ['var(--font-geist-sans)', ...fontFamily.sans],
+        code: ['var(--font-geist-mono)', ...fontFamily.mono],
       },
       colors: {
         background: 'hsl(var(--background))',
