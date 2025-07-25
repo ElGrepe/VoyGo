@@ -42,8 +42,11 @@ export async function handleTourGuideChat(data: TourGuideChatInput) {
 
 export async function handleGetHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
     try {
-        const hotels = await fetchHotelSuggestions(destination, currency);
-        return { hotels };
+        const result = await fetchHotelSuggestions(destination, currency);
+        if (result.error) {
+            return { error: result.error };
+        }
+        return { hotels: result.hotels };
     } catch (e) {
         console.error(e);
         const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
