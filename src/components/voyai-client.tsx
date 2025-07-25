@@ -84,10 +84,10 @@ export default function VoyaiClient() {
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
-          <a href="#" onClick={(e) => { e.preventDefault(); handleNewTrip(); }} className="mr-4 flex items-center cursor-pointer">
+          <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer">
             <Globe className="h-7 w-7 mr-2 text-primary" />
             <span className="font-bold text-2xl font-headline">Voy</span>
-          </a>
+          </button>
           <div className="ml-auto flex items-center gap-2">
             <TooltipProvider>
                 <Tooltip>
@@ -187,7 +187,7 @@ export default function VoyaiClient() {
                               isLoading={isLoading} 
                               onFetchHotels={handleFetchHotels}
                               isHotelLoading={isHotelLoading}
-                              hotelSuggestions={hotelSuggestions}
+                              allHotels={hotelSuggestions}
                               hotelError={hotelError}
                           />
                       </div>

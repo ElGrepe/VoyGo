@@ -14,6 +14,12 @@ import {z} from 'genkit';
 import { getFlightSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
 import { getPlaceDetails } from '@/services/places-api';
 
+const HotelSuggestionInputSchema = z.object({
+    name: z.string(),
+    price: z.string(),
+    type: z.string(),
+});
+
 const GeneratePersonalizedItineraryInputSchema = z.object({
   destination: z.string().describe('The desired travel destination.'),
   travelDates: z.string().describe('The desired travel dates.'),
@@ -27,11 +33,7 @@ const GeneratePersonalizedItineraryInputSchema = z.object({
   company: z.string().optional().describe('Who the user is traveling with (e.g., solo, couple, family, friends).'),
   language: z.string().optional().describe('The language in which to generate the itinerary. Use ISO 639-1 format (e.g., "en", "es", "fr").'),
   currency: z.string().optional().describe('The currency for all prices in the itinerary (e.g., USD, EUR, MXN, JPY).'),
-  hotelSuggestions: z.array(z.object({
-      name: z.string(),
-      price: z.string(),
-      type: z.string(),
-  })).optional().describe("A list of real hotel suggestions to consider in the itinerary."),
+  hotelSuggestions: z.array(HotelSuggestionInputSchema).optional().describe("A list of real hotel suggestions to consider in the itinerary."),
 });
 export type GeneratePersonalizedItineraryInput = z.infer<
   typeof GeneratePersonalizedItineraryInputSchema
@@ -112,7 +114,7 @@ You will use the following information to generate a detailed day-by-day travel 
 
 **Context from Real-World APIs (Use this for inspiration if relevant):**
 {{#if hotelSuggestions}}
-- **Available Hotels:**
+- **USER-SELECTED HOTELS:** The user is interested in these hotels. Consider suggesting activities or restaurants near them.
 {{#each hotelSuggestions}}
   - Name: {{name}}, Price: {{price}}, Type: {{type}}
 {{/each}}
@@ -193,7 +195,7 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     return {
         dailyItinerary: output.dailyItinerary,
         flightSuggestions: flightSuggestions,
-        hotelSuggestions: input.hotelSuggestions || [],
+        hotelSuggestions: input.hotelSuggestions || [], // Pass through the user-selected hotels to display them again
         carRentalSuggestions: carRentalSuggestions
     };
   }

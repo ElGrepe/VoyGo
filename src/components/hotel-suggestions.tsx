@@ -3,18 +3,21 @@
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Hotel, AlertTriangle, Info } from 'lucide-react';
+import { Hotel, AlertTriangle, Info, CheckCircle } from 'lucide-react';
 import type { HotelSuggestion } from '@/services/travel-api';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useLanguage } from "@/context/language-context";
+import { cn } from "@/lib/utils";
 
 type HotelSuggestionsProps = {
-  hotels: HotelSuggestion[] | null;
+  allHotels: HotelSuggestion[] | null;
+  selectedHotels: HotelSuggestion[];
+  onHotelSelect: (hotel: HotelSuggestion) => void;
   isLoading: boolean;
   error: string | null;
 };
 
-export default function HotelSuggestions({ hotels, isLoading, error }: HotelSuggestionsProps) {
+export default function HotelSuggestions({ allHotels, selectedHotels, onHotelSelect, isLoading, error }: HotelSuggestionsProps) {
   const { t } = useLanguage();
 
   if (isLoading) {
@@ -31,11 +34,11 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
     );
   }
 
-  if (!hotels) {
-    return null; // Don't show anything if there are no hotels to display and no loading/error state
+  if (!allHotels) {
+    return null;
   }
   
-  if (hotels.length === 0) {
+  if (allHotels.length === 0) {
       return (
         <Alert>
             <Info className="h-4 w-4" />
@@ -45,20 +48,44 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
       )
   }
 
+  const isSelected = (hotel: HotelSuggestion) => {
+    return selectedHotels.some(selected => selected.name === hotel.name);
+  }
+
   return (
-    <Card className="mt-6">
-        <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-headline">
+    <Card className="mt-6 bg-transparent shadow-none border-none">
+        <CardHeader className="p-0 mb-4">
+            <CardTitle className="flex items-center gap-2 font-headline text-2xl">
                 <Hotel className="h-6 w-6 text-primary" />
                 {t('hotel_suggestions_title')}
             </CardTitle>
         </CardHeader>
-        <CardContent>
-             <ul className="space-y-2 text-muted-foreground">
-                {hotels.map((item, index) => (
-                    <li key={index} className="p-2 bg-muted/50 rounded-md">{item.name} - {item.price} ({item.type})</li>
+        <CardContent className="p-0">
+             <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-4">
+                {allHotels.map((hotel, index) => (
+                    <button
+                        key={index}
+                        onClick={() => onHotelSelect(hotel)}
+                        className={cn(
+                            "p-4 rounded-xl border-2 text-left transition-all duration-200",
+                            isSelected(hotel)
+                                ? "border-primary bg-primary/10 shadow-lg scale-105"
+                                : "border-border bg-card hover:border-primary/50 hover:bg-card/80"
+                        )}
+                    >
+                        <div className="flex justify-between items-start">
+                            <div className="space-y-1">
+                                <p className="font-semibold text-card-foreground">{hotel.name}</p>
+                                <p className="text-sm text-muted-foreground">{hotel.price}</p>
+                                <p className="text-xs text-muted-foreground pt-1">{hotel.type}</p>
+                            </div>
+                            {isSelected(hotel) && (
+                                <CheckCircle className="h-5 w-5 text-primary shrink-0" />
+                            )}
+                        </div>
+                    </button>
                 ))}
-            </ul>
+            </div>
         </CardContent>
     </Card>
   );
@@ -68,12 +95,10 @@ export default function HotelSuggestions({ hotels, isLoading, error }: HotelSugg
 const LoadingSkeleton = () => (
   <div className="space-y-4 mt-6">
     <Skeleton className="h-8 w-1/2" />
-    <div className="space-y-2">
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
+    <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-4">
+      <Skeleton className="h-24 w-full rounded-xl" />
+      <Skeleton className="h-24 w-full rounded-xl" />
+      <Skeleton className="h-24 w-full rounded-xl" />
     </div>
   </div>
 );
-
-    
