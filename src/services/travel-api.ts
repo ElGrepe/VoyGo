@@ -25,11 +25,7 @@ export async function getHotelSuggestions(destination: string) {
 
   if (!apiKey || !apiHost) {
     console.warn("RapidAPI key or host not found in .env file. Returning mock data.");
-    return [
-      { name: 'The AI Palace (Mock)', price: '$150/night', type: 'Hotel' },
-      { name: 'Cloud-Nest B&B (Mock)', price: '$90/night', type: 'Airbnb' },
-      { name: 'The Coder\'s Hostel (Mock)', price: '$40/night', type: 'Hostel' },
-    ];
+    return getFallbackHotelData();
   }
 
   // Extract the city name from the "City, Country" string, as the API expects just the city.
