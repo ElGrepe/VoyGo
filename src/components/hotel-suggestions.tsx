@@ -75,13 +75,16 @@ export default function HotelSuggestions({ allHotels, selectedHotels, onHotelSel
           <CardContent className="p-0">
                <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-4">
                   {allHotels.map((hotel, index) => (
-                      <button
+                      <div
                           key={index}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setViewingHotel(hotel)}}
                           onClick={() => setViewingHotel(hotel)}
                           className={cn(
-                              "p-4 rounded-xl border-2 text-left transition-all duration-200 relative group",
+                              "p-4 rounded-xl border-2 text-left transition-all duration-200 relative group cursor-pointer",
                               isSelected(hotel)
-                                  ? "border-primary bg-primary/10 shadow-lg scale-105"
+                                  ? "border-primary bg-primary/10 shadow-lg scale-[1.02]"
                                   : "border-border bg-card hover:border-primary/50 hover:bg-card/80"
                           )}
                       >
@@ -98,7 +101,7 @@ export default function HotelSuggestions({ allHotels, selectedHotels, onHotelSel
                           <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
                               <Eye className="h-8 w-8 text-white" />
                           </div>
-                      </button>
+                      </div>
                   ))}
               </div>
           </CardContent>
