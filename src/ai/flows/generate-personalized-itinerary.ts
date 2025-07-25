@@ -72,9 +72,9 @@ const CarRentalSuggestionSchema = z.object({
 
 const GeneratePersonalizedItineraryOutputSchema = z.object({
   dailyItinerary: z.array(ItineraryDaySchema).describe('The generated personalized day-by-day travel itinerary.'),
-  flightSuggestions: z.array(FlightSuggestionSchema).describe("A list of up to 3 flight suggestions."),
-  hotelSuggestions: z.array(HotelSuggestionSchema).describe("A list of up to 3 hotel or accommodation suggestions."),
-  carRentalSuggestions: z.array(CarRentalSuggestionSchema).describe("A list of up to 3 car rental suggestions.")
+  flightSuggestions: z.array(FlightSuggestionSchema).describe("A list of up to 3 flight suggestions. If you cannot find any, return an empty array."),
+  hotelSuggestions: z.array(HotelSuggestionSchema).describe("A list of up to 3 hotel or accommodation suggestions. If you cannot find any, return an empty array."),
+  carRentalSuggestions: z.array(CarRentalSuggestionSchema).describe("A list of up to 3 car rental suggestions. If you cannot find any, return an empty array.")
 });
 export type GeneratePersonalizedItineraryOutput = z.infer<
   typeof GeneratePersonalizedItineraryOutputSchema
@@ -130,20 +130,9 @@ You will use the following information to generate a detailed day-by-day travel 
 - **Preferences & Interests:** {{{preferences}}}
 - **Language:** {{{language}}}
 
-{{#if hotelSuggestions}}
-**Hotel Context:**
-You have been provided with a list of available hotels. You can use these to inform your suggestions or even recommend one of them if it fits the user's profile.
-{{#each hotelSuggestions}}
-- {{name}} ({{type}}): {{price}}
-{{/each}}
-{{/if}}
-
 **Your Task:**
 Generate a complete travel plan that includes:
-1.  **A list of up to 3 flight suggestions.**
-2.  **A list of up to 3 hotel/accommodation suggestions.** You should use the provided Hotel Context to make these suggestions relevant.
-3.  **A list of up to 3 car rental suggestions.**
-4.  **A day-by-day itinerary.** For each day, you MUST provide:
+1.  **A day-by-day itinerary.** For each day, you MUST provide:
     -   **A specific date** based on the user's travel dates.
     -   **A predicted weather** for that day and location.
     -   **A creative, catchy title** for the day's plan.
@@ -161,7 +150,7 @@ Generate a complete travel plan that includes:
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
 -   **YOU MUST USE THE TOOL for all places, activities, and restaurants to get their rating.** If the tool does not return a value, simply omit that field for that item. Do not make up data.
--   **STRICTLY ADHERE to the output schema.**
+-   **STRICTLY ADHERE to the output schema. YOU MUST NOT generate suggestions for flights, hotels, or car rentals. Only generate the 'dailyItinerary'.** The other fields will be populated by other services.
 -   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
 `,
 });
@@ -173,30 +162,26 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     outputSchema: GeneratePersonalizedItineraryOutputSchema,
   },
   async input => {
-    // Get hotel suggestions first, as they might be used in the prompt
-    const hotelSuggestions = await getHotelSuggestions(input.destination);
     
-    const augmentedInput = { ...input, hotelSuggestions };
-
-    // Now, call the main prompt with the hotel suggestions as context
-    const llmResponse = await prompt(augmentedInput);
+    // Call the main prompt and the external APIs in parallel
+    const [llmResponse, flightSuggestions, hotelSuggestions, carRentalSuggestions] = await Promise.all([
+        prompt(input),
+        getFlightSuggestions(input.destination, input.travelDates, input.budget),
+        getHotelSuggestions(input.destination),
+        getCarRentalSuggestions(input.destination, input.budget)
+    ]);
     
     const output = llmResponse.output;
     if (!output) {
         throw new Error("Failed to generate itinerary. The AI model did not return a valid response.");
     }
     
-    // Fetch flight and car suggestions in parallel
-    const [flightSuggestions, carRentalSuggestions] = await Promise.all([
-        getFlightSuggestions(input.destination, input.travelDates, input.budget),
-        getCarRentalSuggestions(input.destination, input.budget)
-    ]);
-    
     // Combine all results into a single output object
+    // The daily itinerary comes from the AI, the suggestions come from the real APIs.
     return {
-        dailyItinerary: output.dailyItinerary,
+        dailyItinerary: output.dailyItinerary || [],
         flightSuggestions: flightSuggestions,
-        hotelSuggestions: hotelSuggestions, // Use the real suggestions we fetched
+        hotelSuggestions: hotelSuggestions,
         carRentalSuggestions: carRentalSuggestions,
     };
   }
