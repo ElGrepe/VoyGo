@@ -37,7 +37,7 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
   try {
     // Step 1: Get the destination ID for the given city
-    const searchDestUrl = `https://${apiHost}/v1/hotels/search-destination?query=${encodeURIComponent(city)}`;
+    const searchDestUrl = `https://${apiHost}/v1/hotels/search-locations?name=${encodeURIComponent(city)}&locale=en-gb`;
     const searchDestResponse = await fetch(searchDestUrl, {
       method: 'GET',
       headers: {
@@ -48,7 +48,7 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
     if (!searchDestResponse.ok) {
         const errorBody = await searchDestResponse.json().catch(() => ({ message: 'Could not parse error response.' }));
-        throw new Error(`API call to search-destination failed with status: ${searchDestResponse.status}. Message: ${errorBody.message || 'Unknown error'}`);
+        throw new Error(`API call to search-locations failed with status: ${searchDestResponse.status}. Message: ${errorBody.message || 'Unknown error'}`);
     }
     
     const destData = await searchDestResponse.json();
@@ -97,7 +97,7 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
         type: hotel.hotel_has_swimming_pool ? 'Hotel with Pool' : 'Hotel',
     }));
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('An error occurred while fetching hotel suggestions:', error);
     // Re-throw the error so it can be caught by the server action and reported to the user.
     throw error;
