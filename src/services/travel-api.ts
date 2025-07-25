@@ -52,8 +52,8 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
     
     const destData = await searchDestResponse.json();
     if (!destData || !Array.isArray(destData) || destData.length === 0 || !destData[0].dest_id) {
-        console.warn(`Could not find a destination ID for ${city}`);
-        return []; // Return empty array if no destination found
+        console.warn(`Could not find a destination ID for ${city}. API response:`, destData);
+        return []; // Return empty array if no destination found, preventing crash.
     }
     const dest_id = destData[0].dest_id;
     const dest_type = destData[0].dest_type;
@@ -97,7 +97,8 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
 
   } catch (error) {
     console.error('An error occurred while fetching hotel suggestions:', error);
-    throw error;
+    // Throw the error so it can be caught by the server action and reported to the user.
+    throw new Error('Failed to communicate with the hotel service API.');
   }
 }
 
