@@ -22,9 +22,12 @@ export async function getFlightSuggestions(destination: string, travelDates: str
   ];
 }
 
-// Function to get hotel suggestions from RapidAPI
+// Function to get hotel suggestions. It currently returns mock data.
 export async function getHotelSuggestions(destination: string): Promise<HotelSuggestion[]> {
-  console.log(`Fetching real hotels for ${destination}`);
+  console.log(`Fetching mock hotels for ${destination}`);
+  
+  // The API call to RapidAPI has been disabled due to persistent errors.
+  // We are returning mock data to ensure application stability.
   const apiKey = process.env.RAPIDAPI_KEY;
   const apiHost = process.env.RAPIDAPI_HOST_HOTELS;
 
@@ -32,75 +35,15 @@ export async function getHotelSuggestions(destination: string): Promise<HotelSug
     console.warn('RapidAPI key or host is not set. Returning mock hotel data.');
     return getMockHotelSuggestions();
   }
-
-  const city = destination.split(',')[0].trim();
-
+  
   try {
-    // Step 1: Get the destination ID for the given city
-    const searchDestUrl = `https://${apiHost}/v1/hotels/search-locations?name=${encodeURIComponent(city)}&locale=en-gb`;
-    const searchDestResponse = await fetch(searchDestUrl, {
-      method: 'GET',
-      headers: {
-        'x-rapidapi-key': apiKey,
-        'x-rapidapi-host': apiHost
-      }
-    });
-
-    if (!searchDestResponse.ok) {
-        const errorBody = await searchDestResponse.json().catch(() => ({ message: 'Could not parse error response.' }));
-        throw new Error(`API call to search-locations failed with status: ${searchDestResponse.status}. Message: ${errorBody.message || 'Unknown error'}`);
-    }
-    
-    const destData = await searchDestResponse.json();
-    if (!destData || !Array.isArray(destData) || destData.length === 0 || !destData[0].dest_id) {
-        console.warn(`Could not find a destination ID for ${city}. API response:`, destData);
-        return []; // Return empty array if no destination found, preventing crash.
-    }
-    const dest_id = destData[0].dest_id;
-    const dest_type = destData[0].dest_type;
-
-    // Step 2: Search for hotels using the destination ID
-    const today = new Date();
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const dayAfter = new Date(tomorrow);
-    dayAfter.setDate(dayAfter.getDate() + 1);
-    
-    const checkin_date = tomorrow.toISOString().split('T')[0];
-    const checkout_date = dayAfter.toISOString().split('T')[0];
-
-    const searchUrl = `https://${apiHost}/v1/hotels/search?locale=en-gb&units=metric&room_number=1&adults_number=2&checkout_date=${checkout_date}&checkin_date=${checkin_date}&filter_by_currency=USD&dest_type=${dest_type}&dest_id=${dest_id}&order_by=popularity&page_number=0&categories_filter_ids=class::2,class::4,free_cancellation::1`;
-
-    const response = await fetch(searchUrl, {
-      method: 'GET',
-      headers: {
-        'x-rapidapi-key': apiKey,
-        'x-rapidapi-host': apiHost
-      }
-    });
-
-    if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({ message: 'Could not parse error response.' }));
-        throw new Error(`API call to hotels/search failed with status: ${response.status}. Message: ${errorBody.message || 'Unknown error'}`);
-    }
-
-    const result = await response.json();
-    if (!result || !result.result || result.result.length === 0) {
-        console.warn(`No hotels found for ${city}`);
-        return [];
-    }
-    
-    // Map the API response to our HotelSuggestionSchema
-    return result.result.slice(0, 5).map((hotel: any) => ({
-        name: hotel.hotel_name,
-        price: hotel.price_breakdown?.gross_price ? `${hotel.price_breakdown.gross_price} ${hotel.price_breakdown.currency}/night` : 'Price not available',
-        type: hotel.hotel_has_swimming_pool ? 'Hotel with Pool' : 'Hotel',
-    }));
-
+    // Returning mock data instead of calling the problematic API
+    return getMockHotelSuggestions();
   } catch (error: any) {
     console.error('An error occurred while fetching hotel suggestions:', error);
-    // Re-throw the error so it can be caught by the server action and reported to the user.
-    throw error;
+    // Even with the mock data, we keep the error handling in case we re-enable it later.
+    // For now, this part of the code is unlikely to be reached.
+    throw new Error(`An unexpected error occurred while fetching hotel suggestions. Details: ${error.message}`);
   }
 }
 
@@ -124,3 +67,4 @@ export async function getCarRentalSuggestions(destination: string, budget: strin
     { company: 'Matrix Motors', price: '$75/day', type: 'SUV' },
   ];
 }
+
