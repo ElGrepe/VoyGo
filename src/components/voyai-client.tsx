@@ -172,11 +172,11 @@ export default function VoyaiClient() {
                        <div className="flex justify-center items-center">
                          <Image
                             src="https://placehold.co/500x500.png"
-                            alt="Playful travel characters"
+                            alt="A friendly travel character mascot"
                             width={500}
                             height={500}
                             className="rounded-2xl"
-                            data-ai-hint="playful travel characters"
+                            data-ai-hint="travel character mascot"
                          />
                       </div>
                        <div className="text-center md:text-left">
