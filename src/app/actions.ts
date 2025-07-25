@@ -4,7 +4,7 @@
 import { adaptItinerary, type AdaptItineraryInput } from '@/ai/flows/dynamic-itinerary-adaptation';
 import { generatePersonalizedItinerary, type GeneratePersonalizedItineraryInput, type GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import { tourGuideChat, type TourGuideChatInput } from '@/ai/flows/tour-guide-chat';
-import { getHotelSuggestions as fetchHotelSuggestions, type HotelSuggestion } from '@/services/travel-api';
+import { getHotelSuggestions as fetchHotelSuggestions, getFlightSuggestions, type HotelSuggestion } from '@/services/travel-api';
 
 export async function handleGenerateItinerary(data: GeneratePersonalizedItineraryInput): Promise<{ itinerary?: GeneratePersonalizedItineraryOutput, error?: string, details?: any }> {
     try {
@@ -51,5 +51,16 @@ export async function handleGetHotelSuggestions(destination: string, currency: s
         console.error(e);
         const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
         return { error: `An unexpected error occurred while fetching hotel suggestions. Details: ${errorMessage}` };
+    }
+}
+
+export async function handleGetFlightSuggestionsForTest(origin: string, destination: string, date: string): Promise<{ flights?: any[], error?: string }> {
+    try {
+        const flights = await getFlightSuggestions(origin, destination, date);
+        return { flights };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while fetching flight suggestions. Details: ${errorMessage}` };
     }
 }

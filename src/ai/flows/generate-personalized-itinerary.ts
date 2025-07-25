@@ -148,7 +148,7 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     // Call the main prompt and the external APIs in parallel
     const [llmResponse, flightSuggestions, carRentalSuggestions] = await Promise.all([
         prompt(input),
-        getFlightSuggestions(input.destination, input.travelDates, input.budget),
+        getFlightSuggestions("LAX", input.destination, input.travelDates), // Assuming a fixed origin for now
         getCarRentalSuggestions(input.destination, input.budget)
     ]);
     

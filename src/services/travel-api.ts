@@ -13,8 +13,8 @@ export interface HotelSuggestion {
 }
 
 // Mock function to get flight suggestions
-export async function getFlightSuggestions(destination: string, travelDates: string, budget: string) {
-    console.log(`Fetching flights for ${destination} on ${travelDates} with budget ${budget}`);
+export async function getFlightSuggestions(origin: string, destination: string, travelDate: string) {
+    console.log(`Fetching flights from ${origin} to ${destination} on ${travelDate}`);
     
     const rapidApiKey = process.env.SKY_SCRAPPER_RAPIDAPI_KEY;
     const rapidApiHost = process.env.SKY_SCRAPPER_RAPIDAPI_HOST;
@@ -26,11 +26,8 @@ export async function getFlightSuggestions(destination: string, travelDates: str
     
     // Basic parsing of destination and dates. This could be improved for robustness.
     const destinationCode = getAirportCode(destination.split(',')[0].trim());
-    const date = travelDates.split(' - ')[0];
-    const formattedDate = format(new Date(date), 'yyyy-MM-dd');
-    
-    // For this example, we'll use a fixed origin.
-    const originCode = 'LAX'; 
+    const originCode = getAirportCode(origin.split(',')[0].trim());
+    const formattedDate = format(new Date(travelDate), 'yyyy-MM-dd');
 
     const url = `https://${rapidApiHost}/api/v1/flights/search?origin=${originCode}&destination=${destinationCode}&date=${formattedDate}&currency=USD`;
     const options = {
@@ -44,7 +41,8 @@ export async function getFlightSuggestions(destination: string, travelDates: str
     try {
         const response = await fetch(url, options);
         if (!response.ok) {
-            console.error('Failed to fetch flight suggestions:', response.statusText);
+            const errorText = await response.text();
+            console.error('Failed to fetch flight suggestions:', response.status, errorText);
             return getMockFlightSuggestions(); // Fallback to mock data
         }
         const data = await response.json();
@@ -53,7 +51,7 @@ export async function getFlightSuggestions(destination: string, travelDates: str
         // This part needs to be adapted to the actual API response structure.
         if (data && data.data && data.data.length > 0) {
             return data.data.slice(0, 3).map((flight: any) => ({
-                airline: flight.airline || 'Unknown Airline',
+                airline: flight.airline_name || 'Unknown Airline',
                 price: flight.price ? `$${flight.price}` : 'N/A',
                 details: flight.deep_link ? 'Details available' : 'No details'
             }));
@@ -102,7 +100,7 @@ function getAirportCode(city: string): string {
         'Guadalajara': 'GDL',
         'Tijuana': 'TIJ',
     };
-    return codes[city] || 'LHR'; // Default to London Heathrow
+    return codes[city] || city; // Default to the city name itself if not found (for codes like 'LAX')
 }
 
 
