@@ -19,7 +19,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         duo: "bg-primary text-primary-foreground border-b-4 border-primary-darker hover:bg-primary/90 active:translate-y-0.5 active:border-b-0",
-        "duo-secondary": "bg-background text-accent border-2 border-muted border-b-4 hover:bg-muted/50 active:translate-y-0.5 active:border-b-2",
+        "duo-secondary": "bg-background text-primary border-2 border-muted border-b-4 hover:bg-muted/50 active:translate-y-0.5 active:border-b-2",
+        primary: "bg-primary text-primary-foreground hover:bg-primary/90",
       },
       size: {
         default: "h-10 px-4 py-2",
