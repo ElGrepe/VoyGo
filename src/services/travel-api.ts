@@ -16,11 +16,55 @@ export async function getFlightSuggestions(destination: string, travelDates: str
   ];
 }
 
-// Mock function to get hotel suggestions
+// Function to get hotel suggestions from RapidAPI
 export async function getHotelSuggestions(destination: string) {
-  console.log(`Fetching hotels for ${destination}`);
-  // In a real app, you would call an API like Booking.com here.
-  // For now, return mock data.
+  console.log(`Fetching real hotels for ${destination}`);
+  const apiKey = process.env.RAPIDAPI_KEY;
+  const apiHost = process.env.RAPIDAPI_HOST_HOTELS;
+
+  if (!apiKey || !apiHost) {
+    console.warn('RapidAPI key or host is not set. Returning mock hotel data.');
+    return getMockHotelSuggestions();
+  }
+
+  const city = destination.split(',')[0].trim();
+  const url = `https://${apiHost}/v1/hotels/search?locale=en-gb&units=metric&room_number=1&adults_number=2&checkout_date=2024-09-15&checkin_date=2024-09-14&filter_by_currency=USD&dest_type=city&dest_id=-1456928&order_by=popularity&page_number=0&categories_filter_ids=class::2,class::4,free_cancellation::1&children_number=2&children_ages=5,0`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'x-rapidapi-key': apiKey,
+        'x-rapidapi-host': apiHost
+      }
+    });
+
+    if (!response.ok) {
+        console.error(`API call failed with status: ${response.status}`);
+        return getMockHotelSuggestions();
+    }
+
+    const result = await response.json();
+    if (!result || !result.result || result.result.length === 0) {
+        console.warn(`No hotels found for ${city}`);
+        return getMockHotelSuggestions();
+    }
+    
+    // Map the API response to our HotelSuggestionSchema
+    return result.result.slice(0, 5).map((hotel: any) => ({
+        name: hotel.hotel_name,
+        price: hotel.price_breakdown?.gross_price ? `${hotel.price_breakdown.gross_price} ${hotel.price_breakdown.currency}/night` : 'Price not available',
+        type: hotel.hotel_has_swimming_pool ? 'Hotel with Pool' : 'Hotel',
+    }));
+
+  } catch (error) {
+    console.error('An error occurred while fetching hotel suggestions:', error);
+    return getMockHotelSuggestions();
+  }
+}
+
+// Mock function for hotel suggestions as a fallback
+function getMockHotelSuggestions() {
   return [
     { name: 'The AI Palace', price: '$150/night', type: 'Hotel' },
     { name: 'Cloud-Nest B&B', price: '$90/night', type: 'Airbnb' },

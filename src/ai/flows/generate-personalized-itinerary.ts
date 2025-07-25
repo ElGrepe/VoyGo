@@ -38,7 +38,7 @@ export type GeneratePersonalizedItineraryInput = z.infer<
 const RecommendationSchema = z.object({
     name: z.string().describe("The specific name of the place, activity, or restaurant."),
     description: z.string().describe("A brief, compelling description of why this is a good recommendation for the user."),
-    rating: z.number().optional().describe("The user rating of the place, from 1 to 5."),
+    rating: z.number().optional().describe("A fictional user rating for the place, from 3.5 to 5.0."),
 });
 
 const ItineraryDaySchema = z.object({
@@ -102,6 +102,14 @@ You will use the following information to generate a detailed day-by-day travel 
 - **Preferences & Interests:** {{{preferences}}}
 - **Language:** {{{language}}}
 
+**Context from Real-World APIs (Use this for inspiration if relevant):**
+{{#if hotelSuggestions}}
+- **Available Hotels:**
+{{#each hotelSuggestions}}
+  - Name: {{name}}, Price: {{price}}, Type: {{type}}
+{{/each}}
+{{/if}}
+
 **Your Task:**
 Generate a complete travel plan that includes:
 1.  **A day-by-day itinerary.** For each day, you MUST provide:
@@ -121,7 +129,7 @@ Generate a complete travel plan that includes:
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
--   **STRICTLY ADHERE to the output schema. YOU MUST NOT generate suggestions for flights, hotels, or car rentals. Only generate the 'dailyItinerary'.** The other fields will be populated by other services.
+-   **GENERATE THE 'dailyItinerary' ONLY.** You MUST NOT generate suggestions for flights, hotels, or car rentals in the output. The other fields will be populated by other services.
 -   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
 `,
 });
