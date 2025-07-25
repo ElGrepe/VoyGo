@@ -10,14 +10,14 @@ import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/action
 import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
-import { LanguageProvider, useLanguage } from "@/context/language-context";
-import { CurrencyProvider, useCurrency } from "@/context/currency-context";
+import { useLanguage } from "@/context/language-context";
+import { useCurrency } from "@/context/currency-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 
-function VoyaiApp() {
+export default function VoyaiClient() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -190,15 +190,3 @@ function VoyaiApp() {
     </div>
   );
 }
-
-export default function VoyaiClient() {
-  return (
-    <LanguageProvider>
-      <CurrencyProvider>
-        <VoyaiApp />
-      </CurrencyProvider>
-    </LanguageProvider>
-  )
-}
-
-    
