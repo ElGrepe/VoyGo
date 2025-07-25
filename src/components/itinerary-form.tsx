@@ -49,7 +49,7 @@ const formSchema = z.object({
 type ItineraryFormValues = z.infer<typeof formSchema>;
 
 type ItineraryFormProps = {
-  onGenerate: (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => void;
+  onGenerate: (data: Omit<GeneratePersonalizedItineraryInput, 'language' | 'currency'>) => void;
   isLoading: boolean;
   onFetchHotels: (destination: string) => void;
   isHotelLoading: boolean;

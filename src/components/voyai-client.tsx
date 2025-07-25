@@ -4,13 +4,14 @@
 import { useState, useRef } from "react";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User } from 'lucide-react';
+import { Globe, Languages, PlusCircle, User, DollarSign } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
+import { CurrencyProvider, useCurrency } from "@/context/currency-context";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
@@ -26,6 +27,7 @@ function VoyaiApp() {
 
   const { toast } = useToast();
   const { setLanguage, t, language } = useLanguage();
+  const { currency, setCurrency } = useCurrency();
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const handleFetchHotels = async (destination: string) => {
@@ -33,7 +35,7 @@ function VoyaiApp() {
     setHotelError(null);
     setHotelSuggestions(null);
 
-    const result = await handleGetHotelSuggestions(destination);
+    const result = await handleGetHotelSuggestions(destination, currency);
     
     if (result.error) {
         setHotelError(result.error);
@@ -44,12 +46,12 @@ function VoyaiApp() {
     setIsHotelLoading(false);
   }
 
-  const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language'>) => {
+  const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language' | 'currency'>) => {
     setIsLoading(true);
     setError(null);
     setItinerary(null);
     
-    const result = await handleGenerateItinerary({ ...data, language });
+    const result = await handleGenerateItinerary({ ...data, language, currency });
 
     if (result.error) {
       setError(result.error);
@@ -97,6 +99,20 @@ function VoyaiApp() {
                 <span className="sr-only">Profile</span>
               </Button>
             </Link>
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <DollarSign />
+                  <span className="sr-only">Change currency</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setCurrency('USD')}>USD ($)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setCurrency('EUR')}>EUR (€)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setCurrency('MXN')}>MXN ($)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setCurrency('JPY')}>JPY (¥)</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -154,7 +170,9 @@ function VoyaiApp() {
 export default function VoyaiClient() {
   return (
     <LanguageProvider>
-      <VoyaiApp />
+      <CurrencyProvider>
+        <VoyaiApp />
+      </CurrencyProvider>
     </LanguageProvider>
   )
 }

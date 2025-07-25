@@ -23,38 +23,34 @@ export async function getFlightSuggestions(destination: string, travelDates: str
 }
 
 // Function to get hotel suggestions. It currently returns mock data.
-export async function getHotelSuggestions(destination: string): Promise<HotelSuggestion[]> {
-  console.log(`Fetching mock hotels for ${destination}`);
-  
-  // The API call to RapidAPI has been disabled due to persistent errors.
-  // We are returning mock data to ensure application stability.
-  const apiKey = process.env.RAPIDAPI_KEY;
-  const apiHost = process.env.RAPIDAPI_HOST_HOTELS;
-
-  if (!apiKey || !apiHost) {
-    console.warn('RapidAPI key or host is not set. Returning mock hotel data.');
-    return getMockHotelSuggestions(destination);
-  }
-  
+export async function getHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
   try {
-    // Returning mock data instead of calling the problematic API
-    return getMockHotelSuggestions(destination);
+    const hotels = getMockHotelSuggestions(destination, currency);
+    return { hotels };
   } catch (error: any) {
     console.error('An error occurred while fetching hotel suggestions:', error);
-    // Even with the mock data, we keep the error handling in case we re-enable it later.
-    // For now, this part of the code is unlikely to be reached.
-    throw new Error(`An unexpected error occurred while fetching hotel suggestions. Details: ${error.message}`);
+    return { error: `An unexpected error occurred while fetching hotel suggestions. Details: ${error.message}` };
   }
 }
 
-// Mock function for hotel suggestions as a fallback, now with dynamic names
-function getMockHotelSuggestions(destination: string): HotelSuggestion[] {
+// Mock function for hotel suggestions as a fallback, now with dynamic names and currency
+function getMockHotelSuggestions(destination: string, currency: string): HotelSuggestion[] {
   const city = destination.split(',')[0].trim();
   
+  const getPrice = (base: number) => {
+    switch (currency) {
+        case 'USD': return `$${base}`;
+        case 'EUR': return `€${Math.round(base * 0.92)}`;
+        case 'MXN': return `$${Math.round(base * 17)}`;
+        case 'JPY': return `¥${Math.round(base * 155)}`;
+        default: return `$${base}`;
+    }
+  }
+  
   return [
-    { name: `The ${city} Grand Hotel`, price: '$150/night', type: 'Hotel' },
-    { name: `${city} Central B&B`, price: '$90/night', type: 'Airbnb' },
-    { name: `The ${city} Wanderer Hostel`, price: '$40/night', type: 'Hostel' },
+    { name: `The ${city} Grand Hotel`, price: `${getPrice(150)}/night`, type: 'Hotel' },
+    { name: `${city} Central B&B`, price: `${getPrice(90)}/night`, type: 'Airbnb' },
+    { name: `The ${city} Wanderer Hostel`, price: `${getPrice(40)}/night`, type: 'Hostel' },
   ];
 }
 

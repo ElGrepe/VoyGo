@@ -40,9 +40,9 @@ export async function handleTourGuideChat(data: TourGuideChatInput) {
     }
 }
 
-export async function handleGetHotelSuggestions(destination: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
+export async function handleGetHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
     try {
-        const hotels = await fetchHotelSuggestions(destination);
+        const hotels = await fetchHotelSuggestions(destination, currency);
         return { hotels };
     } catch (e) {
         console.error(e);

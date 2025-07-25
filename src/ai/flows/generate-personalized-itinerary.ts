@@ -25,6 +25,7 @@ const GeneratePersonalizedItineraryInputSchema = z.object({
   mood: z.string().optional().describe('The current mood of the user (e.g., adventurous, relaxed, romantic). This should influence the tone and type of activities.'),
   company: z.string().optional().describe('Who the user is traveling with (e.g., solo, couple, family, friends).'),
   language: z.string().optional().describe('The language in which to generate the itinerary. Use ISO 639-1 format (e.g., "en", "es", "fr").'),
+  currency: z.string().optional().describe('The currency for all prices in the itinerary (e.g., USD, EUR, MXN, JPY).'),
   hotelSuggestions: z.array(z.object({
       name: z.string(),
       price: z.string(),
@@ -101,6 +102,7 @@ You will use the following information to generate a detailed day-by-day travel 
 - **User's Current Mood:** {{{mood}}}
 - **Preferences & Interests:** {{{preferences}}}
 - **Language:** {{{language}}}
+- **Currency:** {{{currency}}}
 
 **Context from Real-World APIs (Use this for inspiration if relevant):**
 {{#if hotelSuggestions}}
@@ -130,6 +132,7 @@ Generate a complete travel plan that includes:
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
 -   **GENERATE THE 'dailyItinerary' ONLY.** You MUST NOT generate suggestions for flights, hotels, or car rentals in the output. The other fields will be populated by other services.
+-   **All prices and budget considerations should be in the specified currency: {{{currency}}}.**
 -   **You MUST generate the entire response (titles, activities, food, transport, suggestions, etc.) in the requested language: {{{language}}}.**
 `,
 });
