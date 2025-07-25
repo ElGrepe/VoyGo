@@ -14,61 +14,8 @@ export interface HotelSuggestion {
 
 // Mock function to get flight suggestions
 export async function getFlightSuggestions(origin: string, destination: string, travelDate: string): Promise<any[]> {
-    console.log(`Fetching flights from ${origin} to ${destination} on ${travelDate}`);
-    
-    const rapidApiKey = process.env.SKY_SCRAPPER_RAPIDAPI_KEY;
-    const rapidApiHost = 'sky-scrapper.p.rapidapi.com';
-
-    if (!rapidApiKey || !rapidApiHost) {
-        console.warn('Sky Scrapper API key or host not found. Returning mock flight data.');
-        return getMockFlightSuggestions();
-    }
-    
-    const destinationCode = getAirportCode(destination.split(',')[0].trim());
-    const originCode = getAirportCode(origin.split(',')[0].trim());
-    
-    if (!originCode || !destinationCode) {
-        console.warn('Could not find airport code for origin or destination. Returning mock data.');
-        return getMockFlightSuggestions();
-    }
-
-    const formattedDate = format(new Date(travelDate), 'yyyy-MM-dd');
-
-    const url = `https://${rapidApiHost}/api/v1/flights/searchPrices?originCode=${originCode}&destinationCode=${destinationCode}&date=${formattedDate}&currency=USD`;
-    const options = {
-        method: 'GET',
-        headers: {
-            'x-rapidapi-key': rapidApiKey,
-            'x-rapidapi-host': rapidApiHost
-        }
-    };
-
-    try {
-        const response = await fetch(url, options);
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error('Failed to fetch flight suggestions:', response.status, errorText);
-            throw new Error(`API Error: ${errorText}`);
-        }
-        const result = await response.json();
-        
-        if (result && result.data && Array.isArray(result.data)) {
-            return result.data.slice(0, 5).map((flight: any) => {
-                const price = flight.price?.amount ? `$${flight.price.amount}` : 'N/A';
-                return {
-                    airline: flight.legs?.[0]?.carriers?.[0]?.name || 'Unknown Airline',
-                    price: price,
-                    details: `${flight.legs?.[0]?.stopsCount > 0 ? `${flight.legs[0].stopsCount} stop(s)` : 'Direct flight'}`
-                };
-            });
-        }
-        console.warn('Flight API response format is not as expected.');
-        return [];
-
-    } catch (error) {
-        console.error('An error occurred while fetching flight suggestions:', error);
-        throw error;
-    }
+    console.log(`Returning mock flights for ${origin} to ${destination} on ${travelDate}`);
+    return getMockFlightSuggestions();
 }
 
 function getMockFlightSuggestions() {
@@ -114,7 +61,8 @@ function getAirportCode(city: string): string {
 // Function to get hotel suggestions. It currently returns mock data.
 export async function getHotelSuggestions(destination: string, currency: string): Promise<{ hotels?: HotelSuggestion[], error?: string }> {
   try {
-    const hotels = getMockHotelSuggestions(destination, currency);
+    const city = destination.split(',')[0].trim();
+    const hotels = getMockHotelSuggestions(city, currency);
     return { hotels };
   } catch (error: any) {
     console.error('An error occurred while fetching hotel suggestions:', error);
@@ -123,9 +71,7 @@ export async function getHotelSuggestions(destination: string, currency: string)
 }
 
 // Mock function for hotel suggestions as a fallback, now with dynamic names and currency
-function getMockHotelSuggestions(destination: string, currency: string): HotelSuggestion[] {
-  const city = destination.split(',')[0].trim();
-  
+function getMockHotelSuggestions(city: string, currency: string): HotelSuggestion[] {
   const getPrice = (base: number) => {
     switch (currency) {
         case 'USD': return `$${base}`;
