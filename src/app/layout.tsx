@@ -7,7 +7,7 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 
 export const metadata: Metadata = {
-  title: 'VoyAI: Personalized AI Travel Agent',
+  title: 'Voy: Personalized AI Travel Agent',
   description: 'Your AI-powered travel partner for personalized itineraries.',
 };
 

@@ -50,7 +50,6 @@ export async function getFlightSuggestions(destination: string): Promise<any[]> 
 
 function getMockFlightSuggestions() {
   return [
-    { airline: 'VoyAI Air', price: '$500', details: 'Direct flight, 8h 30m' },
     { airline: 'Genkit Airlines', price: '$450', details: '1 stop, 10h 15m' },
     { airline: 'Firebase Flights', price: '$550', details: 'Direct flight, 8h 15m (Premium)' },
   ];
@@ -78,7 +77,7 @@ function getMockHotelSuggestions(city: string, currency: string): HotelSuggestio
   
   return [
     { name: `The ${city} Grand Hotel`, price: `${getPrice(250)}/night`, type: 'Hotel' },
-    { name: `Eiffel View B&B`, price: `${getPrice(120)}/night`, type: 'B&B' },
+    { name: `${city} Central B&B`, price: `${getPrice(120)}/night`, type: 'B&B' },
     { name: `Riverwalk Hostel ${city}`, price: `${getPrice(45)}/night`, type: 'Hostel' },
   ];
 }

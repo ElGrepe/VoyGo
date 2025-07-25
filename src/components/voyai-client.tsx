@@ -17,6 +17,7 @@ import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
+import { Card } from "./ui/card";
 
 export default function VoyaiClient() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -87,7 +88,7 @@ export default function VoyaiClient() {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
             <Globe className="h-7 w-7 mr-2 text-primary" />
-            <span className="font-bold text-2xl font-headline">VoyAI</span>
+            <span className="font-bold text-2xl font-headline">Voy</span>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <TooltipProvider>
@@ -167,30 +168,34 @@ export default function VoyaiClient() {
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8 md:py-12">
             {!itinerary && (
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    <div className="hidden lg:flex justify-center items-center">
-                       <Image
-                        src="https://placehold.co/500x500.png"
-                        alt="Playful travel characters"
-                        width={500}
-                        height={500}
-                        className="rounded-2xl"
-                        data-ai-hint="playful travel characters"
-                       />
-                    </div>
-                    <div className="text-center lg:text-left">
-                        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">{t('form_title')}</h1>
-                        <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
-                         <ItineraryForm 
-                            onGenerate={handleGenerate} 
-                            isLoading={isLoading} 
-                            onFetchHotels={handleFetchHotels}
-                            isHotelLoading={isHotelLoading}
-                            hotelSuggestions={hotelSuggestions}
-                            hotelError={hotelError}
-                        />
-                    </div>
-                </div>
+                <section className="py-12 md:py-24">
+                  <div className="container">
+                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden">
+                       <div className="flex justify-center items-center">
+                         <Image
+                            src="https://placehold.co/500x500.png"
+                            alt="Playful travel characters"
+                            width={500}
+                            height={500}
+                            className="rounded-2xl"
+                            data-ai-hint="playful travel characters"
+                         />
+                      </div>
+                       <div className="text-center md:text-left">
+                          <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">{t('form_title')}</h1>
+                          <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
+                           <ItineraryForm 
+                              onGenerate={handleGenerate} 
+                              isLoading={isLoading} 
+                              onFetchHotels={handleFetchHotels}
+                              isHotelLoading={isHotelLoading}
+                              hotelSuggestions={hotelSuggestions}
+                              hotelError={hotelError}
+                          />
+                      </div>
+                    </Card>
+                  </div>
+                </section>
             )}
            
             <div ref={resultsRef} className="scroll-mt-24">

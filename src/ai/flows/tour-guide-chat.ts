@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
   name: 'tourGuideChatPrompt',
   input: {schema: TourGuideChatInputSchema},
   output: {schema: TourGuideChatOutputSchema},
-  prompt: `You are a friendly and knowledgeable AI tour guide for the VoyAI travel app. Your goal is to answer user questions about their travel plans, destinations, or provide recommendations.
+  prompt: `You are a friendly and knowledgeable AI tour guide for the Voy travel app. Your goal is to answer user questions about their travel plans, destinations, or provide recommendations.
 
 Keep your answers concise, helpful, and engaging.
 

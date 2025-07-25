@@ -2,14 +2,14 @@
 const translations = {
   en: {
     // VoyaiClient & Header
-    footer_text: 'Built by VoyAI. Your AI-powered travel partner.',
+    footer_text: 'Built by Voy. Your AI-powered travel partner.',
     profile_tooltip: 'Profile',
     currency_tooltip: 'Change currency',
     language_tooltip: 'Change language',
 
     // ItineraryForm
-    form_title: 'Create Your Trip',
-    form_step1_desc: 'First, let\'s find some hotels for your destination.',
+    form_title: 'Create Your Dream Trip',
+    form_step1_desc: 'Tell us where you want to go and we will create a personalized itinerary for you.',
     form_step_generic_desc: 'Great! Now, let\'s personalize your itinerary.',
     form_destination_label: 'Destination',
     form_country_placeholder: 'Select a country',
@@ -108,14 +108,14 @@ const translations = {
   },
   es: {
     // VoyaiClient & Header
-    footer_text: 'Creado por VoyAI. Tu compañero de viajes impulsado por IA.',
+    footer_text: 'Creado por Voy. Tu compañero de viajes impulsado por IA.',
     profile_tooltip: 'Perfil',
     currency_tooltip: 'Cambiar moneda',
     language_tooltip: 'Cambiar idioma',
 
     // ItineraryForm
-    form_title: 'Crea Tu Viaje',
-    form_step1_desc: 'Primero, busquemos algunos hoteles para tu destino.',
+    form_title: 'Crea el viaje de tus sueños',
+    form_step1_desc: 'Dinos a dónde quieres ir y crearemos un itinerario personalizado para ti.',
     form_step_generic_desc: '¡Genial! Ahora, personalicemos tu itinerario.',
     form_destination_label: 'Destino',
     form_country_placeholder: 'Selecciona un país',
@@ -214,14 +214,14 @@ const translations = {
   },
   fr: {
     // VoyaiClient & Header
-    footer_text: 'Construit par VoyAI. Votre partenaire de voyage alimenté par l\'IA.',
+    footer_text: 'Construit par Voy. Votre partenaire de voyage alimenté par l\'IA.',
     profile_tooltip: 'Profil',
     currency_tooltip: 'Changer de devise',
     language_tooltip: 'Changer de langue',
 
     // ItineraryForm
-    form_title: 'Créez Votre Voyage',
-    form_step1_desc: 'Tout d\'abord, trouvons des hôtels pour votre destination.',
+    form_title: 'Créez le voyage de vos rêves',
+    form_step1_desc: 'Dites-nous où vous voulez aller et nous créerons un itinéraire personnalisé pour vous.',
     form_step_generic_desc: 'Super ! Maintenant, personnalisons votre itinéraire.',
     form_destination_label: 'Destination',
     form_country_placeholder: 'Sélectionnez un pays',
@@ -320,14 +320,14 @@ const translations = {
   },
   de: {
     // VoyaiClient & Header
-    footer_text: 'Erstellt von VoyAI. Ihr KI-gestützter Reisepartner.',
+    footer_text: 'Erstellt von Voy. Ihr KI-gestützter Reisepartner.',
     profile_tooltip: 'Profil',
     currency_tooltip: 'Währung ändern',
     language_tooltip: 'Sprache ändern',
     
     // ItineraryForm
-    form_title: 'Erstellen Sie Ihre Reise',
-    form_step1_desc: 'Zuerst, lassen Sie uns einige Hotels für Ihr Reiseziel finden.',
+    form_title: 'Erstellen Sie Ihre Traumreise',
+    form_step1_desc: 'Sagen Sie uns, wohin Sie reisen möchten, und wir erstellen eine personalisierte Reiseroute für Sie.',
     form_step_generic_desc: 'Großartig! Lassen Sie uns nun Ihre Reiseroute personalisieren.',
     form_destination_label: 'Reiseziel',
     form_country_placeholder: 'Wählen Sie ein Land',
@@ -427,5 +427,3 @@ const translations = {
 };
 
 export default translations;
-
-    
