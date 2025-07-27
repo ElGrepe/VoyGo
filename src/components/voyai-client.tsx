@@ -95,12 +95,12 @@ export default function VoyaiClient() {
                         <Link href="/flight-test">
                         <Button variant="ghost" size="icon">
                             <Plane />
-                            <span className="sr-only">Flight Test</span>
+                            <span className="sr-only">{t('flight_test_tooltip')}</span>
                         </Button>
                         </Link>
                     </TooltipTrigger>
                     <TooltipContent>
-                        <p>Flight Test</p>
+                        <p>{t('flight_test_tooltip')}</p>
                     </TooltipContent>
                 </Tooltip>
                 <Tooltip>

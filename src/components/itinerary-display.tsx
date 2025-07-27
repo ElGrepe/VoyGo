@@ -70,8 +70,8 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
       <div className="flex justify-between items-center mb-4">
          <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
         <TabsList>
-          <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>Itinerary</TabsTrigger>
-          <TabsTrigger value="map" disabled={mapPoints.length === 0}><MapIcon className="w-4 h-4 mr-2"/>Map</TabsTrigger>
+          <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>{t('itinerary_tab')}</TabsTrigger>
+          <TabsTrigger value="map" disabled={mapPoints.length === 0}><MapIcon className="w-4 h-4 mr-2"/>{t('map_tab')}</TabsTrigger>
         </TabsList>
       </div>
       

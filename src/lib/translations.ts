@@ -6,6 +6,7 @@ const translations = {
     profile_tooltip: 'Profile',
     currency_tooltip: 'Change currency',
     language_tooltip: 'Change language',
+    flight_test_tooltip: 'Flight Test',
 
     // ItineraryForm
     form_title: 'Create Your Dream Trip',
@@ -51,6 +52,8 @@ const translations = {
     flight_suggestions_title: 'Flight Suggestions',
     hotel_suggestions_title: 'Hotel Suggestions',
     car_suggestions_title: 'Car Rental Suggestions',
+    itinerary_tab: 'Itinerary',
+    map_tab: 'Map',
 
     // DayCard
     day_badge: 'Day',
@@ -82,10 +85,15 @@ const translations = {
     chat_tooltip: 'Ask the AI Tour Guide',
     chat_greeting: 'Hello! How can I help you plan your trip today?',
 
-    // HotelSuggestions
+    // HotelSuggestions & Details
     hotel_error_title: 'Error Fetching Hotels',
     hotel_no_results_title: 'No Hotels Found',
     hotel_no_results_desc: 'We couldn\'t find any hotels for the selected destination. Please try another city.',
+    hotel_select_button: 'Select Hotel',
+    hotel_selected_button: 'Selected',
+    hotel_amenities_title: 'Amenities',
+    hotel_rooms_title: 'Available Rooms',
+    hotel_book_now_button: 'Book now',
 
     // Profile Page
     profile_page_title: 'My Profile',
@@ -112,6 +120,7 @@ const translations = {
     profile_tooltip: 'Perfil',
     currency_tooltip: 'Cambiar moneda',
     language_tooltip: 'Cambiar idioma',
+    flight_test_tooltip: 'Prueba de Vuelos',
 
     // ItineraryForm
     form_title: 'Crea el viaje de tus sueños',
@@ -157,6 +166,8 @@ const translations = {
     flight_suggestions_title: 'Sugerencias de Vuelos',
     hotel_suggestions_title: 'Sugerencias de Hoteles',
     car_suggestions_title: 'Sugerencias de Renta de Autos',
+    itinerary_tab: 'Itinerario',
+    map_tab: 'Mapa',
 
     // DayCard
     day_badge: 'Día',
@@ -188,10 +199,15 @@ const translations = {
     chat_tooltip: 'Pregúntale al Guía Turístico IA',
     chat_greeting: '¡Hola! ¿Cómo puedo ayudarte a planificar tu viaje hoy?',
 
-    // HotelSuggestions
+    // HotelSuggestions & Details
     hotel_error_title: 'Error al buscar hoteles',
     hotel_no_results_title: 'No se encontraron hoteles',
     hotel_no_results_desc: 'No pudimos encontrar hoteles para el destino seleccionado. Por favor, intenta con otra ciudad.',
+    hotel_select_button: 'Seleccionar Hotel',
+    hotel_selected_button: 'Seleccionado',
+    hotel_amenities_title: 'Servicios',
+    hotel_rooms_title: 'Habitaciones Disponibles',
+    hotel_book_now_button: 'Reservar ahora',
 
     // Profile Page
     profile_page_title: 'Mi Perfil',
@@ -218,6 +234,7 @@ const translations = {
     profile_tooltip: 'Profil',
     currency_tooltip: 'Changer de devise',
     language_tooltip: 'Changer de langue',
+    flight_test_tooltip: 'Test de Vol',
 
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
@@ -263,6 +280,8 @@ const translations = {
     flight_suggestions_title: 'Suggestions de Vols',
     hotel_suggestions_title: 'Suggestions d\'Hôtels',
     car_suggestions_title: 'Suggestions de Location de Voiture',
+    itinerary_tab: 'Itinéraire',
+    map_tab: 'Carte',
 
     // DayCard
     day_badge: 'Jour',
@@ -294,10 +313,15 @@ const translations = {
     chat_tooltip: 'Demandez au guide touristique IA',
     chat_greeting: 'Bonjour! Comment puis-je vous aider à planifier votre voyage aujourd\'hui ?',
 
-    // HotelSuggestions
+    // HotelSuggestions & Details
     hotel_error_title: 'Erreur lors de la recherche d\'hôtels',
     hotel_no_results_title: 'Aucun hôtel trouvé',
     hotel_no_results_desc: 'Nous n\'avons trouvé aucun hôtel pour la destination sélectionnée. Veuillez essayer une autre ville.',
+    hotel_select_button: 'Sélectionner l\'hôtel',
+    hotel_selected_button: 'Sélectionné',
+    hotel_amenities_title: 'Équipements',
+    hotel_rooms_title: 'Chambres disponibles',
+    hotel_book_now_button: 'Réserver maintenant',
 
     // Profile Page
     profile_page_title: 'Mon Profil',
@@ -324,6 +348,7 @@ const translations = {
     profile_tooltip: 'Profil',
     currency_tooltip: 'Währung ändern',
     language_tooltip: 'Sprache ändern',
+    flight_test_tooltip: 'Flugtest',
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',
@@ -369,6 +394,8 @@ const translations = {
     flight_suggestions_title: 'Flugvorschläge',
     hotel_suggestions_title: 'Hotelvorschläge',
     car_suggestions_title: 'Mietwagenvorschläge',
+    itinerary_tab: 'Reiseroute',
+    map_tab: 'Karte',
     
     // DayCard
     day_badge: 'Tag',
@@ -400,10 +427,15 @@ const translations = {
     chat_tooltip: 'Fragen Sie den KI-Reiseführer',
     chat_greeting: 'Hallo! Wie kann ich Ihnen heute bei der Planung Ihrer Reise helfen?',
 
-    // HotelSuggestions
+    // HotelSuggestions & Details
     hotel_error_title: 'Fehler beim Abrufen der Hotels',
     hotel_no_results_title: 'Keine Hotels gefunden',
     hotel_no_results_desc: 'Wir konnten keine Hotels für das ausgewählte Reiseziel finden. Bitte versuchen Sie es mit einer anderen Stadt.',
+    hotel_select_button: 'Hotel auswählen',
+    hotel_selected_button: 'Ausgewählt',
+    hotel_amenities_title: 'Annehmlichkeiten',
+    hotel_rooms_title: 'Verfügbare Zimmer',
+    hotel_book_now_button: 'Jetzt buchen',
 
     // Profile Page
     profile_page_title: 'Mein Profil',

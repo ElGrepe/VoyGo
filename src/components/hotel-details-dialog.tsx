@@ -42,7 +42,7 @@ export default function HotelDetailsDialog({ hotel, onOpenChange, onHotelSelect,
                 size="sm"
             >
                 {isSelected ? <Check className="mr-2 h-4 w-4" /> : <PlusCircle className="mr-2 h-4 w-4" />}
-                {isSelected ? 'Selected' : 'Select Hotel'}
+                {isSelected ? t('hotel_selected_button') : t('hotel_select_button')}
             </Button>
           </div>
         </DialogHeader>
@@ -60,7 +60,7 @@ export default function HotelDetailsDialog({ hotel, onOpenChange, onHotelSelect,
             <p className="text-muted-foreground">{hotel.description}</p>
             
             <div>
-                <h3 className="font-semibold mb-2">Amenities</h3>
+                <h3 className="font-semibold mb-2">{t('hotel_amenities_title')}</h3>
                 <div className="flex flex-wrap gap-2">
                     {hotel.amenities.map(amenity => (
                         <Badge key={amenity} variant="secondary" className="font-normal">
@@ -74,7 +74,7 @@ export default function HotelDetailsDialog({ hotel, onOpenChange, onHotelSelect,
             <Separator />
 
             <div>
-                 <h3 className="font-semibold mb-4">Available Rooms</h3>
+                 <h3 className="font-semibold mb-4">{t('hotel_rooms_title')}</h3>
                  <div className="space-y-4">
                     {hotel.rooms.map(room => (
                          <div key={room.type} className="p-4 border rounded-lg flex items-center justify-between gap-4">
@@ -84,7 +84,7 @@ export default function HotelDetailsDialog({ hotel, onOpenChange, onHotelSelect,
                             </div>
                             <div className="text-right shrink-0">
                                 <p className="font-bold text-lg text-primary">{room.price}</p>
-                                <Button size="sm" variant="outline" className="mt-2 w-full normal-case">Book now</Button>
+                                <Button size="sm" variant="outline" className="mt-2 w-full normal-case">{t('hotel_book_now_button')}</Button>
                             </div>
                          </div>
                     ))}
