@@ -113,6 +113,58 @@ const translations = {
     toast_profile_save_success_desc: 'Your travel preferences have been updated successfully.',
     toast_profile_save_error_title: 'Error',
     toast_profile_save_error_desc: 'Could not save your preferences. Please try again.',
+
+    // Country Data
+    country_us: 'United States',
+    country_us_desc: 'A vast country of 50 states, covering diverse landscapes from tropical beaches to alpine peaks. Known for its influential culture, iconic landmarks, and vibrant cities.',
+    country_france: 'France',
+    country_france_desc: 'Home to medieval cities, alpine villages and Mediterranean beaches. Paris, its capital, is famed for its fashion houses, classical art museums and the Eiffel Tower.',
+    country_spain: 'Spain',
+    country_spain_desc: 'A country on Europe’s Iberian Peninsula, includes 17 autonomous regions with diverse geography and cultures. The capital Madrid is home to the Royal Palace and Prado museum.',
+    country_japan: 'Japan',
+    country_japan_desc: 'An island country in East Asia, it has dense cities, imperial palaces, mountainous national parks and thousands of shrines and temples. The Shinkansen bullet train connects the main islands.',
+    country_germany: 'Germany',
+    country_germany_desc: 'A Western European country with a landscape of forests, rivers, mountain ranges and North Sea beaches. It has over 2 millennia of history. Berlin is home to art and nightlife scenes.',
+    country_mexico: 'Mexico',
+    country_mexico_desc: 'A country between the U.S. and Central America, known for its Pacific and Gulf of Mexico beaches and its diverse landscape of mountains, deserts and jungles. Ancient ruins dot the country.',
+
+    // Cities
+    city_ny: 'New York',
+    city_la: 'Los Angeles',
+    city_chicago: 'Chicago',
+    city_miami: 'Miami',
+    city_paris: 'Paris',
+    city_marseille: 'Marseille',
+    city_lyon: 'Lyon',
+    city_nice: 'Nice',
+    city_madrid: 'Madrid',
+    city_barcelona: 'Barcelona',
+    city_seville: 'Seville',
+    city_valencia: 'Valencia',
+    city_tokyo: 'Tokyo',
+    city_kyoto: 'Kyoto',
+    city_osaka: 'Osaka',
+    city_sapporo: 'Sapporo',
+    city_berlin: 'Berlin',
+    city_munich: 'Munich',
+    city_hamburg: 'Hamburg',
+    city_frankfurt: 'Frankfurt',
+    city_mexico_city: 'Mexico City',
+    city_cancun: 'Cancun',
+    city_guadalajara: 'Guadalajara',
+    city_tijuana: 'Tijuana',
+
+    // Continents
+    continent_na: 'North America',
+    continent_eu: 'Europe',
+    continent_as: 'Asia',
+
+    // Languages
+    language_en: 'English',
+    language_fr: 'French',
+    language_es: 'Spanish',
+    language_jp: 'Japanese',
+    language_de: 'German',
   },
   es: {
     // VoyaiClient & Header
@@ -227,6 +279,58 @@ const translations = {
     toast_profile_save_success_desc: 'Tus preferencias de viaje se han actualizado correctamente.',
     toast_profile_save_error_title: 'Error',
     toast_profile_save_error_desc: 'No se pudieron guardar tus preferencias. Por favor, inténtalo de nuevo.',
+    
+    // Country Data
+    country_us: 'Estados Unidos',
+    country_us_desc: 'Un vasto país de 50 estados, que abarca paisajes diversos desde playas tropicales hasta picos alpinos. Conocido por su influyente cultura, lugares emblemáticos y ciudades vibrantes.',
+    country_france: 'Francia',
+    country_france_desc: 'Hogar de ciudades medievales, pueblos alpinos y playas mediterráneas. París, su capital, es famosa por sus casas de moda, museos de arte clásico y la Torre Eiffel.',
+    country_spain: 'España',
+    country_spain_desc: 'Un país en la Península Ibérica de Europa, incluye 17 regiones autónomas con diversas geografías y culturas. La capital, Madrid, alberga el Palacio Real y el museo del Prado.',
+    country_japan: 'Japón',
+    country_japan_desc: 'Un país insular en el este de Asia, tiene ciudades densas, palacios imperiales, parques nacionales montañosos y miles de santuarios y templos. El tren bala Shinkansen conecta las islas principales.',
+    country_germany: 'Alemania',
+    country_germany_desc: 'Un país de Europa Occidental con un paisaje de bosques, ríos, cadenas montañosas y playas en el Mar del Norte. Tiene más de 2 milenios de historia. Berlín es hogar de escenas artísticas y vida nocturna.',
+    country_mexico: 'México',
+    country_mexico_desc: 'Un país entre los EE. UU. y América Central, conocido por sus playas del Pacífico y del Golfo de México y su diverso paisaje de montañas, desiertos y selvas. Ruinas antiguas salpican el país.',
+
+    // Cities
+    city_ny: 'Nueva York',
+    city_la: 'Los Ángeles',
+    city_chicago: 'Chicago',
+    city_miami: 'Miami',
+    city_paris: 'París',
+    city_marseille: 'Marsella',
+    city_lyon: 'Lyon',
+    city_nice: 'Niza',
+    city_madrid: 'Madrid',
+    city_barcelona: 'Barcelona',
+    city_seville: 'Sevilla',
+    city_valencia: 'Valencia',
+    city_tokyo: 'Tokio',
+    city_kyoto: 'Kioto',
+    city_osaka: 'Osaka',
+    city_sapporo: 'Sapporo',
+    city_berlin: 'Berlín',
+    city_munich: 'Múnich',
+    city_hamburg: 'Hamburgo',
+    city_frankfurt: 'Fráncfort',
+    city_mexico_city: 'Ciudad de México',
+    city_cancun: 'Cancún',
+    city_guadalajara: 'Guadalajara',
+    city_tijuana: 'Tijuana',
+
+    // Continents
+    continent_na: 'América del Norte',
+    continent_eu: 'Europa',
+    continent_as: 'Asia',
+
+    // Languages
+    language_en: 'Inglés',
+    language_fr: 'Francés',
+    language_es: 'Español',
+    language_jp: 'Japonés',
+    language_de: 'Alemán',
   },
   fr: {
     // VoyaiClient & Header
@@ -341,6 +445,58 @@ const translations = {
     toast_profile_save_success_desc: 'Vos préférences de voyage ont été mises à jour avec succès.',
     toast_profile_save_error_title: 'Erreur',
     toast_profile_save_error_desc: 'Impossible d\'enregistrer vos préférences. Veuillez réessayer.',
+
+    // Country Data
+    country_us: 'États-Unis',
+    country_us_desc: 'Un vaste pays de 50 États, couvrant des paysages variés allant des plages tropicales aux sommets alpins. Connu pour sa culture influente, ses sites emblématiques et ses villes dynamiques.',
+    country_france: 'France',
+    country_france_desc: 'Abritant des cités médiévales, des villages alpins et des plages méditerranéennes. Paris, sa capitale, est célèbre pour ses maisons de couture, ses musées d\'art classique et la Tour Eiffel.',
+    country_spain: 'Espagne',
+    country_spain_desc: 'Un pays de la péninsule ibérique en Europe, comprenant 17 régions autonomes aux géographies et cultures diverses. La capitale Madrid abrite le Palais Royal et le musée du Prado.',
+    country_japan: 'Japon',
+    country_japan_desc: 'Un pays insulaire d\'Asie de l\'Est, il possède des villes denses, des palais impériaux, des parcs nationaux montagneux et des milliers de sanctuaires et de temples. Le train à grande vitesse Shinkansen relie les îles principales.',
+    country_germany: 'Allemagne',
+    country_germany_desc: 'Un pays d\'Europe occidentale avec un paysage de forêts, de rivières, de chaînes de montagnes et de plages de la mer du Nord. Il a plus de 2 millénaires d\'histoire. Berlin est le foyer de scènes artistiques et de vie nocturne.',
+    country_mexico: 'Mexique',
+    country_mexico_desc: 'Un pays situé entre les États-Unis et l\'Amérique centrale, connu pour ses plages du Pacifique et du golfe du Mexique et son paysage varié de montagnes, de déserts et de jungles. Des ruines antiques parsèment le pays.',
+
+    // Cities
+    city_ny: 'New York',
+    city_la: 'Los Angeles',
+    city_chicago: 'Chicago',
+    city_miami: 'Miami',
+    city_paris: 'Paris',
+    city_marseille: 'Marseille',
+    city_lyon: 'Lyon',
+    city_nice: 'Nice',
+    city_madrid: 'Madrid',
+    city_barcelona: 'Barcelone',
+    city_seville: 'Séville',
+    city_valencia: 'Valence',
+    city_tokyo: 'Tokyo',
+    city_kyoto: 'Kyoto',
+    city_osaka: 'Osaka',
+    city_sapporo: 'Sapporo',
+    city_berlin: 'Berlin',
+    city_munich: 'Munich',
+    city_hamburg: 'Hambourg',
+    city_frankfurt: 'Francfort',
+    city_mexico_city: 'Mexico',
+    city_cancun: 'Cancun',
+    city_guadalajara: 'Guadalajara',
+    city_tijuana: 'Tijuana',
+
+    // Continents
+    continent_na: 'Amérique du Nord',
+    continent_eu: 'Europe',
+    continent_as: 'Asie',
+
+    // Languages
+    language_en: 'Anglais',
+    language_fr: 'Français',
+    language_es: 'Espagnol',
+    language_jp: 'Japonais',
+    language_de: 'Allemand',
   },
   de: {
     // VoyaiClient & Header
@@ -455,7 +611,61 @@ const translations = {
     toast_profile_save_success_desc: 'Ihre Reisevorlieben wurden erfolgreich aktualisiert.',
     toast_profile_save_error_title: 'Fehler',
     toast_profile_save_error_desc: 'Ihre Vorlieben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.',
+
+    // Country Data
+    country_us: 'Vereinigte Staaten',
+    country_us_desc: 'Ein riesiges Land mit 50 Bundesstaaten, das vielfältige Landschaften von tropischen Stränden bis zu Alpengipfeln umfasst. Bekannt für seine einflussreiche Kultur, ikonische Wahrzeichen und pulsierende Städte.',
+    country_france: 'Frankreich',
+    country_france_desc: 'Heimat mittelalterlicher Städte, Alpendörfer und Mittelmeerstrände. Paris, die Hauptstadt, ist berühmt für ihre Modehäuser, klassischen Kunstmuseen und den Eiffelturm.',
+    country_spain: 'Spanien',
+    country_spain_desc: 'Ein Land auf der Iberischen Halbinsel Europas, das 17 autonome Regionen mit unterschiedlichen geografischen Gegebenheiten und Kulturen umfasst. Die Hauptstadt Madrid beherbergt den Königspalast und das Prado-Museum.',
+    country_japan: 'Japan',
+    country_japan_desc: 'Ein Inselstaat in Ostasien mit dichten Städten, Kaiserpalästen, bergigen Nationalparks und Tausenden von Schreinen und Tempeln. Der Shinkansen-Hochgeschwindigkeitszug verbindet die Hauptinseln.',
+    country_germany: 'Deutschland',
+    country_germany_desc: 'Ein westeuropäisches Land mit einer Landschaft aus Wäldern, Flüssen, Gebirgszügen und Nordseestränden. Es hat über 2 Jahrtausende Geschichte. Berlin ist bekannt für seine Kunst- und Nachtlebensszenen.',
+    country_mexico: 'Mexiko',
+    country_mexico_desc: 'Ein Land zwischen den USA und Mittelamerika, bekannt für seine Pazifik- und Golfstrände und seine vielfältige Landschaft aus Bergen, Wüsten und Dschungeln. Antike Ruinen prägen das Land.',
+
+    // Cities
+    city_ny: 'New York',
+    city_la: 'Los Angeles',
+    city_chicago: 'Chicago',
+    city_miami: 'Miami',
+    city_paris: 'Paris',
+    city_marseille: 'Marseille',
+    city_lyon: 'Lyon',
+    city_nice: 'Nizza',
+    city_madrid: 'Madrid',
+    city_barcelona: 'Barcelona',
+    city_seville: 'Sevilla',
+    city_valencia: 'Valencia',
+    city_tokyo: 'Tokio',
+    city_kyoto: 'Kyoto',
+    city_osaka: 'Osaka',
+    city_sapporo: 'Sapporo',
+    city_berlin: 'Berlin',
+    city_munich: 'München',
+    city_hamburg: 'Hamburg',
+    city_frankfurt: 'Frankfurt',
+    city_mexico_city: 'Mexiko-Stadt',
+    city_cancun: 'Cancún',
+    city_guadalajara: 'Guadalajara',
+    city_tijuana: 'Tijuana',
+
+    // Continents
+    continent_na: 'Nordamerika',
+    continent_eu: 'Europa',
+    continent_as: 'Asien',
+
+    // Languages
+    language_en: 'Englisch',
+    language_fr: 'Französisch',
+    language_es: 'Spanisch',
+    language_jp: 'Japanisch',
+    language_de: 'Deutsch',
   },
 };
+
+export type TranslationKey = keyof typeof translations.en;
 
 export default translations;

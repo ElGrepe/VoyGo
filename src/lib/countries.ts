@@ -1,74 +1,76 @@
 
+import { TranslationKey } from "./translations";
+
 export interface Country {
-    name: string;
+    nameKey: TranslationKey;
     code: string;
-    cities: string[];
-    description: string;
+    cities: TranslationKey[];
+    descriptionKey: TranslationKey;
     image: string;
-    continent: string;
-    language: string;
+    continentKey: TranslationKey;
+    languageKey: TranslationKey;
     currency: string;
 }
 
 export const countries: Country[] = [
     { 
-        name: 'United States', 
+        nameKey: 'country_us', 
         code: 'US', 
-        cities: ['New York', 'Los Angeles', 'Chicago', 'Miami'],
-        description: 'A vast country of 50 states, covering diverse landscapes from tropical beaches to alpine peaks. Known for its influential culture, iconic landmarks, and vibrant cities.',
+        cities: ['city_ny', 'city_la', 'city_chicago', 'city_miami'],
+        descriptionKey: 'country_us_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'North America',
-        language: 'English',
+        continentKey: 'continent_na',
+        languageKey: 'language_en',
         currency: 'USD'
     },
     { 
-        name: 'France', 
+        nameKey: 'country_france', 
         code: 'FR', 
-        cities: ['Paris', 'Marseille', 'Lyon', 'Nice'],
-        description: 'Home to medieval cities, alpine villages and Mediterranean beaches. Paris, its capital, is famed for its fashion houses, classical art museums and the Eiffel Tower.',
+        cities: ['city_paris', 'city_marseille', 'city_lyon', 'city_nice'],
+        descriptionKey: 'country_france_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'Europe',
-        language: 'French',
+        continentKey: 'continent_eu',
+        languageKey: 'language_fr',
         currency: 'EUR'
     },
     { 
-        name: 'Spain', 
+        nameKey: 'country_spain', 
         code: 'ES', 
-        cities: ['Madrid', 'Barcelona', 'Seville', 'Valencia'],
-        description: 'A country on Europe’s Iberian Peninsula, includes 17 autonomous regions with diverse geography and cultures. The capital Madrid is home to the Royal Palace and Prado museum.',
+        cities: ['city_madrid', 'city_barcelona', 'city_seville', 'city_valencia'],
+        descriptionKey: 'country_spain_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'Europe',
-        language: 'Spanish',
+        continentKey: 'continent_eu',
+        languageKey: 'language_es',
         currency: 'EUR'
     },
     { 
-        name: 'Japan', 
+        nameKey: 'country_japan', 
         code: 'JP', 
-        cities: ['Tokyo', 'Kyoto', 'Osaka', 'Sapporo'],
-        description: 'An island country in East Asia, it has dense cities, imperial palaces, mountainous national parks and thousands of shrines and temples. The Shinkansen bullet train connects the main islands.',
+        cities: ['city_tokyo', 'city_kyoto', 'city_osaka', 'city_sapporo'],
+        descriptionKey: 'country_japan_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'Asia',
-        language: 'Japanese',
+        continentKey: 'continent_as',
+        languageKey: 'language_jp',
         currency: 'JPY'
     },
     { 
-        name: 'Germany', 
+        nameKey: 'country_germany', 
         code: 'DE', 
-        cities: ['Berlin', 'Munich', 'Hamburg', 'Frankfurt'],
-        description: 'A Western European country with a landscape of forests, rivers, mountain ranges and North Sea beaches. It has over 2 millennia of history. Berlin is home to art and nightlife scenes.',
+        cities: ['city_berlin', 'city_munich', 'city_hamburg', 'city_frankfurt'],
+        descriptionKey: 'country_germany_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'Europe',
-        language: 'German',
+        continentKey: 'continent_eu',
+        languageKey: 'language_de',
         currency: 'EUR'
     },
     { 
-        name: 'Mexico', 
+        nameKey: 'country_mexico', 
         code: 'MX', 
-        cities: ['Mexico City', 'Cancun', 'Guadalajara', 'Tijuana'],
-        description: 'A country between the U.S. and Central America, known for its Pacific and Gulf of Mexico beaches and its diverse landscape of mountains, deserts and jungles. Ancient ruins dot the country.',
+        cities: ['city_mexico_city', 'city_cancun', 'city_guadalajara', 'city_tijuana'],
+        descriptionKey: 'country_mexico_desc',
         image: 'https://placehold.co/600x400.png',
-        continent: 'North America',
-        language: 'Spanish',
+        continentKey: 'continent_na',
+        languageKey: 'language_es',
         currency: 'MXN'
     },
 ];

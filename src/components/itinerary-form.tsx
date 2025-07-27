@@ -86,8 +86,8 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
   function onSubmit(values: ItineraryFormValues) {
     localStorage.setItem('voyai-preferences', values.preferences || '');
     
-    const countryObj = countries.find(c => c.name === values.country);
-    const destination = `${values.city}, ${countryObj?.name || values.country}`;
+    const countryObj = countries.find(c => c.nameKey === values.country);
+    const destination = `${t(values.city as any)}, ${t(countryObj?.nameKey as any) || values.country}`;
 
     const formattedData = {
         destination,
@@ -107,17 +107,17 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
 
     if (isStepValid) {
       const values = form.getValues();
-      const countryObj = countries.find(c => c.name === values.country);
-      const destination = `${values.city}, ${countryObj?.name || values.country}`;
+      const countryObj = countries.find(c => c.nameKey === values.country);
+      const destination = `${t(values.city as any)}, ${t(countryObj?.nameKey as any) || values.country}`;
       onFetchHotels(destination);
       setStep(2);
     }
   };
   
-  const handleCountryChange = (countryName: string) => {
-    const country = countries.find(c => c.name === countryName) || null;
+  const handleCountryChange = (countryNameKey: string) => {
+    const country = countries.find(c => c.nameKey === countryNameKey) || null;
     setSelectedCountry(country);
-    form.setValue("country", countryName);
+    form.setValue("country", countryNameKey);
     form.setValue("city", ""); // Reset city when country changes
     form.trigger(["country"]);
   }
@@ -155,7 +155,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                                 </FormControl>
                                 <SelectContent>
                                     {countries.map(country => (
-                                        <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
+                                        <SelectItem key={country.code} value={country.nameKey}>{t(country.nameKey)}</SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
@@ -172,7 +172,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             name="city"
                             render={({ field }) => (
                                 <FormItem>
-                                <FormLabel>City</FormLabel>
+                                <FormLabel>{t('form_city_label')}</FormLabel>
                                 <div className="relative">
                                     <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ""}>
@@ -182,8 +182,8 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                                         </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
-                                        {selectedCountry.cities.map(city => (
-                                            <SelectItem key={city} value={city}>{city}</SelectItem>
+                                        {selectedCountry.cities.map(cityKey => (
+                                            <SelectItem key={cityKey} value={cityKey}>{t(cityKey)}</SelectItem>
                                         ))}
                                     </SelectContent>
                                     </Select>
