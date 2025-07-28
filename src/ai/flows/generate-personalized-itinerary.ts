@@ -135,7 +135,10 @@ Generate a complete travel plan that includes:
         -   For EACH restaurant, provide a short description.
         -   Provide a fictional user rating between 3.5 and 5.0.
     -   **A list of transport suggestions:**
-        -   Be specific. Instead of "use public transport," suggest "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river."
+        -   **BE VERY SPECIFIC AND REALISTIC.** You have access to simulated data for local and national transport.
+        -   For local, in-city transport, suggest specific metro lines, bus routes, or reasonable walking times (e.g., "Take Metro Line 1 to Franklin D. Roosevelt station" or "Enjoy a 15-minute scenic walk along the river.").
+        -   For inter-city or national travel, suggest realistic options. For example, if traveling between nearby cities in Mexico, you might suggest "Take a Primera Plus bus (approx. 5 hours, ~$25)" or for a longer distance, "Consider a domestic flight on Volaris or VivaAerobus."
+        -   Provide estimated times and, if possible, a fictional cost to make the suggestion more helpful.
 
 **CRITICAL INSTRUCTIONS:**
 -   **NO GENERIC SUGGESTIONS.** Every suggestion should feel personal and thoughtful.
