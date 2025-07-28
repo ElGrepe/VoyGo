@@ -7,6 +7,7 @@ const translations = {
     currency_tooltip: 'Change currency',
     language_tooltip: 'Change language',
     flight_test_tooltip: 'Flight Test',
+    dreamer_tooltip: 'Dream Explorer',
 
     // ItineraryForm
     form_title: 'Create Your Dream Trip',
@@ -165,6 +166,17 @@ const translations = {
     language_es: 'Spanish',
     language_jp: 'Japanese',
     language_de: 'German',
+
+    // Dreamer Page
+    dreamer_page_title: 'Dream Explorer',
+    dreamer_page_subtitle: 'Let\'s discover a new corner of the world.',
+    dreamer_back_button: 'Back to Home',
+    dreamer_dream_again_button: 'Dream Again',
+    dreamer_fun_facts_title: 'Did you know?',
+    dreamer_generating_title: 'Finding a new destination...',
+    dreamer_generating_desc: 'Our AI is travelling the world to find the perfect spot for you. Hang tight!',
+    dreamer_error_title: 'Lost in Translation',
+    dreamer_error_desc: 'Our AI seems to have gotten lost. Please try dreaming again!',
   },
   es: {
     // VoyaiClient & Header
@@ -173,6 +185,7 @@ const translations = {
     currency_tooltip: 'Cambiar moneda',
     language_tooltip: 'Cambiar idioma',
     flight_test_tooltip: 'Prueba de Vuelos',
+    dreamer_tooltip: 'Explorador de Sueños',
 
     // ItineraryForm
     form_title: 'Crea el viaje de tus sueños',
@@ -331,6 +344,17 @@ const translations = {
     language_es: 'Español',
     language_jp: 'Japonés',
     language_de: 'Alemán',
+
+    // Dreamer Page
+    dreamer_page_title: 'Explorador de Sueños',
+    dreamer_page_subtitle: 'Descubramos un nuevo rincón del mundo.',
+    dreamer_back_button: 'Volver al Inicio',
+    dreamer_dream_again_button: 'Soñar de Nuevo',
+    dreamer_fun_facts_title: '¿Sabías que...?',
+    dreamer_generating_title: 'Buscando un nuevo destino...',
+    dreamer_generating_desc: 'Nuestra IA está recorriendo el mundo para encontrar el lugar perfecto para ti. ¡Espera un momento!',
+    dreamer_error_title: 'Perdido en la Traducción',
+    dreamer_error_desc: 'Parece que nuestra IA se ha perdido. ¡Por favor, intenta soñar de nuevo!',
   },
   fr: {
     // VoyaiClient & Header
@@ -339,6 +363,7 @@ const translations = {
     currency_tooltip: 'Changer de devise',
     language_tooltip: 'Changer de langue',
     flight_test_tooltip: 'Test de Vol',
+    dreamer_tooltip: 'Explorateur de Rêves',
 
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
@@ -497,6 +522,17 @@ const translations = {
     language_es: 'Espagnol',
     language_jp: 'Japonais',
     language_de: 'Allemand',
+
+    // Dreamer Page
+    dreamer_page_title: 'Explorateur de Rêves',
+    dreamer_page_subtitle: 'Découvrons un nouveau coin du monde.',
+    dreamer_back_button: 'Retour à l\'accueil',
+    dreamer_dream_again_button: 'Rêver à Nouveau',
+    dreamer_fun_facts_title: 'Le saviez-vous ?',
+    dreamer_generating_title: 'Recherche d\'une nouvelle destination...',
+    dreamer_generating_desc: 'Notre IA parcourt le monde pour trouver l\'endroit parfait pour vous. Un instant !',
+    dreamer_error_title: 'Perdu dans la Traduction',
+    dreamer_error_desc: 'Notre IA semble s\'être perdue. Veuillez réessayer de rêver !',
   },
   de: {
     // VoyaiClient & Header
@@ -505,6 +541,7 @@ const translations = {
     currency_tooltip: 'Währung ändern',
     language_tooltip: 'Sprache ändern',
     flight_test_tooltip: 'Flugtest',
+    dreamer_tooltip: 'Traum-Explorer',
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',
@@ -663,6 +700,17 @@ const translations = {
     language_es: 'Spanisch',
     language_jp: 'Japanisch',
     language_de: 'Deutsch',
+
+    // Dreamer Page
+    dreamer_page_title: 'Traum-Explorer',
+    dreamer_page_subtitle: 'Lass uns eine neue Ecke der Welt entdecken.',
+    dreamer_back_button: 'Zurück zur Startseite',
+    dreamer_dream_again_button: 'Erneut träumen',
+    dreamer_fun_facts_title: 'Wussten Sie schon?',
+    dreamer_generating_title: 'Suche nach einem neuen Ziel...',
+    dreamer_generating_desc: 'Unsere KI reist um die Welt, um den perfekten Ort für Sie zu finden. Bitte haben Sie einen Moment Geduld!',
+    dreamer_error_title: 'In der Übersetzung verloren',
+    dreamer_error_desc: 'Unsere KI scheint sich verirrt zu haben. Bitte versuchen Sie erneut zu träumen!',
   },
 };
 

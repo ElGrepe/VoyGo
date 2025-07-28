@@ -2,6 +2,7 @@
 'use server';
 
 import { adaptItinerary, type AdaptItineraryInput } from '@/ai/flows/dynamic-itinerary-adaptation';
+import { generateDreamDestination } from '@/ai/flows/generate-dream-destination';
 import { generatePersonalizedItinerary, type GeneratePersonalizedItineraryInput, type GeneratePersonalizedItineraryOutput } from '@/ai/flows/generate-personalized-itinerary';
 import { tourGuideChat, type TourGuideChatInput } from '@/ai/flows/tour-guide-chat';
 import { getHotelSuggestions as fetchHotelSuggestions, getFlightSuggestions as fetchFlightSuggestions, type HotelSuggestion } from '@/services/travel-api';
@@ -60,5 +61,16 @@ export async function handleGetFlightSuggestionsForTest(destination: string): Pr
         console.error(e);
         const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
         return { error: `An unexpected error occurred while fetching flight suggestions. Details: ${errorMessage}` };
+    }
+}
+
+export async function handleGenerateDreamDestination(): Promise<{ destination?: any, error?: string }> {
+    try {
+        const result = await generateDreamDestination();
+        return { destination: result };
+    } catch (e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+        return { error: `An unexpected error occurred while generating a dream destination. ${errorMessage}` };
     }
 }

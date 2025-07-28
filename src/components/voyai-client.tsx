@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Languages, PlusCircle, User, DollarSign, Plane } from 'lucide-react';
+import { Languages, PlusCircle, User, DollarSign, Plane, CloudSun } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -97,6 +97,19 @@ export default function VoyaiClient() {
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger asChild>
+                        <Link href="/dreamer">
+                        <Button variant="ghost" size="icon">
+                            <CloudSun />
+                            <span className="sr-only">{t('dreamer_tooltip')}</span>
+                        </Button>
+                        </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>{t('dreamer_tooltip')}</p>
+                    </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                    <TooltipTrigger asChild>
                         <Link href="/flight-test">
                         <Button variant="ghost" size="icon">
                             <Plane />
@@ -173,7 +186,7 @@ export default function VoyaiClient() {
             {!itinerary && (
                 <section className="py-12 md:py-24">
                   <div className="container">
-                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-border shadow-xl rounded-2xl">
+                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-primary/10 shadow-xl rounded-2xl">
                        <div className="flex justify-center items-center">
                          <Image
                             key={selectedCountryForImage?.code || 'default'}
@@ -186,7 +199,7 @@ export default function VoyaiClient() {
                          />
                       </div>
                        <div className="text-center md:text-left">
-                          <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">{t('form_title')}</h1>
+                          <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">{t('form_title')}</h1>
                           <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
                            <ItineraryForm 
                               onGenerate={handleGenerate} 
