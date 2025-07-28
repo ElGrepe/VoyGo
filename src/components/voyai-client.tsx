@@ -89,8 +89,8 @@ export default function VoyaiClient() {
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
-          <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer">
-            <VoyLogo className="h-8 w-8 mr-2" />
+          <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer gap-2">
+            <VoyLogo className="h-8 w-8" />
             <span className="font-bold text-2xl font-headline tracking-tighter">Voy</span>
           </button>
           <div className="ml-auto flex items-center gap-2">
@@ -176,13 +176,13 @@ export default function VoyaiClient() {
                      <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-border shadow-xl rounded-2xl">
                        <div className="flex justify-center items-center">
                          <Image
+                            key={selectedCountryForImage?.code || 'default'}
                             src={selectedCountryForImage?.image || "https://placehold.co/600x600.png"}
                             alt={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "An inspiring travel destination"}
                             width={500}
                             height={500}
                             className="rounded-2xl"
-                            data-ai-hint={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "travel landscape"}
-                            key={selectedCountryForImage?.code}
+                            data-ai-hint={selectedCountryForImage ? `${t(selectedCountryForImage.nameKey)} landscape` : "travel landscape"}
                          />
                       </div>
                        <div className="text-center md:text-left">
