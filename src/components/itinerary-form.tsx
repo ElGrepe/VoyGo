@@ -48,9 +48,10 @@ type ItineraryFormProps = {
   isHotelLoading: boolean;
   allHotels: HotelSuggestion[] | null;
   hotelError: string | null;
+  onCountryChange: (country: Country | null) => void;
 };
 
-export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, isHotelLoading, allHotels, hotelError }: ItineraryFormProps) {
+export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, isHotelLoading, allHotels, hotelError, onCountryChange }: ItineraryFormProps) {
     const { t } = useLanguage();
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const [step, setStep] = useState(1);
@@ -117,6 +118,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
   const handleCountryChange = (countryNameKey: string) => {
     const country = countries.find(c => c.nameKey === countryNameKey) || null;
     setSelectedCountry(country);
+    onCountryChange(country);
     form.setValue("country", countryNameKey);
     form.setValue("city", ""); // Reset city when country changes
     form.trigger(["country"]);

@@ -23,7 +23,8 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
             alt={t(country.nameKey)}
             layout="fill"
             objectFit="cover"
-            data-ai-hint="country landscape"
+            data-ai-hint={`${t(country.nameKey)} landscape`}
+            key={country.code}
           />
         </div>
         <div className="col-span-1 md:col-span-2 space-y-3">

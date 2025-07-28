@@ -19,6 +19,7 @@ import { HotelSuggestion } from "@/services/travel-api";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Card } from "./ui/card";
 import { VoyLogo } from "./icons/voy-logo";
+import { Country } from "@/lib/countries";
 
 export default function VoyaiClient() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -28,6 +29,8 @@ export default function VoyaiClient() {
   const [hotelSuggestions, setHotelSuggestions] = useState<HotelSuggestion[] | null>(null);
   const [isHotelLoading, setIsHotelLoading] = useState(false);
   const [hotelError, setHotelError] = useState<string | null>(null);
+
+  const [selectedCountryForImage, setSelectedCountryForImage] = useState<Country | null>(null);
 
   const { toast } = useToast();
   const { setLanguage, t, language } = useLanguage();
@@ -78,6 +81,7 @@ export default function VoyaiClient() {
     setError(null);
     setHotelSuggestions(null);
     setHotelError(null);
+    setSelectedCountryForImage(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -172,12 +176,13 @@ export default function VoyaiClient() {
                      <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-border shadow-xl rounded-2xl">
                        <div className="flex justify-center items-center">
                          <Image
-                            src="https://placehold.co/600x600.png"
-                            alt="An inspiring travel destination"
+                            src={selectedCountryForImage?.image || "https://placehold.co/600x600.png"}
+                            alt={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "An inspiring travel destination"}
                             width={500}
                             height={500}
                             className="rounded-2xl"
-                            data-ai-hint="travel landscape"
+                            data-ai-hint={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "travel landscape"}
+                            key={selectedCountryForImage?.code}
                          />
                       </div>
                        <div className="text-center md:text-left">
@@ -190,6 +195,7 @@ export default function VoyaiClient() {
                               isHotelLoading={isHotelLoading}
                               allHotels={hotelSuggestions}
                               hotelError={hotelError}
+                              onCountryChange={setSelectedCountryForImage}
                           />
                       </div>
                     </Card>
