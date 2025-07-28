@@ -13,6 +13,7 @@ import { Plane, AlertTriangle, Building, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { countries, Country } from '@/lib/countries';
+import { useLanguage } from '@/context/language-context';
 
 interface Flight {
   airline: string;
@@ -21,6 +22,7 @@ interface Flight {
 }
 
 export default function FlightTestClient() {
+  const { t } = useLanguage();
   const [originCountry, setOriginCountry] = useState<Country | null>(null);
   const [originCity, setOriginCity] = useState('');
   const [destinationCountry, setDestinationCountry] = useState<Country | null>(null);
@@ -35,7 +37,11 @@ export default function FlightTestClient() {
     setIsLoading(true);
     setError(null);
     setFlights([]);
-    const result = await handleGetFlightSuggestionsForTest(destinationCity);
+    
+    const origin = `${originCity}, ${t(originCountry?.nameKey as any)}`;
+    const destination = `${destinationCity}, ${t(destinationCountry?.nameKey as any)}`;
+
+    const result = await handleGetFlightSuggestionsForTest(destination); // The test API is limited and works better with just destination city
     if (result.error) {
       setError(result.error);
     } else if (result.flights) {
@@ -44,14 +50,14 @@ export default function FlightTestClient() {
     setIsLoading(false);
   };
   
-  const handleOriginCountryChange = (countryName: string) => {
-    const country = countries.find(c => c.name === countryName) || null;
+  const handleOriginCountryChange = (countryNameKey: string) => {
+    const country = countries.find(c => c.nameKey === countryNameKey) || null;
     setOriginCountry(country);
     setOriginCity('');
   }
 
-  const handleDestinationCountryChange = (countryName: string) => {
-    const country = countries.find(c => c.name === countryName) || null;
+  const handleDestinationCountryChange = (countryNameKey: string) => {
+    const country = countries.find(c => c.nameKey === countryNameKey) || null;
     setDestinationCountry(country);
     setDestinationCity('');
   }
@@ -84,11 +90,11 @@ export default function FlightTestClient() {
                         <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Select onValueChange={handleOriginCountryChange}>
                             <SelectTrigger className="pl-10">
-                                <SelectValue placeholder="Select a country" />
+                                <SelectValue placeholder={t('form_country_placeholder')} />
                             </SelectTrigger>
                             <SelectContent>
                                 {countries.map(country => (
-                                    <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
+                                    <SelectItem key={country.code} value={country.nameKey}>{t(country.nameKey)}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -101,11 +107,11 @@ export default function FlightTestClient() {
                             <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                              <Select onValueChange={setOriginCity} value={originCity}>
                                 <SelectTrigger className="pl-10">
-                                    <SelectValue placeholder="Select a city" />
+                                    <SelectValue placeholder={t('form_city_placeholder')} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {originCountry.cities.map(city => (
-                                        <SelectItem key={city} value={city}>{city}</SelectItem>
+                                    {originCountry.cities.map(cityKey => (
+                                        <SelectItem key={cityKey} value={cityKey}>{t(cityKey)}</SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
@@ -122,11 +128,11 @@ export default function FlightTestClient() {
                         <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Select onValueChange={handleDestinationCountryChange}>
                             <SelectTrigger className="pl-10">
-                                <SelectValue placeholder="Select a country" />
+                                <SelectValue placeholder={t('form_country_placeholder')} />
                             </SelectTrigger>
                             <SelectContent>
                                 {countries.map(country => (
-                                    <SelectItem key={country.code} value={country.name}>{country.name}</SelectItem>
+                                    <SelectItem key={country.code} value={country.nameKey}>{t(country.nameKey)}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -139,11 +145,11 @@ export default function FlightTestClient() {
                             <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                              <Select onValueChange={setDestinationCity} value={destinationCity}>
                                 <SelectTrigger className="pl-10">
-                                    <SelectValue placeholder="Select a city" />
+                                    <SelectValue placeholder={t('form_city_placeholder')} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {destinationCountry.cities.map(city => (
-                                        <SelectItem key={city} value={city}>{city}</SelectItem>
+                                    {destinationCountry.cities.map(cityKey => (
+                                        <SelectItem key={cityKey} value={cityKey}>{t(cityKey)}</SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
@@ -154,7 +160,7 @@ export default function FlightTestClient() {
           </div>
           
           <div className="space-y-2 pt-4">
-              <Label htmlFor="date">Date (YYYY-MM-DD)</Label>
+              <Label htmlFor="date">Date</Label>
               <Input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="max-w-xs"/>
           </div>
 
@@ -175,7 +181,7 @@ export default function FlightTestClient() {
       {flights.length > 0 && (
         <Card className="mt-6">
           <CardHeader>
-            <CardTitle>Flight Results</CardTitle>
+            <CardTitle>Flight Results for {destinationCity}</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
