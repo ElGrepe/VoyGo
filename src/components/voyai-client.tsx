@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Globe, Languages, PlusCircle, User, DollarSign, Plane } from 'lucide-react';
+import { Languages, PlusCircle, User, DollarSign, Plane } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -18,6 +18,7 @@ import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Card } from "./ui/card";
+import { VoyLogo } from "./icons/voy-logo";
 
 export default function VoyaiClient() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -85,7 +86,7 @@ export default function VoyaiClient() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer">
-            <Globe className="h-7 w-7 mr-2 text-primary" />
+            <VoyLogo className="h-7 w-7 mr-2" />
             <span className="font-bold text-2xl font-headline">Voy</span>
           </button>
           <div className="ml-auto flex items-center gap-2">
