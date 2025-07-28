@@ -86,8 +86,8 @@ export default function VoyaiClient() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer">
-            <VoyLogo className="h-7 w-7 mr-2" />
-            <span className="font-bold text-2xl font-headline">Voy</span>
+            <VoyLogo className="h-6 w-6 mr-2" />
+            <span className="font-bold text-2xl font-headline tracking-tighter">Voy</span>
           </button>
           <div className="ml-auto flex items-center gap-2">
             <TooltipProvider>
