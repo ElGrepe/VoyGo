@@ -8,6 +8,8 @@ import Link from 'next/link';
 import { User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
+import VoyCard from '@/components/voy-card';
+import VoyBusiness from '@/components/voy-business';
 
 // Dynamically import the ProfileForm with SSR disabled
 const ProfileForm = dynamic(() => import('@/components/profile-form'), {
@@ -63,7 +65,11 @@ export default function ProfilePage() {
         </header>
         <main className="flex-1">
             <div className="container mx-auto px-4 py-8 md:py-12 flex justify-center">
-                <div className="w-full max-w-2xl">
+                <div className="w-full max-w-4xl space-y-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <VoyCard />
+                        <VoyBusiness />
+                    </div>
                     <ProfileForm />
                 </div>
             </div>
@@ -71,5 +77,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    
