@@ -10,14 +10,24 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 import { getFlightSuggestions, getCarRentalSuggestions } from '@/services/travel-api';
 import { getPlaceDetails } from '@/services/places-api';
+
+const HotelRoomInputSchema = z.object({
+    type: z.string(),
+    price: z.string(),
+    description: z.string(),
+});
 
 const HotelSuggestionInputSchema = z.object({
     name: z.string(),
     price: z.string(),
     type: z.string(),
+    image: z.string(),
+    description: z.string(),
+    amenities: z.array(z.string()),
+    rooms: z.array(HotelRoomInputSchema),
 });
 
 const GeneratePersonalizedItineraryInputSchema = z.object({
@@ -57,7 +67,7 @@ const ItineraryDaySchema = z.object({
     title: z.string().describe("A creative and catchy title for the day's plan."),
     activities: z.array(PlaceSchema).describe("A list of specific and detailed activity recommendations for the day."),
     food: z.array(PlaceSchema).describe("A list of specific food and restaurant recommendations for the day."),
-    transport: z.array(z.string()).describe("A list of transportation suggestions for the day. Be specific, e.g., 'Take the Metro Line 5 to...' or 'A 20-minute walk through the park'."),
+    transport: z.array(z.string()).describe("A list of transportation suggestions for the day. Be specific, e.g., 'Take the Metro Line 5 to...' or 'A 20-minute walk through the park', or for longer distances, suggest real bus lines or airlines like 'Take an ADO bus' or 'Consider a flight on VivaAerobus'."),
 });
 
 const FlightSuggestionSchema = z.object({
@@ -116,7 +126,7 @@ You will use the following information to generate a detailed day-by-day travel 
 {{#if hotelSuggestions}}
 - **USER-SELECTED HOTELS:** The user is interested in these hotels. Consider suggesting activities or restaurants near them.
 {{#each hotelSuggestions}}
-  - Name: {{name}}, Price: {{price}}, Type: {{type}}
+  - Name: {{name}}, Type: {{type}}, Avg Price: {{price}}
 {{/each}}
 {{/if}}
 
@@ -198,7 +208,7 @@ const generatePersonalizedItineraryFlow = ai.defineFlow(
     return {
         dailyItinerary: output.dailyItinerary,
         flightSuggestions: flightSuggestions,
-        hotelSuggestions: input.hotelSuggestions || [], // Pass through the user-selected hotels to display them again
+        hotelSuggestions: input.hotelSuggestions?.map(h => ({ name: h.name, price: h.price, type: h.type })) || [], // Pass through the user-selected hotels to display them again
         carRentalSuggestions: carRentalSuggestions
     };
   }
