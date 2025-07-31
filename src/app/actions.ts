@@ -9,13 +9,13 @@ import { getHotelSuggestions as fetchHotelSuggestions, getFlightSuggestions as f
 import { findTravelDeal } from '@/ai/flows/find-travel-deal';
 import { z } from 'zod';
 
-export const FindTravelDealInputSchema = z.object({
+const FindTravelDealInputSchema = z.object({
   query: z.string().describe("The user's request for a travel deal. e.g., 'a cheap beach trip for the long weekend' or 'a trip to Europe in December'"),
   language: z.string().optional().describe('The language in which to respond. Use ISO 639-1 format.'),
 });
 export type FindTravelDealInput = z.infer<typeof FindTravelDealInputSchema>;
 
-export const FindTravelDealOutputSchema = z.object({
+const FindTravelDealOutputSchema = z.object({
   destination: z.string().describe("The destination of the deal found."),
   price: z.string().describe("The total price of the deal, including currency symbol."),
   details: z.string().describe("A summary of what the deal includes (e.g., '3 nights in a 4-star hotel + round-trip flights')."),
