@@ -4,8 +4,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Briefcase, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 export default function VoyBusiness() {
+    const { t } = useLanguage();
+
     return (
         <Card className="shadow-lg flex flex-col justify-between">
             <CardHeader>
@@ -16,12 +19,12 @@ export default function VoyBusiness() {
                     <CardTitle className="font-headline text-2xl">VoyBusiness</CardTitle>
                 </div>
                 <CardDescription>
-                    The ultimate solution for managing corporate travel, expenses, and logistics, all in one platform.
+                    {t('voy_business_desc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
                 <Button variant="outline" className="w-full">
-                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    {t('voy_business_cta')} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
             </CardContent>
         </Card>

@@ -113,6 +113,15 @@ const translations = {
     upcoming_trip_challenge_desc: 'Learn how to say "Thank you" in Japanese. A little courtesy goes a long way!',
     upcoming_trip_cta_button: 'View full itinerary',
 
+    // VoyCard & VoyBusiness
+    voy_card_desc: 'Your passport to seamless global spending. Automatic currency exchange with low, transparent fees.',
+    voy_card_cta: 'Get Your Card',
+    voy_card_holder: 'Card Holder',
+    voy_card_expires: 'Expires',
+    voy_card_traveler: 'The Traveler',
+    voy_business_desc: 'The ultimate solution for managing corporate travel, expenses, and logistics, all in one platform.',
+    voy_business_cta: 'Learn More',
+
     // Toasts
     toast_hotel_error_title: 'Error fetching hotels',
     toast_profile_load_error_title: 'Error',
@@ -297,6 +306,15 @@ const translations = {
     upcoming_trip_challenge_title: 'Reto de Hoy (faltan 14 días)',
     upcoming_trip_challenge_desc: 'Aprende a decir "Gracias" en japonés. ¡Un poco de cortesía ayuda mucho!',
     upcoming_trip_cta_button: 'Ver itinerario completo',
+    
+    // VoyCard & VoyBusiness
+    voy_card_desc: 'Tu pasaporte para gastos globales sin problemas. Cambio de divisa automático con comisiones bajas y transparentes.',
+    voy_card_cta: 'Obtén Tu Tarjeta',
+    voy_card_holder: 'Titular',
+    voy_card_expires: 'Expira',
+    voy_card_traveler: 'El Viajero',
+    voy_business_desc: 'La solución definitiva para gestionar viajes de empresa, gastos y logística, todo en una sola plataforma.',
+    voy_business_cta: 'Saber Más',
 
     // Toasts
     toast_hotel_error_title: 'Error al buscar hoteles',
@@ -482,6 +500,15 @@ const translations = {
     upcoming_trip_challenge_title: 'Le défi du jour (plus que 14 jours)',
     upcoming_trip_challenge_desc: 'Apprenez à dire "Merci" en japonais. Un peu de courtoisie fait beaucoup de bien !',
     upcoming_trip_cta_button: 'Voir l\'itinéraire complet',
+    
+    // VoyCard & VoyBusiness
+    voy_card_desc: 'Votre passeport pour des dépenses mondiales fluides. Change de devise automatique avec des frais bas et transparents.',
+    voy_card_cta: 'Obtenez Votre Carte',
+    voy_card_holder: 'Titulaire',
+    voy_card_expires: 'Expire',
+    voy_card_traveler: 'Le Voyageur',
+    voy_business_desc: 'La solution ultime pour la gestion des voyages d\'affaires, des dépenses et de la logistique, le tout sur une seule plateforme.',
+    voy_business_cta: 'En Savoir Plus',
 
     // Toasts
     toast_hotel_error_title: 'Erreur lors de la recherche d\'hôtels',
@@ -667,6 +694,15 @@ const translations = {
     upcoming_trip_challenge_title: 'Heutige Herausforderung (noch 14 Tage)',
     upcoming_trip_challenge_desc: 'Lerne, wie man auf Japanisch "Danke" sagt. Ein wenig Höflichkeit bewirkt viel!',
     upcoming_trip_cta_button: 'Vollständige Reiseroute ansehen',
+    
+    // VoyCard & VoyBusiness
+    voy_card_desc: 'Ihr Pass für nahtlose globale Ausgaben. Automatischer Währungsumtausch mit niedrigen, transparenten Gebühren.',
+    voy_card_cta: 'Holen Sie sich Ihre Karte',
+    voy_card_holder: 'Karteninhaber',
+    voy_card_expires: 'Läuft ab',
+    voy_card_traveler: 'Der Reisende',
+    voy_business_desc: 'Die ultimative Lösung für die Verwaltung von Geschäftsreisen, Ausgaben und Logistik auf einer Plattform.',
+    voy_business_cta: 'Mehr Erfahren',
 
     // Toasts
     toast_hotel_error_title: 'Fehler beim Abrufen der Hotels',

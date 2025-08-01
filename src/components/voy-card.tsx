@@ -5,8 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Cpu, ArrowRight } from "lucide-react";
 import { VoyLogo } from "./icons/voy-logo";
+import { useLanguage } from "@/context/language-context";
 
 export default function VoyCard() {
+    const { t } = useLanguage();
+
     return (
         <Card className="shadow-lg flex flex-col justify-between">
             <CardHeader>
@@ -17,7 +20,7 @@ export default function VoyCard() {
                     <CardTitle className="font-headline text-2xl">VoyCard</CardTitle>
                 </div>
                 <CardDescription>
-                    Your passport to seamless global spending. Automatic currency exchange with low, transparent fees.
+                    {t('voy_card_desc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -31,17 +34,17 @@ export default function VoyCard() {
                     </p>
                     <div className="flex justify-between items-end mt-4 text-xs uppercase">
                         <div>
-                            <p className="text-white/70">Card Holder</p>
-                            <p>The Traveler</p>
+                            <p className="text-white/70">{t('voy_card_holder')}</p>
+                            <p>{t('voy_card_traveler')}</p>
                         </div>
                         <div>
-                            <p className="text-white/70">Expires</p>
+                            <p className="text-white/70">{t('voy_card_expires')}</p>
                             <p>12/28</p>
                         </div>
                     </div>
                 </div>
                 <Button variant="outline" className="w-full">
-                    Get Your Card <ArrowRight className="ml-2 h-4 w-4" />
+                    {t('voy_card_cta')} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
             </CardContent>
         </Card>
