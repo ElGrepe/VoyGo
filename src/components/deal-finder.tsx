@@ -36,8 +36,8 @@ export default function DealFinder() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-primary/5 to-background">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="flex flex-col min-h-screen">
+      <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-14 items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-primary" />
@@ -52,7 +52,7 @@ export default function DealFinder() {
         </div>
       </header>
       <main className="flex-1 container mx-auto px-4 py-8 md:py-12">
-        <Card className="max-w-2xl mx-auto shadow-2xl rounded-2xl">
+        <Card className="max-w-2xl mx-auto shadow-2xl rounded-2xl bg-card">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
               <div className="p-3 bg-primary/10 rounded-full">
@@ -95,7 +95,7 @@ export default function DealFinder() {
         )}
 
         {deal && (
-          <Card className="mt-8 max-w-2xl mx-auto animate-in fade-in-50 slide-in-from-bottom-10 duration-500 shadow-xl rounded-2xl">
+          <Card className="mt-8 max-w-2xl mx-auto animate-in fade-in-50 slide-in-from-bottom-10 duration-500 shadow-xl rounded-2xl bg-card">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">I found a deal for you!</CardTitle>
               <CardDescription>{deal.reason}</CardDescription>

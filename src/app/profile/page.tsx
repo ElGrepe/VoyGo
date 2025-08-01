@@ -20,7 +20,7 @@ const ProfileForm = dynamic(() => import('@/components/profile-form'), {
 });
 
 const ProfileFormSkeleton = () => (
-    <Card className="shadow-lg">
+    <Card className="shadow-lg bg-card">
         <CardHeader>
             <CardTitle className="font-headline text-2xl">Your Travel Preferences</CardTitle>
             <CardDescription>
@@ -61,7 +61,7 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
-         <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+         <header className="sticky top-0 z-50 w-full border-b bg-card">
             <div className="container flex h-14 items-center justify-between">
                 <Link href="/" className="mr-4 flex items-center">
                     <User className="h-6 w-6 mr-2 text-primary" />

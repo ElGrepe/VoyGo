@@ -79,7 +79,7 @@ export default function ProfileForm() {
 
 
   return (
-    <Card className="shadow-lg">
+    <Card className="shadow-lg bg-card">
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0">
                 <CardHeader>

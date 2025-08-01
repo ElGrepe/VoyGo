@@ -10,7 +10,7 @@ export default function VoyBusiness() {
     const { t } = useLanguage();
 
     return (
-        <Card className="shadow-lg flex flex-col justify-between">
+        <Card className="shadow-lg flex flex-col justify-between bg-card">
             <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                     <div className="p-2 bg-primary/10 rounded-lg">

@@ -87,7 +87,7 @@ export default function VoyaiClient() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
              <Link href="/" className="mr-6 flex items-center space-x-2">
@@ -192,7 +192,7 @@ export default function VoyaiClient() {
             {!itinerary && (
                 <section className="py-12 md:py-24">
                   <div className="container">
-                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-primary/10 shadow-xl rounded-2xl">
+                     <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-primary/10 shadow-xl rounded-2xl bg-card">
                        <div className="flex flex-col justify-center text-center md:text-left">
                           <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">{t('form_title')}</h1>
                           <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
