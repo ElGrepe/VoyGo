@@ -20,6 +20,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/t
 import { Card } from "./ui/card";
 import { VoyLogo } from "./icons/voy-logo";
 import { Country } from "@/lib/countries";
+import { ThemeToggle } from "./theme-toggle";
 
 export default function VoyaiClient() {
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -100,6 +101,7 @@ export default function VoyaiClient() {
              </nav>
           </div>
           <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger asChild>
@@ -250,5 +252,3 @@ export default function VoyaiClient() {
     </div>
   );
 }
-
-    

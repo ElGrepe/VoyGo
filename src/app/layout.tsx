@@ -5,6 +5,7 @@ import { LanguageProvider } from '@/context/language-context';
 import { CurrencyProvider } from '@/context/currency-context';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: 'Voy: Personalized AI Travel Agent',
@@ -19,12 +20,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-body antialiased">
-        <LanguageProvider>
-          <CurrencyProvider>
-            {children}
-            <Toaster />
-          </CurrencyProvider>
-        </LanguageProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+        >
+          <LanguageProvider>
+            <CurrencyProvider>
+              {children}
+              <Toaster />
+            </CurrencyProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
