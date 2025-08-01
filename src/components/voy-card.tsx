@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Chip, Globe, ArrowRight } from "lucide-react";
+import { Cpu, ArrowRight } from "lucide-react";
 import { VoyLogo } from "./icons/voy-logo";
 
 export default function VoyCard() {
@@ -24,7 +24,7 @@ export default function VoyCard() {
                 <div className="p-4 rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground mb-4">
                      <div className="flex justify-between items-center mb-4">
                         <VoyLogo className="h-8 w-8 text-white/80"/>
-                        <Chip className="h-8 w-8 text-white/80" />
+                        <Cpu className="h-8 w-8 text-white/80" />
                     </div>
                     <p className="font-code text-lg tracking-widest text-center">
                         4000 1234 5678 9010
