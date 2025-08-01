@@ -93,14 +93,20 @@ export default function VoyaiClient() {
           <div className="mr-4 flex items-center">
              <Link href="/" className="mr-6 flex items-center space-x-2">
                 <VoyLogo className="h-8 w-8" />
-                <span className="font-bold text-2xl font-headline tracking-tighter hidden sm:inline-block">Voy</span>
+                <span className="font-bold text-2xl font-headline tracking-tighter hidden sm:inline-block text-foreground">Voy</span>
             </Link>
-             <nav className="hidden sm:flex items-center space-x-2 text-sm font-medium">
+             <nav className="flex items-center space-x-2 text-sm font-medium">
                 <Link href="/deals">
-                  <Button variant="duo-secondary" size="sm">AI Price Hunter</Button>
+                  <Button variant="duo-secondary" size="sm">
+                    <Sparkles className="sm:mr-2 h-4 w-4" />
+                    <span className="hidden sm:inline">AI Price Hunter</span>
+                  </Button>
                 </Link>
                 <Link href="/dreamer">
-                   <Button variant="duo-secondary" size="sm">Dream Explorer</Button>
+                   <Button variant="duo-secondary" size="sm">
+                     <CloudSun className="sm:mr-2 h-4 w-4" />
+                     <span className="hidden sm:inline">Dream Explorer</span>
+                   </Button>
                 </Link>
              </nav>
           </div>
@@ -109,37 +115,11 @@ export default function VoyaiClient() {
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Link href="/deals" className="sm:hidden">
-                        <Button variant="ghost" size="icon">
-                            <Sparkles />
-                            <span className="sr-only">Price Hunter</span>
-                        </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>AI Price Hunter</p>
-                    </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href="/dreamer" className="sm:hidden">
-                        <Button variant="ghost" size="icon">
-                            <CloudSun />
-                            <span className="sr-only">{t('dreamer_tooltip')}</span>
-                        </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{t('dreamer_tooltip')}</p>
-                    </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href="/profile">
-                        <Button variant="ghost" size="icon">
-                            <User />
-                            <span className="sr-only">{t('profile_tooltip')}</span>
-                        </Button>
+                        <Link href="/profile" passHref>
+                          <Button variant="ghost" size="icon" asChild={false}>
+                              <User />
+                              <span className="sr-only">{t('profile_tooltip')}</span>
+                          </Button>
                         </Link>
                     </TooltipTrigger>
                     <TooltipContent>
