@@ -106,6 +106,13 @@ const translations = {
     profile_prefs_label: 'General Interests & Preferences',
     profile_save_button: 'Save Preferences',
 
+    // Upcoming Trip Card
+    upcoming_trip_title: 'Your Next Adventure: Tokyo',
+    upcoming_trip_subtitle: 'The countdown has begun! Here are some daily challenges to get you ready.',
+    upcoming_trip_challenge_title: 'Today\'s Challenge (14 days left)',
+    upcoming_trip_challenge_desc: 'Learn how to say "Thank you" in Japanese. A little courtesy goes a long way!',
+    upcoming_trip_cta_button: 'View full itinerary',
+
     // Toasts
     toast_hotel_error_title: 'Error fetching hotels',
     toast_profile_load_error_title: 'Error',
@@ -283,6 +290,13 @@ const translations = {
     profile_budget_label: 'Nivel de Presupuesto Predeterminado',
     profile_prefs_label: 'Intereses y Preferencias Generales',
     profile_save_button: 'Guardar Preferencias',
+
+    // Upcoming Trip Card
+    upcoming_trip_title: 'Tu Próxima Aventura: Tokio',
+    upcoming_trip_subtitle: '¡La cuenta regresiva ha comenzado! Aquí tienes algunos retos diarios para prepararte.',
+    upcoming_trip_challenge_title: 'Reto de Hoy (faltan 14 días)',
+    upcoming_trip_challenge_desc: 'Aprende a decir "Gracias" en japonés. ¡Un poco de cortesía ayuda mucho!',
+    upcoming_trip_cta_button: 'Ver itinerario completo',
 
     // Toasts
     toast_hotel_error_title: 'Error al buscar hoteles',
@@ -462,6 +476,13 @@ const translations = {
     profile_prefs_label: 'Intérêts et Préférences Générales',
     profile_save_button: 'Enregistrer les Préférences',
 
+    // Upcoming Trip Card
+    upcoming_trip_title: 'Votre Prochaine Aventure : Tokyo',
+    upcoming_trip_subtitle: 'Le compte à rebours a commencé ! Voici quelques défis quotidiens pour vous préparer.',
+    upcoming_trip_challenge_title: 'Le défi du jour (plus que 14 jours)',
+    upcoming_trip_challenge_desc: 'Apprenez à dire "Merci" en japonais. Un peu de courtoisie fait beaucoup de bien !',
+    upcoming_trip_cta_button: 'Voir l\'itinéraire complet',
+
     // Toasts
     toast_hotel_error_title: 'Erreur lors de la recherche d\'hôtels',
     toast_profile_load_error_title: 'Erreur',
@@ -639,6 +660,13 @@ const translations = {
     profile_budget_label: 'Standard-Budgetniveau',
     profile_prefs_label: 'Allgemeine Interessen & Vorlieben',
     profile_save_button: 'Vorlieben speichern',
+
+    // Upcoming Trip Card
+    upcoming_trip_title: 'Dein nächstes Abenteuer: Tokio',
+    upcoming_trip_subtitle: 'Der Countdown hat begonnen! Hier sind einige tägliche Herausforderungen, um dich vorzubereiten.',
+    upcoming_trip_challenge_title: 'Heutige Herausforderung (noch 14 Tage)',
+    upcoming_trip_challenge_desc: 'Lerne, wie man auf Japanisch "Danke" sagt. Ein wenig Höflichkeit bewirkt viel!',
+    upcoming_trip_cta_button: 'Vollständige Reiseroute ansehen',
 
     // Toasts
     toast_hotel_error_title: 'Fehler beim Abrufen der Hotels',

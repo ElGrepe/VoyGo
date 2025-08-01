@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
 import VoyCard from '@/components/voy-card';
 import VoyBusiness from '@/components/voy-business';
+import UpcomingTripCard from '@/components/upcoming-trip-card';
+import { useEffect, useState } from 'react';
 
 // Dynamically import the ProfileForm with SSR disabled
 const ProfileForm = dynamic(() => import('@/components/profile-form'), {
@@ -48,6 +50,15 @@ const ProfileFormSkeleton = () => (
 
 export default function ProfilePage() {
   const { t } = useLanguage();
+  const [hasPreferences, setHasPreferences] = useState(false);
+
+  useEffect(() => {
+    // This check runs on the client-side, where localStorage is available.
+    if (localStorage.getItem('voyai-user-preferences')) {
+      setHasPreferences(true);
+    }
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
          <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -66,6 +77,7 @@ export default function ProfilePage() {
         <main className="flex-1">
             <div className="container mx-auto px-4 py-8 md:py-12 flex justify-center">
                 <div className="w-full max-w-4xl space-y-8">
+                    {hasPreferences && <UpcomingTripCard />}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <VoyCard />
                         <VoyBusiness />
