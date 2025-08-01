@@ -89,15 +89,21 @@ export default function VoyaiClient() {
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
-          <button onClick={handleNewTrip} className="mr-4 flex items-center cursor-pointer gap-2">
-            <VoyLogo className="h-8 w-8" />
-            <span className="font-bold text-2xl font-headline tracking-tighter">Voy</span>
-          </button>
+          <div className="mr-4 flex items-center">
+             <Link href="/" className="mr-6 flex items-center space-x-2">
+                <VoyLogo className="h-8 w-8" />
+                <span className="font-bold text-2xl font-headline tracking-tighter hidden sm:inline-block">Voy</span>
+            </Link>
+             <nav className="hidden sm:flex items-center space-x-6 text-sm font-medium">
+                <Link href="/deals" className="transition-colors hover:text-foreground/80 text-foreground/60">AI Price Hunter</Link>
+                <Link href="/dreamer" className="transition-colors hover:text-foreground/80 text-foreground/60">Dream Explorer</Link>
+             </nav>
+          </div>
           <div className="ml-auto flex items-center gap-2">
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Link href="/deals">
+                        <Link href="/deals" className="sm:hidden">
                         <Button variant="ghost" size="icon">
                             <Sparkles />
                             <span className="sr-only">Price Hunter</span>
@@ -110,7 +116,7 @@ export default function VoyaiClient() {
                 </Tooltip>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Link href="/dreamer">
+                        <Link href="/dreamer" className="sm:hidden">
                         <Button variant="ghost" size="icon">
                             <CloudSun />
                             <span className="sr-only">{t('dreamer_tooltip')}</span>
@@ -119,19 +125,6 @@ export default function VoyaiClient() {
                     </TooltipTrigger>
                     <TooltipContent>
                         <p>{t('dreamer_tooltip')}</p>
-                    </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href="/flight-test">
-                        <Button variant="ghost" size="icon">
-                            <Plane />
-                            <span className="sr-only">{t('flight_test_tooltip')}</span>
-                        </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{t('flight_test_tooltip')}</p>
                     </TooltipContent>
                 </Tooltip>
                 <Tooltip>
@@ -257,3 +250,5 @@ export default function VoyaiClient() {
     </div>
   );
 }
+
+    
