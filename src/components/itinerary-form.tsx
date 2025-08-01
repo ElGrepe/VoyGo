@@ -132,178 +132,180 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     })
   }
 
-  if (step === 2) {
-    return (
-        <div className="space-y-6 animate-in fade-in duration-300">
-            <Button variant="ghost" onClick={() => setStep(1)} className="text-sm normal-case font-normal p-0 h-auto hover:bg-transparent">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                {t('form_back_button')}
-            </Button>
-
-            <HotelSuggestions 
-                allHotels={allHotels} 
-                selectedHotels={selectedHotels}
-                onHotelSelect={handleHotelSelect}
-                isLoading={isHotelLoading} 
-                error={hotelError} 
-            />
-
-            <div className="space-y-4 pt-4">
-                <FormField
-                control={form.control}
-                name="preferences"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>{t('form_prefs_label')}</FormLabel>
-                    <div className="relative">
-                        <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <FormControl>
-                        <Textarea
-                            placeholder={t('form_prefs_placeholder')}
-                            className="resize-none pl-10"
-                            {...field}
-                        />
-                        </FormControl>
-                    </div>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-            </div>
-            <Button type="button" onClick={form.handleSubmit(onSubmit)} variant="duo" className="w-full text-lg py-6" disabled={isLoading}>
-                {isLoading ? (
-                <>
-                    <Spinner className="mr-2 h-4 w-4" />
-                    {t('form_generating_button')}
-                </>
-                ) : (
-                <>
-                    {t('form_generate_button')}
-                </>
-                )}
-            </Button>
-        </div>
-    )
-  }
-
   return (
-       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
-              <AccordionItem value="item-1" className="border-none">
-                <AccordionTrigger className="font-semibold text-lg p-0 hover:no-underline">Destination</AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <FormField
-                      control={form.control}
-                      name="country"
-                      render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>{t('form_destination_label')}</FormLabel>
-                          <div className="relative">
-                          <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                          <Select onValueChange={handleCountryChange} defaultValue={field.value}>
-                              <FormControl>
-                                  <SelectTrigger className="pl-10">
-                                      <SelectValue placeholder={t('form_country_placeholder')} />
-                                  </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                  {countries.map(country => (
-                                      <SelectItem key={country.code} value={country.nameKey}>{t(country.nameKey)}</SelectItem>
-                                  ))}
-                              </SelectContent>
-                          </Select>
-                          </div>
-                          <FormMessage />
-                      </FormItem>
-                      )}
-                  />
-                  {selectedCountry && (
-                      <>
-                          <CountryInfoCard country={selectedCountry} />
-                          <FormField
-                          control={form.control}
-                          name="city"
-                          render={({ field }) => (
-                              <FormItem>
-                              <FormLabel>{t('form_city_label')}</FormLabel>
-                              <div className="relative">
-                                  <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                  <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ""}>
-                                  <FormControl>
-                                      <SelectTrigger className="pl-10">
-                                      <SelectValue placeholder={t('form_city_placeholder')} />
-                                      </SelectTrigger>
-                                  </FormControl>
-                                  <SelectContent>
-                                      {selectedCountry.cities.map(cityKey => (
-                                          <SelectItem key={cityKey} value={cityKey}>{t(cityKey)}</SelectItem>
-                                      ))}
-                                  </SelectContent>
-                                  </Select>
-                              </div>
-                              <FormMessage />
-                              </FormItem>
-                          )}
-                          />
-                      </>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-           
-            <FormField
-                control={form.control}
-                name="travelDates"
-                render={({ field }) => (
-                <FormItem className="flex flex-col">
-                    <FormLabel>{t('form_dates_label')}</FormLabel>
-                    <Popover>
-                    <PopoverTrigger asChild>
-                        <FormControl>
-                        <Button
-                            variant={"duo-secondary"}
-                            className={cn(
-                            "pl-3 text-left font-normal normal-case h-10 w-full justify-start",
-                            !field.value?.from && "text-muted-foreground"
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        {step === 1 && (
+            <div className="space-y-6">
+                <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
+                <AccordionItem value="item-1" className="border-none">
+                    <AccordionTrigger className="font-semibold text-lg p-0 hover:no-underline">Destination</AccordionTrigger>
+                    <AccordionContent className="pt-4 space-y-4">
+                    <FormField
+                        control={form.control}
+                        name="country"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>{t('form_destination_label')}</FormLabel>
+                            <div className="relative">
+                            <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Select onValueChange={handleCountryChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger className="pl-10">
+                                        <SelectValue placeholder={t('form_country_placeholder')} />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {countries.map(country => (
+                                        <SelectItem key={country.code} value={country.nameKey}>{t(country.nameKey)}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            </div>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    {selectedCountry && (
+                        <>
+                            <CountryInfoCard country={selectedCountry} />
+                            <FormField
+                            control={form.control}
+                            name="city"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>{t('form_city_label')}</FormLabel>
+                                <div className="relative">
+                                    <Building className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ""}>
+                                    <FormControl>
+                                        <SelectTrigger className="pl-10">
+                                        <SelectValue placeholder={t('form_city_placeholder')} />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {selectedCountry.cities.map(cityKey => (
+                                            <SelectItem key={cityKey} value={cityKey}>{t(cityKey)}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                </div>
+                                <FormMessage />
+                                </FormItem>
                             )}
-                        >
-                            <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
-                            {field.value?.from ? (
-                            field.value.to ? (
-                                <>
-                                {format(field.value.from, "LLL dd, y")} -{" "}
-                                {format(field.value.to, "LLL dd, y")}
-                                </>
-                            ) : (
-                                format(field.value.from, "LLL dd, y")
-                            )
-                            ) : (
-                            <span>{t('form_dates_placeholder_select')}</span>
-                            )}
-                        </Button>
-                        </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                        initialFocus
-                        mode="range"
-                        defaultMonth={field.value?.from}
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        numberOfMonths={2}
-                        />
-                    </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                </FormItem>
-                )}
-            />
+                            />
+                        </>
+                    )}
+                    </AccordionContent>
+                </AccordionItem>
+                </Accordion>
+            
+                <FormField
+                    control={form.control}
+                    name="travelDates"
+                    render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                        <FormLabel>{t('form_dates_label')}</FormLabel>
+                        <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                            <Button
+                                variant={"duo-secondary"}
+                                className={cn(
+                                "pl-3 text-left font-normal normal-case h-10 w-full justify-start",
+                                !field.value?.from && "text-muted-foreground"
+                                )}
+                            >
+                                <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
+                                {field.value?.from ? (
+                                field.value.to ? (
+                                    <>
+                                    {format(field.value.from, "LLL dd, y")} -{" "}
+                                    {format(field.value.to, "LLL dd, y")}
+                                    </>
+                                ) : (
+                                    format(field.value.from, "LLL dd, y")
+                                )
+                                ) : (
+                                <span>{t('form_dates_placeholder_select')}</span>
+                                )}
+                            </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            initialFocus
+                            mode="range"
+                            defaultMonth={field.value?.from}
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            numberOfMonths={2}
+                            />
+                        </PopoverContent>
+                        </Popover>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
 
-            <Button type="button" onClick={handleNextStep} variant="duo" className="w-full text-lg py-6" disabled={isHotelLoading}>
-                {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
-            </Button>
-        </form>
-      </Form>
+                <Button type="button" onClick={handleNextStep} variant="duo" className="w-full text-lg py-6" disabled={isHotelLoading}>
+                    {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
+                </Button>
+            </div>
+        )}
+
+        {step === 2 && (
+            <div className="space-y-6 animate-in fade-in duration-300">
+                <Button variant="ghost" onClick={() => setStep(1)} className="text-sm normal-case font-normal p-0 h-auto hover:bg-transparent">
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    {t('form_back_button')}
+                </Button>
+
+                <HotelSuggestions 
+                    allHotels={allHotels} 
+                    selectedHotels={selectedHotels}
+                    onHotelSelect={handleHotelSelect}
+                    isLoading={isHotelLoading} 
+                    error={hotelError} 
+                />
+
+                <div className="space-y-4 pt-4">
+                    <FormField
+                    control={form.control}
+                    name="preferences"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>{t('form_prefs_label')}</FormLabel>
+                        <div className="relative">
+                            <Heart className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                            <FormControl>
+                            <Textarea
+                                placeholder={t('form_prefs_placeholder')}
+                                className="resize-none pl-10"
+                                {...field}
+                            />
+                            </FormControl>
+                        </div>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                </div>
+                <Button type="submit" variant="duo" className="w-full text-lg py-6" disabled={isLoading}>
+                    {isLoading ? (
+                    <>
+                        <Spinner className="mr-2 h-4 w-4" />
+                        {t('form_generating_button')}
+                    </>
+                    ) : (
+                    <>
+                        {t('form_generate_button')}
+                    </>
+                    )}
+                </Button>
+            </div>
+        )}
+      </form>
+    </Form>
   );
 }
