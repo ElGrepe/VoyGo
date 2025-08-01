@@ -96,8 +96,8 @@ export default function VoyaiClient() {
                 <span className="font-bold text-2xl font-headline tracking-tighter hidden sm:inline-block">Voy</span>
             </Link>
              <nav className="hidden sm:flex items-center space-x-6 text-sm font-medium">
-                <Link href="/deals" className="transition-colors hover:text-foreground/80 text-foreground/60">AI Price Hunter</Link>
-                <Link href="/dreamer" className="transition-colors hover:text-foreground/80 text-foreground/60">Dream Explorer</Link>
+                <Link href="/deals" className="transition-colors hover:text-foreground/80 text-foreground">AI Price Hunter</Link>
+                <Link href="/dreamer" className="transition-colors hover:text-foreground/80 text-foreground">Dream Explorer</Link>
              </nav>
           </div>
           <div className="ml-auto flex items-center gap-2">
