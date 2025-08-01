@@ -200,18 +200,7 @@ export default function VoyaiClient() {
                 <section className="py-12 md:py-24">
                   <div className="container">
                      <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-primary/10 shadow-xl rounded-2xl">
-                       <div className="flex justify-center items-center">
-                         <Image
-                            key={selectedCountryForImage?.code || 'default'}
-                            src={selectedCountryForImage?.image || "https://placehold.co/600x600.png"}
-                            alt={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "An inspiring travel destination"}
-                            width={500}
-                            height={500}
-                            className="rounded-2xl"
-                            data-ai-hint={selectedCountryForImage ? `${t(selectedCountryForImage.nameKey)} landscape` : "travel landscape"}
-                         />
-                      </div>
-                       <div className="text-center md:text-left">
+                       <div className="flex flex-col justify-center text-center md:text-left">
                           <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">{t('form_title')}</h1>
                           <p className="text-lg text-muted-foreground mb-8">{t('form_step1_desc')}</p>
                            <ItineraryForm 
@@ -223,6 +212,17 @@ export default function VoyaiClient() {
                               hotelError={hotelError}
                               onCountryChange={setSelectedCountryForImage}
                           />
+                      </div>
+                       <div className="hidden md:flex justify-center items-center">
+                         <Image
+                            key={selectedCountryForImage?.code || 'default'}
+                            src={selectedCountryForImage?.image || "https://placehold.co/600x600.png"}
+                            alt={selectedCountryForImage ? t(selectedCountryForImage.nameKey) : "An inspiring travel destination"}
+                            width={500}
+                            height={500}
+                            className="rounded-2xl"
+                            data-ai-hint={selectedCountryForImage ? `${t(selectedCountryForImage.nameKey)} landscape` : "travel landscape"}
+                         />
                       </div>
                     </Card>
                   </div>
