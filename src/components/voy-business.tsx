@@ -16,7 +16,7 @@ export default function VoyBusiness() {
                     <div className="p-2 bg-primary/10 rounded-lg">
                        <Briefcase className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle className="font-headline text-2xl">VoyBusiness</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('voy_business_title')}</CardTitle>
                 </div>
                 <CardDescription>
                     {t('voy_business_desc')}

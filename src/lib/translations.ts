@@ -98,6 +98,8 @@ const translations = {
 
     // Profile Page
     profile_page_title: 'My Profile',
+    profile_main_title: 'My VOY: Your Wallet & Personal Travel Panel',
+    profile_main_subtitle: 'Your travel command center. Everything you need to feel ready, safe, and excited for your next adventure.',
     profile_back_button: 'Back to Home',
     profile_title: 'Your Travel Preferences',
     profile_desc: 'Save your default preferences here to make trip planning even faster.',
@@ -114,11 +116,13 @@ const translations = {
     upcoming_trip_cta_button: 'View full itinerary',
 
     // VoyCard & VoyBusiness
+    voy_card_title: 'VoyCard',
     voy_card_desc: 'Your passport to seamless global spending. Automatic currency exchange with low, transparent fees.',
     voy_card_cta: 'Get Your Card',
     voy_card_holder: 'Card Holder',
     voy_card_expires: 'Expires',
     voy_card_traveler: 'The Traveler',
+    voy_business_title: 'VoyBusiness',
     voy_business_desc: 'The ultimate solution for managing corporate travel, expenses, and logistics, all in one platform.',
     voy_business_cta: 'Learn More',
 
@@ -292,6 +296,8 @@ const translations = {
 
     // Profile Page
     profile_page_title: 'Mi Perfil',
+    profile_main_title: 'Mi VOY: Tu Billetera y Panel de Viaje Personal',
+    profile_main_subtitle: 'Tu centro de mando viajero. Todo lo que necesitas para sentirte listo, seguro y emocionado por tu próxima aventura.',
     profile_back_button: 'Volver al Inicio',
     profile_title: 'Tus Preferencias de Viaje',
     profile_desc: 'Guarda tus preferencias predeterminadas aquí para que la planificación de viajes sea aún más rápida.',
@@ -308,11 +314,13 @@ const translations = {
     upcoming_trip_cta_button: 'Ver itinerario completo',
     
     // VoyCard & VoyBusiness
+    voy_card_title: 'VoyCard',
     voy_card_desc: 'Tu pasaporte para gastos globales sin problemas. Cambio de divisa automático con comisiones bajas y transparentes.',
     voy_card_cta: 'Obtén Tu Tarjeta',
     voy_card_holder: 'Titular',
     voy_card_expires: 'Expira',
     voy_card_traveler: 'El Viajero',
+    voy_business_title: 'VoyBusiness',
     voy_business_desc: 'La solución definitiva para gestionar viajes de empresa, gastos y logística, todo en una sola plataforma.',
     voy_business_cta: 'Saber Más',
 
@@ -486,6 +494,8 @@ const translations = {
 
     // Profile Page
     profile_page_title: 'Mon Profil',
+    profile_main_title: 'Mon VOY : Votre Portefeuille & Panneau de Voyage Personnel',
+    profile_main_subtitle: 'Votre centre de commande de voyage. Tout ce dont vous avez besoin pour vous sentir prêt, en sécurité et enthousiaste pour votre prochaine aventure.',
     profile_back_button: 'Retour à l\'accueil',
     profile_title: 'Vos Préférences de Voyage',
     profile_desc: 'Enregistrez vos préférences par défaut ici pour rendre la planification de voyage encore plus rapide.',
@@ -502,11 +512,13 @@ const translations = {
     upcoming_trip_cta_button: 'Voir l\'itinéraire complet',
     
     // VoyCard & VoyBusiness
+    voy_card_title: 'VoyCard',
     voy_card_desc: 'Votre passeport pour des dépenses mondiales fluides. Change de devise automatique avec des frais bas et transparents.',
     voy_card_cta: 'Obtenez Votre Carte',
     voy_card_holder: 'Titulaire',
     voy_card_expires: 'Expire',
     voy_card_traveler: 'Le Voyageur',
+    voy_business_title: 'VoyBusiness',
     voy_business_desc: 'La solution ultime pour la gestion des voyages d\'affaires, des dépenses et de la logistique, le tout sur une seule plateforme.',
     voy_business_cta: 'En Savoir Plus',
 
@@ -680,6 +692,8 @@ const translations = {
 
     // Profile Page
     profile_page_title: 'Mein Profil',
+    profile_main_title: 'Mein VOY: Deine Brieftasche & Persönliches Reise-Panel',
+    profile_main_subtitle: 'Dein Reise-Kommandozentrum. Alles, was du brauchst, um dich bereit, sicher und auf dein nächstes Abenteuer gefreut zu fühlen.',
     profile_back_button: 'Zurück zur Startseite',
     profile_title: 'Ihre Reisevorlieben',
     profile_desc: 'Speichern Sie hier Ihre Standardeinstellungen, um die Reiseplanung noch schneller zu machen.',
@@ -696,11 +710,13 @@ const translations = {
     upcoming_trip_cta_button: 'Vollständige Reiseroute ansehen',
     
     // VoyCard & VoyBusiness
+    voy_card_title: 'VoyCard',
     voy_card_desc: 'Ihr Pass für nahtlose globale Ausgaben. Automatischer Währungsumtausch mit niedrigen, transparenten Gebühren.',
     voy_card_cta: 'Holen Sie sich Ihre Karte',
     voy_card_holder: 'Karteninhaber',
     voy_card_expires: 'Läuft ab',
     voy_card_traveler: 'Der Reisende',
+    voy_business_title: 'VoyBusiness',
     voy_business_desc: 'Die ultimative Lösung für die Verwaltung von Geschäftsreisen, Ausgaben und Logistik auf einer Plattform.',
     voy_business_cta: 'Mehr Erfahren',
 

@@ -18,7 +18,7 @@ export default function VoyCard() {
                         <div className="p-2 bg-primary/10 rounded-lg">
                            <VoyLogo className="h-6 w-6 text-primary" />
                         </div>
-                        <h3 className="font-headline text-2xl">VoyCard</h3>
+                        <h3 className="font-headline text-2xl">{t('voy_card_title')}</h3>
                     </div>
                     <p className="text-sm text-muted-foreground mb-4">
                         {t('voy_card_desc')}

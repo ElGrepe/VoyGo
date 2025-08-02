@@ -75,14 +75,20 @@ export default function ProfilePage() {
             </div>
         </header>
         <main className="flex-1">
-            <div className="container mx-auto px-4 py-8 md:py-12 flex justify-center">
-                <div className="w-full max-w-4xl space-y-8">
-                    {hasPreferences && <UpcomingTripCard />}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="container mx-auto px-4 py-8 md:py-12">
+                 <div className="text-center mb-12">
+                    <h1 className="text-4xl font-bold font-headline tracking-tight">{t('profile_main_title')}</h1>
+                    <p className="text-lg text-muted-foreground mt-2">{t('profile_main_subtitle')}</p>
+                 </div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="lg:col-span-2 space-y-8">
+                         {hasPreferences && <UpcomingTripCard />}
+                         <ProfileForm />
+                    </div>
+                    <div className="space-y-8">
                         <VoyCard />
                         <VoyBusiness />
                     </div>
-                    <ProfileForm />
                 </div>
             </div>
         </main>
