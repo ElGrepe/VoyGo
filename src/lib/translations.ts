@@ -6,8 +6,9 @@ const translations = {
     profile_tooltip: 'Profile',
     currency_tooltip: 'Change currency',
     language_tooltip: 'Change language',
-    flight_test_tooltip: 'Flight Test',
-    dreamer_tooltip: 'Dream Explorer',
+    ai_price_hunter_button: 'AI Price Hunter',
+    dream_explorer_button: 'Dream Explorer',
+    header_my_wallet: 'My Wallet',
 
     // ItineraryForm
     form_title: 'Create Your Dream Trip',
@@ -204,8 +205,9 @@ const translations = {
     profile_tooltip: 'Perfil',
     currency_tooltip: 'Cambiar moneda',
     language_tooltip: 'Cambiar idioma',
-    flight_test_tooltip: 'Prueba de Vuelos',
-    dreamer_tooltip: 'Explorador de Sueños',
+    ai_price_hunter_button: 'Cazador de Precios IA',
+    dream_explorer_button: 'Explorador de Sueños',
+    header_my_wallet: 'Mi Cartera',
 
     // ItineraryForm
     form_title: 'Crea el viaje de tus sueños',
@@ -402,8 +404,9 @@ const translations = {
     profile_tooltip: 'Profil',
     currency_tooltip: 'Changer de devise',
     language_tooltip: 'Changer de langue',
-    flight_test_tooltip: 'Test de Vol',
-    dreamer_tooltip: 'Explorateur de Rêves',
+    ai_price_hunter_button: 'Chasseur de Prix IA',
+    dream_explorer_button: 'Explorateur de Rêves',
+    header_my_wallet: 'Mon Portefeuille',
 
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
@@ -600,8 +603,9 @@ const translations = {
     profile_tooltip: 'Profil',
     currency_tooltip: 'Währung ändern',
     language_tooltip: 'Sprache ändern',
-    flight_test_tooltip: 'Flugtest',
-    dreamer_tooltip: 'Traum-Explorer',
+    ai_price_hunter_button: 'KI-Preisjäger',
+    dream_explorer_button: 'Traum-Explorer',
+    header_my_wallet: 'Meine Brieftasche',
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',

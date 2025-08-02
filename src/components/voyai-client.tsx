@@ -99,13 +99,19 @@ export default function VoyaiClient() {
                 <Link href="/deals">
                   <Button variant="duo-secondary" size="sm">
                     <Sparkles className="sm:mr-2 h-4 w-4" />
-                    <span className="hidden sm:inline">AI Price Hunter</span>
+                    <span className="hidden sm:inline">{t('ai_price_hunter_button')}</span>
                   </Button>
                 </Link>
                 <Link href="/dreamer">
                    <Button variant="duo-secondary" size="sm">
                      <CloudSun className="sm:mr-2 h-4 w-4" />
-                     <span className="hidden sm:inline">Dream Explorer</span>
+                     <span className="hidden sm:inline">{t('dream_explorer_button')}</span>
+                   </Button>
+                </Link>
+                <Link href="/profile">
+                   <Button variant="duo-secondary" size="sm">
+                     <User className="sm:mr-2 h-4 w-4" />
+                     <span className="hidden sm:inline">{t('header_my_wallet')}</span>
                    </Button>
                 </Link>
              </nav>
@@ -113,19 +119,6 @@ export default function VoyaiClient() {
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
             <TooltipProvider>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href="/profile" passHref>
-                          <Button variant="ghost" size="icon" asChild={false}>
-                              <User />
-                              <span className="sr-only">{t('profile_tooltip')}</span>
-                          </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{t('profile_tooltip')}</p>
-                    </TooltipContent>
-                </Tooltip>
                  <Tooltip>
                     <TooltipTrigger asChild>
                         <DropdownMenu>
