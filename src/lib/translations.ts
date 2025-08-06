@@ -212,6 +212,16 @@ const translations = {
     dreamer_generating_desc: 'Our AI is travelling the world to find the perfect spot for you. Hang tight!',
     dreamer_error_title: 'Lost in Translation',
     dreamer_error_desc: 'Our AI seems to have gotten lost. Please try dreaming again!',
+
+    // Deal Finder Page
+    deal_finder_page_title: 'Voy Price Hunter',
+    deal_finder_card_title: 'AI Deal Hunter',
+    deal_finder_card_desc: 'Tell me what you\'re looking for, and I\'ll find the best travel deal for you.',
+    deal_finder_placeholder: 'e.g., A cheap beach trip for the September long weekend',
+    deal_finder_button: 'Find My Deal',
+    deal_finder_error_title: 'Search Error',
+    deal_finder_result_title: 'I found a deal for you!',
+    deal_finder_book_button: 'Book Now',
   },
   es: {
     // VoyaiClient & Header
@@ -424,6 +434,16 @@ const translations = {
     dreamer_generating_desc: 'Nuestra IA está recorriendo el mundo para encontrar el lugar perfecto para ti. ¡Espera un momento!',
     dreamer_error_title: 'Perdido en la Traducción',
     dreamer_error_desc: 'Parece que nuestra IA se ha perdido. ¡Por favor, intenta soñar de nuevo!',
+
+    // Deal Finder Page
+    deal_finder_page_title: 'Cazador de Precios Voy',
+    deal_finder_card_title: 'Cazador de Ofertas IA',
+    deal_finder_card_desc: 'Dime qué buscas y encontraré la mejor oferta de viaje para ti.',
+    deal_finder_placeholder: 'ej., Un viaje barato a la playa para el puente de septiembre',
+    deal_finder_button: 'Encontrar Mi Oferta',
+    deal_finder_error_title: 'Error de Búsqueda',
+    deal_finder_result_title: '¡Encontré una oferta para ti!',
+    deal_finder_book_button: 'Reservar Ahora',
   },
   fr: {
     // VoyaiClient & Header
@@ -636,6 +656,16 @@ const translations = {
     dreamer_generating_desc: 'Notre IA parcourt le monde pour trouver l\'endroit parfait pour vous. Un instant !',
     dreamer_error_title: 'Perdu dans la Traduction',
     dreamer_error_desc: 'Notre IA semble s\'être perdue. Veuillez réessayer de rêver !',
+
+    // Deal Finder Page
+    deal_finder_page_title: 'Chasseur de Prix Voy',
+    deal_finder_card_title: 'Chasseur de Deals IA',
+    deal_finder_card_desc: 'Dites-moi ce que vous cherchez, et je trouverai la meilleure offre de voyage pour vous.',
+    deal_finder_placeholder: 'ex: Un voyage pas cher à la plage pour le long week-end de septembre',
+    deal_finder_button: 'Trouver Mon Offre',
+    deal_finder_error_title: 'Erreur de Recherche',
+    deal_finder_result_title: 'J\'ai trouvé une offre pour vous !',
+    deal_finder_book_button: 'Réserver Maintenant',
   },
   de: {
     // VoyaiClient & Header
@@ -848,6 +878,16 @@ const translations = {
     dreamer_generating_desc: 'Unsere KI reist um die Welt, um den perfekten Ort für Sie zu finden. Bitte haben Sie einen Moment Geduld!',
     dreamer_error_title: 'In der Übersetzung verloren',
     dreamer_error_desc: 'Unsere KI scheint sich verirrt zu haben. Bitte versuchen Sie erneut zu träumen!',
+
+    // Deal Finder Page
+    deal_finder_page_title: 'Voy-Preisjäger',
+    deal_finder_card_title: 'KI-Angebotsjäger',
+    deal_finder_card_desc: 'Sagen Sie mir, was Sie suchen, und ich finde das beste Reiseangebot für Sie.',
+    deal_finder_placeholder: 'z.B. Ein günstiger Strandurlaub für das lange Wochenende im September',
+    deal_finder_button: 'Mein Angebot finden',
+    deal_finder_error_title: 'Suchfehler',
+    deal_finder_result_title: 'Ich habe ein Angebot für Sie gefunden!',
+    deal_finder_book_button: 'Jetzt buchen',
   },
 };
 

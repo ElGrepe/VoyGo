@@ -41,7 +41,7 @@ export default function DealFinder() {
         <div className="container flex h-14 items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl font-headline text-primary">Voy Price Hunter</span>
+            <span className="font-bold text-xl font-headline text-primary">{t('deal_finder_page_title')}</span>
           </div>
           <Link href="/">
             <Button variant="outline">
@@ -59,9 +59,9 @@ export default function DealFinder() {
                 <Bot className="h-8 w-8 text-primary" />
               </div>
             </div>
-            <CardTitle className="font-headline text-3xl">AI Deal Hunter</CardTitle>
+            <CardTitle className="font-headline text-3xl">{t('deal_finder_card_title')}</CardTitle>
             <CardDescription>
-              Tell me what you're looking for, and I'll find the best travel deal for you.
+              {t('deal_finder_card_desc')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -69,13 +69,13 @@ export default function DealFinder() {
               <Textarea
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="e.g., A cheap beach trip for the September long weekend"
+                placeholder={t('deal_finder_placeholder')}
                 className="min-h-[100px] text-base"
                 disabled={isLoading}
               />
             </div>
             <Button onClick={handleSearch} disabled={isLoading || !query.trim()} className="w-full text-lg py-6" variant="duo">
-              {isLoading ? <Spinner /> : <><Search className="mr-2"/> Find My Deal</>}
+              {isLoading ? <Spinner /> : <><Search className="mr-2"/> {t('deal_finder_button')}</>}
             </Button>
           </CardContent>
         </Card>
@@ -89,7 +89,7 @@ export default function DealFinder() {
         {error && (
             <Alert variant="destructive" className="mt-8 max-w-2xl mx-auto">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Search Error</AlertTitle>
+                <AlertTitle>{t('deal_finder_error_title')}</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
             </Alert>
         )}
@@ -97,7 +97,7 @@ export default function DealFinder() {
         {deal && (
           <Card className="mt-8 max-w-2xl mx-auto animate-in fade-in-50 slide-in-from-bottom-10 duration-500 shadow-xl rounded-2xl bg-card">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">I found a deal for you!</CardTitle>
+              <CardTitle className="font-headline text-2xl">{t('deal_finder_result_title')}</CardTitle>
               <CardDescription>{deal.reason}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -112,7 +112,7 @@ export default function DealFinder() {
                </div>
             </CardContent>
             <CardFooter>
-                <Button className="w-full" variant="duo">Book Now</Button>
+                <Button className="w-full" variant="duo">{t('deal_finder_book_button')}</Button>
             </CardFooter>
           </Card>
         )}
