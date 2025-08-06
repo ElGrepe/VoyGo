@@ -10,6 +10,20 @@ const translations = {
     dream_explorer_button: 'Dream Explorer',
     header_my_wallet: 'My Wallet',
 
+    // Home Page
+    home_hero_title: 'Your AI Travel Companion',
+    home_hero_subtitle: 'Plan your trips with personalized itineraries, find the best deals, and explore dream destinations, all with the power of AI.',
+    home_hero_cta: 'Start Planning Your Trip',
+    home_feature1_title: 'Personalized AI Itineraries',
+    home_feature1_desc: 'Stop planning, start exploring. Our AI crafts unique travel plans based on your interests, budget, and mood. From packed adventures to relaxed getaways, get a plan that feels like it was made just for you.',
+    home_feature2_title: 'AI Price Hunter',
+    home_feature2_desc: 'Looking for a deal? Tell our AI Price Hunter what you\'re dreaming of—like \'a cheap beach trip next month\'—and it will scour the web to find you the perfect, budget-friendly package.',
+    home_feature3_title: 'Dream Explorer',
+    home_feature3_desc: 'Feeling spontaneous? Let our AI generate a random, dream-like destination for you, complete with an evocative description, fun facts, and an AI-generated image to spark your wanderlust.',
+    home_feature4_title: 'Your \'Mi VOY\' Travel Wallet',
+    home_feature4_desc: 'Your profile is more than just a profile. It\'s your travel command center with your tickets, check-ins, integrated VoyCard, and a travel journal to remember every moment.',
+
+
     // ItineraryForm
     form_title: 'Create Your Dream Trip',
     form_step1_desc: 'Tell us where you want to go and we will create a personalized itinerary for you.',
@@ -208,6 +222,19 @@ const translations = {
     ai_price_hunter_button: 'Cazador de Precios IA',
     dream_explorer_button: 'Explorador de Sueños',
     header_my_wallet: 'Mi Cartera',
+
+    // Home Page
+    home_hero_title: 'Tu Compañero de Viaje IA',
+    home_hero_subtitle: 'Planifica tus viajes con itinerarios personalizados, encuentra las mejores ofertas y explora destinos de ensueño, todo con el poder de la IA.',
+    home_hero_cta: 'Empieza a Planificar tu Viaje',
+    home_feature1_title: 'Itinerarios Personalizados con IA',
+    home_feature1_desc: 'Deja de planificar, empieza a explorar. Nuestra IA crea planes de viaje únicos basados en tus intereses, presupuesto y estado de ánimo. Desde aventuras repletas de actividades hasta escapadas relajadas, obtén un plan que parece hecho solo para ti.',
+    home_feature2_title: 'Cazador de Precios IA',
+    home_feature2_desc: '¿Buscas una oferta? Dile a nuestro Cazador de Precios IA lo que sueñas, como "un viaje barato a la playa el próximo mes", y rastreará la web para encontrarte el paquete perfecto y económico.',
+    home_feature3_title: 'Explorador de Sueños',
+    home_feature3_desc: '¿Te sientes espontáneo? Deja que nuestra IA genere un destino de ensueño aleatorio para ti, con una descripción evocadora, datos curiosos y una imagen generada por IA para despertar tu pasión por viajar.',
+    home_feature4_title: 'Tu Cartera de Viaje "Mi VOY"',
+    home_feature4_desc: 'Tu perfil es más que solo un perfil. Es tu centro de mando de viajes con tus boletos, check-ins, VoyCard integrada y un diario de viaje para recordar cada momento.',
 
     // ItineraryForm
     form_title: 'Crea el viaje de tus sueños',
@@ -408,6 +435,19 @@ const translations = {
     dream_explorer_button: 'Explorateur de Rêves',
     header_my_wallet: 'Mon Portefeuille',
 
+    // Home Page
+    home_hero_title: 'Votre Compagnon de Voyage IA',
+    home_hero_subtitle: 'Planifiez vos voyages avec des itinéraires personnalisés, trouvez les meilleures offres et explorez des destinations de rêve, le tout grâce à la puissance de l\'IA.',
+    home_hero_cta: 'Commencez à Planifier Votre Voyage',
+    home_feature1_title: 'Itinéraires Personnalisés par IA',
+    home_feature1_desc: 'Arrêtez de planifier, commencez à explorer. Notre IA élabore des plans de voyage uniques en fonction de vos intérêts, de votre budget et de votre humeur. Des aventures bien remplies aux escapades relaxantes, obtenez un plan qui vous ressemble.',
+    home_feature2_title: 'Chasseur de Prix IA',
+    home_feature2_desc: 'À la recherche d\'une bonne affaire ? Dites à notre Chasseur de Prix IA ce dont vous rêvez, comme "un voyage pas cher à la plage le mois prochain", et il explorera le web pour vous trouver le forfait parfait et économique.',
+    home_feature3_title: 'Explorateur de Rêves',
+    home_feature3_desc: 'D\'humeur spontanée ? Laissez notre IA générer une destination de rêve aléatoire pour vous, avec une description évocatrice, des faits amusants et une image générée par IA pour éveiller votre envie de voyager.',
+    home_feature4_title: 'Votre Portefeuille de Voyage "Mi VOY"',
+    home_feature4_desc: 'Votre profil est plus qu\'un simple profil. C\'est votre centre de commande de voyage avec vos billets, vos enregistrements, votre VoyCard intégrée et un journal de voyage pour vous souvenir de chaque instant.',
+
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
     form_step1_desc: 'Dites-nous où vous voulez aller et nous créerons un itinéraire personnalisé pour vous.',
@@ -606,6 +646,19 @@ const translations = {
     ai_price_hunter_button: 'KI-Preisjäger',
     dream_explorer_button: 'Traum-Explorer',
     header_my_wallet: 'Meine Brieftasche',
+
+    // Home Page
+    home_hero_title: 'Ihr KI-Reisebegleiter',
+    home_hero_subtitle: 'Planen Sie Ihre Reisen mit personalisierten Reiserouten, finden Sie die besten Angebote und erkunden Sie Traumziele – alles mit der Kraft der KI.',
+    home_hero_cta: 'Beginnen Sie mit der Planung Ihrer Reise',
+    home_feature1_title: 'Personalisierte KI-Reiserouten',
+    home_feature1_desc: 'Hören Sie auf zu planen, fangen Sie an zu entdecken. Unsere KI erstellt einzigartige Reisepläne basierend auf Ihren Interessen, Ihrem Budget und Ihrer Stimmung. Von vollgepackten Abenteuern bis zu entspannten Ausflügen erhalten Sie einen Plan, der sich anfühlt, als wäre er nur für Sie gemacht.',
+    home_feature2_title: 'KI-Preisjäger',
+    home_feature2_desc: 'Suchen Sie ein Angebot? Sagen Sie unserem KI-Preisjäger, wovon Sie träumen – zum Beispiel "ein günstiger Strandurlaub nächsten Monat" – und er wird das Internet durchsuchen, um Ihnen das perfekte, preisgünstige Paket zu finden.',
+    home_feature3_title: 'Traum-Explorer',
+    home_feature3_desc: 'Fühlen Sie sich spontan? Lassen Sie unsere KI ein zufälliges, traumhaftes Reiseziel für Sie generieren, komplett mit einer evokativen Beschreibung, lustigen Fakten und einem KI-generierten Bild, um Ihre Reiselust zu wecken.',
+    home_feature4_title: 'Ihre "Mi VOY" Reisebrieftasche',
+    home_feature4_desc: 'Ihr Profil ist mehr als nur ein Profil. Es ist Ihr Reise-Kommandozentrum mit Ihren Tickets, Check-ins, integrierter VoyCard und einem Reisetagebuch, um jeden Moment festzuhalten.',
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',

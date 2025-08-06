@@ -22,7 +22,7 @@ import { VoyLogo } from "./icons/voy-logo";
 import { Country } from "@/lib/countries";
 import { ThemeToggle } from "./theme-toggle";
 
-const FeatureCard = ({ icon, title, description, image, reverse = false }: { icon: React.ReactNode, title: string, description: string, image: string, reverse?: boolean }) => {
+const FeatureCard = ({ icon, title, description, image, reverse = false, "data-ai-hint": dataAiHint }: { icon: React.ReactNode, title: string, description: string, image: string, reverse?: boolean, "data-ai-hint": string }) => {
     return (
         <Card className="overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl">
             <div className={`grid md:grid-cols-2 items-center gap-6 md:gap-12 ${reverse ? 'md:grid-flow-col-dense' : ''}`}>
@@ -40,6 +40,7 @@ const FeatureCard = ({ icon, title, description, image, reverse = false }: { ico
                         width={600}
                         height={400}
                         className="object-cover w-full h-full"
+                        data-ai-hint={dataAiHint}
                     />
                 </div>
             </div>
@@ -208,10 +209,10 @@ export default function VoyaiClient() {
             {!itinerary && !showItineraryForm && (
                 <section className="text-center py-12 md:py-24">
                     <VoyLogo className="h-16 w-16 mx-auto mb-4"/>
-                    <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 text-primary">Your AI Travel Companion</h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">Plan your trips with personalized itineraries, find the best deals, and explore dream destinations, all with the power of AI.</p>
+                    <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 text-primary">{t('home_hero_title')}</h1>
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">{t('home_hero_subtitle')}</p>
                     <Button onClick={handleShowForm} size="lg" variant="duo">
-                        Start Planning Your Trip <ArrowRight className="ml-2"/>
+                        {t('home_hero_cta')} <ArrowRight className="ml-2"/>
                     </Button>
                 </section>
             )}
@@ -268,30 +269,30 @@ export default function VoyaiClient() {
                  <section className="space-y-8 py-16">
                     <FeatureCard
                         icon={<Plane className="w-8 h-8 text-primary" />}
-                        title="Personalized AI Itineraries"
-                        description="Stop planning, start exploring. Our AI crafts unique travel plans based on your interests, budget, and mood. From packed adventures to relaxed getaways, get a plan that feels like it was made just for you."
+                        title={t('home_feature1_title')}
+                        description={t('home_feature1_desc')}
                         image="https://placehold.co/600x400.png"
                         data-ai-hint="planning trip map"
                     />
                      <FeatureCard
                         icon={<Sparkles className="w-8 h-8 text-primary" />}
-                        title="AI Price Hunter"
-                        description="Looking for a deal? Tell our AI Price Hunter what you're dreaming of—like 'a cheap beach trip next month'—and it will scour the web to find you the perfect, budget-friendly package."
+                        title={t('home_feature2_title')}
+                        description={t('home_feature2_desc')}
                         image="https://placehold.co/600x400.png"
                         data-ai-hint="woman celebrating cheap flight"
                         reverse
                     />
                      <FeatureCard
                         icon={<Compass className="w-8 h-8 text-primary" />}
-                        title="Dream Explorer"
-                        description="Feeling spontaneous? Let our AI generate a random, dream-like destination for you, complete with an evocative description, fun facts, and an AI-generated image to spark your wanderlust."
+                        title={t('home_feature3_title')}
+                        description={t('home_feature3_desc')}
                         image="https://placehold.co/600x400.png"
                         data-ai-hint="fantasy travel landscape"
                     />
                     <FeatureCard
                         icon={<Wallet className="w-8 h-8 text-primary" />}
-                        title="Your 'Mi VOY' Travel Wallet"
-                        description="Your profile is more than just a profile. It's your travel command center with your tickets, check-ins, integrated VoyCard, and a travel journal to remember every moment."
+                        title={t('home_feature4_title')}
+                        description={t('home_feature4_desc')}
                         image="https://placehold.co/600x400.png"
                         data-ai-hint="digital wallet phone"
                         reverse
