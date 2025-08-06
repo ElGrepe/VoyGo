@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import ItineraryForm from '@/components/itinerary-form';
 import ItineraryDisplay from '@/components/itinerary-display';
-import { Languages, PlusCircle, User, DollarSign, Plane, CloudSun, Sparkles } from 'lucide-react';
+import { Languages, PlusCircle, User, DollarSign, Plane, CloudSun, Sparkles, ArrowRight, Bot, Compass, Wallet } from 'lucide-react';
 import type { GeneratePersonalizedItineraryInput, GeneratePersonalizedItineraryOutput } from "@/ai/flows/generate-personalized-itinerary";
 import { handleGenerateItinerary, handleGetHotelSuggestions } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -17,12 +17,38 @@ import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
 import { HotelSuggestion } from "@/services/travel-api";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
-import { Card } from "./ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { VoyLogo } from "./icons/voy-logo";
 import { Country } from "@/lib/countries";
 import { ThemeToggle } from "./theme-toggle";
 
+const FeatureCard = ({ icon, title, description, image, reverse = false }: { icon: React.ReactNode, title: string, description: string, image: string, reverse?: boolean }) => {
+    return (
+        <Card className="overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl">
+            <div className={`grid md:grid-cols-2 items-center gap-6 md:gap-12 ${reverse ? 'md:grid-flow-col-dense' : ''}`}>
+                <div className="p-8 md:p-10">
+                    <div className="inline-block p-3 mb-4 bg-primary/10 rounded-full">
+                        {icon}
+                    </div>
+                    <h3 className="text-2xl font-bold font-headline mb-3">{title}</h3>
+                    <p className="text-muted-foreground">{description}</p>
+                </div>
+                 <div className={`h-64 md:h-full w-full ${reverse ? 'md:order-first' : ''}`}>
+                    <Image
+                        src={image}
+                        alt={title}
+                        width={600}
+                        height={400}
+                        className="object-cover w-full h-full"
+                    />
+                </div>
+            </div>
+        </Card>
+    )
+}
+
 export default function VoyaiClient() {
+  const [showItineraryForm, setShowItineraryForm] = useState(false);
   const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,6 +63,14 @@ export default function VoyaiClient() {
   const { setLanguage, t, language } = useLanguage();
   const { currency, setCurrency } = useCurrency();
   const resultsRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const handleShowForm = () => {
+    setShowItineraryForm(true);
+    setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
 
   const handleFetchHotels = async (destination: string) => {
     setIsHotelLoading(true);
@@ -83,7 +117,10 @@ export default function VoyaiClient() {
     setHotelSuggestions(null);
     setHotelError(null);
     setSelectedCountryForImage(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setShowItineraryForm(true);
+    setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
   }
 
   return (
@@ -168,8 +205,19 @@ export default function VoyaiClient() {
 
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8 md:py-12">
-            {!itinerary && (
-                <section className="py-12 md:py-24">
+            {!itinerary && !showItineraryForm && (
+                <section className="text-center py-12 md:py-24">
+                    <VoyLogo className="h-16 w-16 mx-auto mb-4"/>
+                    <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 text-primary">Your AI Travel Companion</h1>
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">Plan your trips with personalized itineraries, find the best deals, and explore dream destinations, all with the power of AI.</p>
+                    <Button onClick={handleShowForm} size="lg" variant="duo">
+                        Start Planning Your Trip <ArrowRight className="ml-2"/>
+                    </Button>
+                </section>
+            )}
+
+            {(showItineraryForm && !itinerary) && (
+                <section ref={formRef} className="py-12 md:py-16 scroll-mt-20">
                   <div className="container">
                      <Card className="p-8 grid md:grid-cols-2 gap-12 items-center overflow-hidden border-2 border-primary/10 shadow-xl rounded-2xl bg-card">
                        <div className="flex flex-col justify-center text-center md:text-left">
@@ -215,6 +263,42 @@ export default function VoyaiClient() {
                      </>
                 )}
             </div>
+            
+            {!itinerary && !showItineraryForm && (
+                 <section className="space-y-8 py-16">
+                    <FeatureCard
+                        icon={<Plane className="w-8 h-8 text-primary" />}
+                        title="Personalized AI Itineraries"
+                        description="Stop planning, start exploring. Our AI crafts unique travel plans based on your interests, budget, and mood. From packed adventures to relaxed getaways, get a plan that feels like it was made just for you."
+                        image="https://placehold.co/600x400.png"
+                        data-ai-hint="planning trip map"
+                    />
+                     <FeatureCard
+                        icon={<Sparkles className="w-8 h-8 text-primary" />}
+                        title="AI Price Hunter"
+                        description="Looking for a deal? Tell our AI Price Hunter what you're dreaming of—like 'a cheap beach trip next month'—and it will scour the web to find you the perfect, budget-friendly package."
+                        image="https://placehold.co/600x400.png"
+                        data-ai-hint="woman celebrating cheap flight"
+                        reverse
+                    />
+                     <FeatureCard
+                        icon={<Compass className="w-8 h-8 text-primary" />}
+                        title="Dream Explorer"
+                        description="Feeling spontaneous? Let our AI generate a random, dream-like destination for you, complete with an evocative description, fun facts, and an AI-generated image to spark your wanderlust."
+                        image="https://placehold.co/600x400.png"
+                        data-ai-hint="fantasy travel landscape"
+                    />
+                    <FeatureCard
+                        icon={<Wallet className="w-8 h-8 text-primary" />}
+                        title="Your 'Mi VOY' Travel Wallet"
+                        description="Your profile is more than just a profile. It's your travel command center with your tickets, check-ins, integrated VoyCard, and a travel journal to remember every moment."
+                        image="https://placehold.co/600x400.png"
+                        data-ai-hint="digital wallet phone"
+                        reverse
+                    />
+                 </section>
+            )}
+
         </div>
       </main>
       
