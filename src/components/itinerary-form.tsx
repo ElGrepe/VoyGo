@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar as CalendarIcon, Heart, ArrowLeft, Building, Globe, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon, Heart, ArrowLeft, Building, Globe, Plane, Car } from "lucide-react";
 import type { GeneratePersonalizedItineraryInput } from "@/ai/flows/generate-personalized-itinerary";
 import { Spinner } from "./ui/spinner";
 import { useState, useEffect } from "react";
@@ -29,6 +29,7 @@ import HotelSuggestions from "./hotel-suggestions";
 import { HotelSuggestion } from "@/services/travel-api";
 import CountryInfoCard from "./country-info-card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 
 
 const formSchema = z.object({
@@ -38,6 +39,9 @@ const formSchema = z.object({
       from: z.date({ required_error: "A start date is required."}),
       to: z.date({ required_error: "An end date is required."}),
   }).optional(),
+  transportMode: z.enum(["flight_bus", "car"], {
+    required_error: "You need to select a transportation mode.",
+  }),
   preferences: z.string().optional(),
 });
 
@@ -65,6 +69,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
             country: "",
             city: "",
             travelDates: undefined,
+            transportMode: "flight_bus",
             preferences: "",
         },
     });
@@ -101,8 +106,8 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
   }
 
   const handleNextStep = () => {
-    form.trigger(["country", "city", "travelDates"]);
-    const isStepValid = !form.getFieldState("country").invalid && !form.getFieldState("city").invalid && !form.getFieldState("travelDates").invalid;
+    form.trigger(["country", "city", "travelDates", "transportMode"]);
+    const isStepValid = !form.getFieldState("country").invalid && !form.getFieldState("city").invalid && !form.getFieldState("travelDates").invalid && !form.getFieldState("transportMode").invalid;
 
     if (isStepValid) {
       const values = form.getValues();
@@ -139,14 +144,14 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
             <div className="space-y-6">
                 <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                 <AccordionItem value="item-1" className="border-none">
-                    <AccordionTrigger className="font-semibold text-lg p-0 hover:no-underline">Destination</AccordionTrigger>
+                    <AccordionTrigger className="font-semibold text-lg p-0 hover:no-underline">{t('form_destination_label')}</AccordionTrigger>
                     <AccordionContent className="pt-4 space-y-4">
                     <FormField
                         control={form.control}
                         name="country"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>{t('form_destination_label')}</FormLabel>
+                            <FormLabel>{t('form_country_label')}</FormLabel>
                             <div className="relative">
                             <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <Select onValueChange={handleCountryChange} defaultValue={field.value}>
@@ -248,6 +253,49 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                     )}
                 />
 
+                 <FormField
+                  control={form.control}
+                  name="transportMode"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>{t('form_transport_mode_label')}</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="grid grid-cols-2 gap-4"
+                        >
+                          <FormItem>
+                            <FormControl>
+                                <RadioGroupItem value="flight_bus" id="flight_bus" className="peer sr-only" />
+                            </FormControl>
+                            <FormLabel
+                              htmlFor="flight_bus"
+                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                            >
+                              <Plane className="mb-3 h-6 w-6" />
+                              {t('form_transport_mode_flight_bus')}
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem>
+                            <FormControl>
+                                <RadioGroupItem value="car" id="car" className="peer sr-only"/>
+                            </FormControl>
+                             <FormLabel
+                              htmlFor="car"
+                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                            >
+                              <Car className="mb-3 h-6 w-6" />
+                              {t('form_transport_mode_car')}
+                            </FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <Button type="button" onClick={handleNextStep} variant="duo" className="w-full text-lg py-6" disabled={isHotelLoading}>
                     {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
                 </Button>
@@ -309,3 +357,4 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     </Form>
   );
 }
+
