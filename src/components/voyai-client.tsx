@@ -279,7 +279,7 @@ export default function VoyaiClient() {
                         title={t('home_feature2_title')}
                         description={t('home_feature2_desc')}
                         image="https://placehold.co/600x400.png"
-                        data-ai-hint="woman celebrating cheap flight"
+                        data-ai-hint="celebrating cheap flight"
                         reverse
                     />
                      <FeatureCard
