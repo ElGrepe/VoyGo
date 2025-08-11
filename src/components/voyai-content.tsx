@@ -82,7 +82,7 @@ export default function VoyaiContent() {
                         {t('home_hero_subtitle')}
                     </p>
                     <div className="flex justify-center md:justify-start">
-                        <Link href="/">
+                        <Link href="/planner">
                              <Button variant="duo" size="lg" className="text-lg font-bold font-body">{t('home_hero_cta')}</Button>
                         </Link>
                     </div>
@@ -104,13 +104,13 @@ export default function VoyaiContent() {
                         icon={<Building className="h-6 w-6 text-primary" />} 
                         title={t('feature_card_hotels_title')}
                         description={t('feature_card_hotels_desc')}
-                        href="/"
+                        href="/planner"
                     />
                      <FeatureCard 
                         icon={<Bot className="h-6 w-6 text-primary" />} 
                         title={t('feature_card_ai_title')}
                         description={t('feature_card_ai_desc')}
-                        href="/"
+                        href="/planner"
                     />
                     <FeatureCard 
                         icon={<CheckCircle className="h-6 w-6 text-primary" />} 
@@ -128,19 +128,19 @@ export default function VoyaiContent() {
                         image="https://placehold.co/400x300.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
-                        href="/"
+                        href="/planner"
                     />
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
-                        href="/"
+                        href="/planner"
                     />
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
-                        href="/"
+                        href="/planner"
                     />
                 </div>
             </section>

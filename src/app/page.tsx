@@ -1,9 +1,9 @@
-import VoyaiClient from '@/components/voyai-client';
+import HomeClient from '@/components/home-client';
 
 export default function Home() {
   return (
     <main>
-      <VoyaiClient />
+      <HomeClient />
     </main>
   );
 }
