@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Plane, Building, Bot, CheckCircle } from 'lucide-react';
+import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2 } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -51,15 +51,15 @@ export default function VoyaiContent() {
             <VoyLogo className="h-7 w-7 text-primary" />
             <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
           </Link>
-          <nav className="flex-1 items-center space-x-6 hidden md:flex">
-             <Link href="#">
-                <Button variant="ghost" className="font-body">{t('header_features')}</Button>
+          <nav className="flex-1 items-center space-x-2 hidden md:flex">
+             <Link href="/deals">
+                <Button variant="ghost" className="font-body gap-2"><Sparkles className="h-4 w-4"/>{t('ai_price_hunter_button')}</Button>
              </Link>
-             <Link href="#">
-                <Button variant="ghost" className="font-body">{t('header_destinations')}</Button>
+             <Link href="/dreamer">
+                <Button variant="ghost" className="font-body gap-2"><Wand2 className="h-4 w-4"/>{t('dream_explorer_button')}</Button>
              </Link>
-             <Link href="#">
-                <Button variant="ghost" className="font-body">{t('header_help')}</Button>
+             <Link href="/profile">
+                <Button variant="ghost" className="font-body gap-2"><User className="h-4 w-4"/>{t('header_my_wallet')}</Button>
              </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
