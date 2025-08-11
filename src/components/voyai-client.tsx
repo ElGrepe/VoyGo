@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import { Plane, Building, Bot, CheckCircle } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
@@ -14,8 +13,8 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
         <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 mb-4">
             {icon}
         </div>
-        <h3 className="text-lg font-bold mb-2">{title}</h3>
-        <p className="text-muted-foreground text-sm">{description}</p>
+        <h3 className="text-lg font-headline font-bold mb-2">{title}</h3>
+        <p className="text-muted-foreground text-sm font-body">{description}</p>
     </Link>
 );
 
@@ -31,8 +30,8 @@ const DestinationCard = ({ image, name, description, href }: { image: string, na
                 data-ai-hint={`${name.toLowerCase()} city`}
             />
         </div>
-        <h3 className="text-xl font-bold">{name}</h3>
-        <p className="text-muted-foreground mt-1">{description}</p>
+        <h3 className="text-xl font-headline font-bold">{name}</h3>
+        <p className="text-muted-foreground mt-1 font-body">{description}</p>
     </Link>
 );
 
@@ -40,27 +39,27 @@ const DestinationCard = ({ image, name, description, href }: { image: string, na
 export default function VoyaiClient() {
   
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground font-sans">
+    <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm">
         <div className="container flex h-20 items-center justify-between">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <VoyLogo className="h-7 w-7 text-primary" />
-            <span className="font-bold text-2xl hidden sm:inline-block">VoyGo</span>
+            <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
           </Link>
           <nav className="flex-1 items-center space-x-6 hidden md:flex">
              <Link href="#">
-                <Button variant="ghost">Features</Button>
+                <Button variant="ghost" className="font-body">Features</Button>
              </Link>
              <Link href="#">
-                <Button variant="ghost">Destinations</Button>
+                <Button variant="ghost" className="font-body">Destinations</Button>
              </Link>
              <Link href="#">
-                <Button variant="ghost">Help</Button>
+                <Button variant="ghost" className="font-body">Help</Button>
              </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link href="/profile">
-                <Button variant="default" size="lg" className="font-bold">Signin</Button>
+                <Button variant="default" size="lg" className="font-bold font-body">Signin</Button>
             </Link>
           </div>
         </div>
@@ -71,13 +70,13 @@ export default function VoyaiClient() {
             
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6 text-center md:text-left">
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter">Travel made easy</h1>
-                    <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0">
+                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter font-headline">Travel made easy</h1>
+                    <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-body">
                         Plan and book your next trip with ease
                     </p>
                     <div className="flex justify-center md:justify-start">
                         <Link href="/">
-                             <Button variant="duo" size="lg" className="text-lg font-bold">Get started</Button>
+                             <Button variant="duo" size="lg" className="text-lg font-bold font-body">Get started</Button>
                         </Link>
                     </div>
                 </div>
@@ -97,31 +96,31 @@ export default function VoyaiClient() {
                      <FeatureCard 
                         icon={<Building className="h-6 w-6 text-primary" />} 
                         title="Find Hotels"
-                        description="Choose from a wide selectiof of hotels worldwide"
+                        description="Choose from a wide selection of hotels worldwide"
                         href="/"
                     />
                      <FeatureCard 
                         icon={<Bot className="h-6 w-6 text-primary" />} 
                         title="Appäre AI"
-                        description="A provides l'elps and recorrends-tions for your trip"
+                        description="AI provides help and recommendations for your trip"
                         href="/"
                     />
                     <FeatureCard 
                         icon={<CheckCircle className="h-6 w-6 text-primary" />} 
                         title="Track your trip"
-                        description="View your flineran- and receive travel updates"
+                        description="View your itinerary and receive travel updates"
                         href="/profile"
                     />
                 </div>
             </section>
 
              <section>
-                <h2 className="text-4xl font-bold text-center mb-12">Popular Destinations</h2>
+                <h2 className="text-4xl font-bold text-center mb-12 font-headline">Popular Destinations</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
                         name="Paris"
-                        description="Find the best deals on flights to your destinastion."
+                        description="Find the best deals on flights to your destination."
                         href="/"
                     />
                     <DestinationCard
@@ -133,7 +132,7 @@ export default function VoyaiClient() {
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
                         name="New York"
-                        description="View your itinerary and receive travel udates"
+                        description="View your itinerary and receive travel updates"
                         href="/"
                     />
                 </div>
@@ -143,7 +142,7 @@ export default function VoyaiClient() {
 
       <footer className="py-6 md:px-8 md:py-0 bg-muted/50 mt-12">
         <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
+          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left font-body">
             Built by Voy. Your AI-powered travel partner.
           </p>
         </div>

@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 import { fontFamily } from "tailwindcss/defaultTheme"
 
@@ -20,7 +21,9 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+        sans: ["var(--font-inter)", ...fontFamily.sans],
+        body: ["var(--font-inter)", ...fontFamily.sans],
+        headline: ["var(--font-poppins)", ...fontFamily.sans],
       },
       colors: {
         border: 'hsl(var(--border))',
