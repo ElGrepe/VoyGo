@@ -9,6 +9,10 @@ const translations = {
     ai_price_hunter_button: 'AI Price Hunter',
     dream_explorer_button: 'Dream Explorer',
     header_my_wallet: 'My Wallet',
+    header_features: 'Features',
+    header_destinations: 'Destinations',
+    header_help: 'Help',
+    header_signin: 'Signin',
 
     // Home Page
     home_hero_title: 'Your AI Travel Companion',
@@ -22,6 +26,21 @@ const translations = {
     home_feature3_desc: 'Feeling spontaneous? Let our AI generate a random, dream-like destination for you, complete with an evocative description, fun facts, and an AI-generated image to spark your wanderlust.',
     home_feature4_title: 'Your \'Mi VOY\' Travel Wallet',
     home_feature4_desc: 'Your profile is more than just a profile. It\'s your travel command center with your tickets, check-ins, integrated VoyCard, and a travel journal to remember every moment.',
+    feature_card_flights_title: 'Book Flights',
+    feature_card_flights_desc: 'Find the best deals on flights to your destination',
+    feature_card_hotels_title: 'Find Hotels',
+    feature_card_hotels_desc: 'Choose from a wide selection of hotels worldwide',
+    feature_card_ai_title: 'AI Itinerary',
+    feature_card_ai_desc: 'AI provides help and recommendations for your trip',
+    feature_card_track_title: 'Track your trip',
+    feature_card_track_desc: 'View your itinerary and receive travel updates',
+    popular_destinations_title: 'Popular Destinations',
+    destination_paris_name: 'Paris',
+    destination_paris_desc: 'Find the best deals on flights to your destination.',
+    destination_tokyo_name: 'Tokyo',
+    destination_tokyo_desc: 'Choose from a wide selection of hotels worldwide.',
+    destination_new_york_name: 'New York',
+    destination_new_york_desc: 'View your itinerary and receive travel updates',
 
 
     // ItineraryForm
@@ -236,6 +255,10 @@ const translations = {
     ai_price_hunter_button: 'Cazador de Precios IA',
     dream_explorer_button: 'Explorador de Sueños',
     header_my_wallet: 'Mi Cartera',
+    header_features: 'Funciones',
+    header_destinations: 'Destinos',
+    header_help: 'Ayuda',
+    header_signin: 'Acceder',
 
     // Home Page
     home_hero_title: 'Tu Compañero de Viaje IA',
@@ -249,6 +272,22 @@ const translations = {
     home_feature3_desc: '¿Te sientes espontáneo? Deja que nuestra IA genere un destino de ensueño aleatorio para ti, con una descripción evocadora, datos curiosos y una imagen generada por IA para despertar tu pasión por viajar.',
     home_feature4_title: 'Tu Cartera de Viaje "Mi VOY"',
     home_feature4_desc: 'Tu perfil es más que solo un perfil. Es tu centro de mando de viajes con tus boletos, check-ins, VoyCard integrada y un diario de viaje para recordar cada momento.',
+    feature_card_flights_title: 'Reservar Vuelos',
+    feature_card_flights_desc: 'Encuentra las mejores ofertas de vuelos a tu destino',
+    feature_card_hotels_title: 'Encontrar Hoteles',
+    feature_card_hotels_desc: 'Elige entre una amplia selección de hoteles en todo el mundo',
+    feature_card_ai_title: 'Itinerario con IA',
+    feature_card_ai_desc: 'La IA te ofrece ayuda y recomendaciones para tu viaje',
+    feature_card_track_title: 'Sigue tu viaje',
+    feature_card_track_desc: 'Consulta tu itinerario y recibe actualizaciones de tu viaje',
+    popular_destinations_title: 'Destinos Populares',
+    destination_paris_name: 'París',
+    destination_paris_desc: 'Encuentra las mejores ofertas de vuelos a tu destino.',
+    destination_tokyo_name: 'Tokio',
+    destination_tokyo_desc: 'Elige entre una amplia selección de hoteles en todo el mundo.',
+    destination_new_york_name: 'Nueva York',
+    destination_new_york_desc: 'Consulta tu itinerario y recibe actualizaciones de tu viaje',
+
 
     // ItineraryForm
     form_title: 'Crea el viaje de tus sueños',
@@ -462,6 +501,11 @@ const translations = {
     ai_price_hunter_button: 'Chasseur de Prix IA',
     dream_explorer_button: 'Explorateur de Rêves',
     header_my_wallet: 'Mon Portefeuille',
+    header_features: 'Fonctionnalités',
+    header_destinations: 'Destinations',
+    header_help: 'Aide',
+    header_signin: 'Se connecter',
+
 
     // Home Page
     home_hero_title: 'Votre Compagnon de Voyage IA',
@@ -475,6 +519,21 @@ const translations = {
     home_feature3_desc: 'D\'humeur spontanée ? Laissez notre IA générer une destination de rêve aléatoire pour vous, avec une description évocatrice, des faits amusants et une image générée par IA pour éveiller votre envie de voyager.',
     home_feature4_title: 'Votre Portefeuille de Voyage "Mi VOY"',
     home_feature4_desc: 'Votre profil est plus qu\'un simple profil. C\'est votre centre de commande de voyage avec vos billets, vos enregistrements, votre VoyCard intégrée et un journal de voyage pour vous souvenir de chaque instant.',
+    feature_card_flights_title: 'Réserver des vols',
+    feature_card_flights_desc: 'Trouvez les meilleures offres sur les vols vers votre destination',
+    feature_card_hotels_title: 'Trouver des hôtels',
+    feature_card_hotels_desc: 'Choisissez parmi une large sélection d\'hôtels dans le monde entier',
+    feature_card_ai_title: 'Itinéraire IA',
+    feature_card_ai_desc: 'L\'IA fournit aide et recommandations pour votre voyage',
+    feature_card_track_title: 'Suivez votre voyage',
+    feature_card_track_desc: 'Consultez votre itinéraire et recevez les mises à jour de votre voyage',
+    popular_destinations_title: 'Destinations populaires',
+    destination_paris_name: 'Paris',
+    destination_paris_desc: 'Trouvez les meilleures offres sur les vols vers votre destination.',
+    destination_tokyo_name: 'Tokyo',
+    destination_tokyo_desc: 'Choisissez parmi une large sélection d\'hôtels dans le monde entier.',
+    destination_new_york_name: 'New York',
+    destination_new_york_desc: 'Consultez votre itinéraire et recevez les mises à jour de votre voyage',
 
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
@@ -688,6 +747,10 @@ const translations = {
     ai_price_hunter_button: 'KI-Preisjäger',
     dream_explorer_button: 'Traum-Explorer',
     header_my_wallet: 'Meine Brieftasche',
+    header_features: 'Funktionen',
+    header_destinations: 'Reiseziele',
+    header_help: 'Hilfe',
+    header_signin: 'Anmelden',
 
     // Home Page
     home_hero_title: 'Ihr KI-Reisebegleiter',
@@ -701,6 +764,22 @@ const translations = {
     home_feature3_desc: 'Fühlen Sie sich spontan? Lassen Sie unsere KI ein zufälliges, traumhaftes Reiseziel für Sie generieren, komplett mit einer evokativen Beschreibung, lustigen Fakten und einem KI-generierten Bild, um Ihre Reiselust zu wecken.',
     home_feature4_title: 'Ihre "Mi VOY" Reisebrieftasche',
     home_feature4_desc: 'Ihr Profil ist mehr als nur ein Profil. Es ist Ihr Reise-Kommandozentrum mit Ihren Tickets, Check-ins, integrierter VoyCard und einem Reisetagebuch, um jeden Moment festzuhalten.',
+    feature_card_flights_title: 'Flüge buchen',
+    feature_card_flights_desc: 'Finden Sie die besten Angebote für Flüge zu Ihrem Reiseziel',
+    feature_card_hotels_title: 'Hotels finden',
+    feature_card_hotels_desc: 'Wählen Sie aus einer großen Auswahl an Hotels weltweit',
+    feature_card_ai_title: 'KI-Reiseroute',
+    feature_card_ai_desc: 'KI bietet Hilfe und Empfehlungen für Ihre Reise',
+    feature_card_track_title: 'Verfolgen Sie Ihre Reise',
+    feature_card_track_desc: 'Sehen Sie sich Ihre Reiseroute an und erhalten Sie Reise-Updates',
+    popular_destinations_title: 'Beliebte Reiseziele',
+    destination_paris_name: 'Paris',
+    destination_paris_desc: 'Finden Sie die besten Angebote für Flüge zu Ihrem Reiseziel.',
+    destination_tokyo_name: 'Tokio',
+    destination_tokyo_desc: 'Wählen Sie aus einer großen Auswahl an Hotels weltweit.',
+    destination_new_york_name: 'New York',
+    destination_new_york_desc: 'Sehen Sie sich Ihre Reiseroute an und erhalten Sie Reise-Updates',
+
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',

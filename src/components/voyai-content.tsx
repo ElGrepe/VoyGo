@@ -53,20 +53,20 @@ export default function VoyaiContent() {
           </Link>
           <nav className="flex-1 items-center space-x-6 hidden md:flex">
              <Link href="#">
-                <Button variant="ghost" className="font-body">Features</Button>
+                <Button variant="ghost" className="font-body">{t('header_features')}</Button>
              </Link>
              <Link href="#">
-                <Button variant="ghost" className="font-body">Destinations</Button>
+                <Button variant="ghost" className="font-body">{t('header_destinations')}</Button>
              </Link>
              <Link href="#">
-                <Button variant="ghost" className="font-body">Help</Button>
+                <Button variant="ghost" className="font-body">{t('header_help')}</Button>
              </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <LanguageSelector />
             <ThemeToggle />
             <Link href="/profile">
-                <Button variant="default" size="lg" className="font-bold font-body">Signin</Button>
+                <Button variant="default" size="lg" className="font-bold font-body">{t('header_signin')}</Button>
             </Link>
           </div>
         </div>
@@ -96,50 +96,50 @@ export default function VoyaiContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     <FeatureCard 
                         icon={<Plane className="h-6 w-6 text-primary" />} 
-                        title="Book Flights"
-                        description="Find the best deals on flights to your destination"
+                        title={t('feature_card_flights_title')}
+                        description={t('feature_card_flights_desc')}
                         href="/deals"
                     />
                      <FeatureCard 
                         icon={<Building className="h-6 w-6 text-primary" />} 
-                        title="Find Hotels"
-                        description="Choose from a wide selection of hotels worldwide"
+                        title={t('feature_card_hotels_title')}
+                        description={t('feature_card_hotels_desc')}
                         href="/"
                     />
                      <FeatureCard 
                         icon={<Bot className="h-6 w-6 text-primary" />} 
-                        title="AI Itinerary"
-                        description="AI provides help and recommendations for your trip"
+                        title={t('feature_card_ai_title')}
+                        description={t('feature_card_ai_desc')}
                         href="/"
                     />
                     <FeatureCard 
                         icon={<CheckCircle className="h-6 w-6 text-primary" />} 
-                        title="Track your trip"
-                        description="View your itinerary and receive travel updates"
+                        title={t('feature_card_track_title')}
+                        description={t('feature_card_track_desc')}
                         href="/profile"
                     />
                 </div>
             </section>
 
              <section>
-                <h2 className="text-4xl font-bold text-center mb-12 font-headline">Popular Destinations</h2>
+                <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
-                        name="Paris"
-                        description="Find the best deals on flights to your destination."
+                        name={t('destination_paris_name')}
+                        description={t('destination_paris_desc')}
                         href="/"
                     />
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
-                        name="Tokyo"
-                        description="Choose from a wide selection of hotels worldwide."
+                        name={t('destination_tokyo_name')}
+                        description={t('destination_tokyo_desc')}
                         href="/"
                     />
                     <DestinationCard
                         image="https://placehold.co/400x300.png"
-                        name="New York"
-                        description="View your itinerary and receive travel updates"
+                        name={t('destination_new_york_name')}
+                        description={t('destination_new_york_desc')}
                         href="/"
                     />
                 </div>
