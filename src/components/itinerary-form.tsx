@@ -140,7 +140,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         {step === 1 && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-in fade-in-50 duration-500">
                 <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                 <AccordionItem value="item-1" className="border-none">
                     <AccordionTrigger className="font-semibold text-lg p-0 hover:no-underline">{t('form_destination_label')}</AccordionTrigger>
@@ -357,3 +357,4 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
   );
 }
 
+    

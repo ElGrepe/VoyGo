@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Compass, Sparkles, User } from 'lucide-react';
+import { Compass, User } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -155,13 +155,13 @@ export default function VoyaiClient() {
       
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8 md:py-12">
-            <div className={`grid grid-cols-1 ${itinerary ? '' : 'lg:grid-cols-2'} gap-12 items-start`}>
+            <div className={`grid grid-cols-1 ${itinerary ? 'lg:grid-cols-1' : 'lg:grid-cols-2'} gap-12 items-start`}>
                 {itinerary ? (
                      <div className="lg:sticky lg:top-24">
                        <Card className="shadow-xl bg-card">
                            <CardHeader>
                                <CardTitle className="font-headline text-3xl flex items-center gap-2">
-                                  <Compass className="text-accent"/>
+                                  <Compass className="text-primary"/>
                                   {t('your_trip_title')}
                                </CardTitle>
                                <CardDescription>
@@ -206,7 +206,7 @@ export default function VoyaiClient() {
                     </>
                 )}
                 
-                <div ref={resultsRef} className="scroll-mt-24 lg:col-span-2">
+                <div ref={resultsRef} className={`scroll-mt-24 ${itinerary ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
                   <ItineraryDisplay itinerary={itinerary} isLoading={isLoading} error={error} />
                 </div>
             </div>
@@ -224,3 +224,5 @@ export default function VoyaiClient() {
     </div>
   );
 }
+
+    

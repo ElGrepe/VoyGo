@@ -55,7 +55,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
 
   if (!itinerary || !itinerary.dailyItinerary || itinerary.dailyItinerary.length === 0) {
     return (
-       <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-xl h-[60vh]">
+       <div className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed rounded-xl h-[60vh] bg-card">
         <Info className="h-12 w-12 text-muted-foreground mb-4" />
         <h3 className="text-xl font-semibold mb-2 font-headline">{t('itinerary_awaits_title')}</h3>
         <p className="text-muted-foreground">{t('itinerary_awaits_subtitle')}</p>
@@ -66,37 +66,39 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
   const { dailyItinerary, flightSuggestions, hotelSuggestions, carRentalSuggestions } = itinerary;
 
   return (
-    <Tabs defaultValue="itinerary" className="w-full">
-      <div className="flex justify-between items-center mb-4">
-         <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
-        <TabsList>
-          <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>{t('itinerary_tab')}</TabsTrigger>
-          <TabsTrigger value="map" disabled={mapPoints.length === 0}><MapIcon className="w-4 h-4 mr-2"/>{t('map_tab')}</TabsTrigger>
-        </TabsList>
-      </div>
-      
-      <TabsContent value="itinerary">
-        <div className="space-y-8">
-            <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
-            {dailyItinerary.map((day: ItineraryDay, index: number) => (
-                <DayCard key={index} day={day} index={index} />
-            ))}
-            </Accordion>
-
-            <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
-            <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
-            <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
-            <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
-            </div>
+    <div className="animate-in fade-in-50 duration-500">
+        <Tabs defaultValue="itinerary" className="w-full">
+        <div className="flex justify-between items-center mb-4">
+            <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>
+            <TabsList>
+            <TabsTrigger value="itinerary"><List className="w-4 h-4 mr-2"/>{t('itinerary_tab')}</TabsTrigger>
+            <TabsTrigger value="map" disabled={mapPoints.length === 0}><MapIcon className="w-4 h-4 mr-2"/>{t('map_tab')}</TabsTrigger>
+            </TabsList>
         </div>
-      </TabsContent>
+        
+        <TabsContent value="itinerary">
+            <div className="space-y-8">
+                <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
+                {dailyItinerary.map((day: ItineraryDay, index: number) => (
+                    <DayCard key={index} day={day} index={index} />
+                ))}
+                </Accordion>
 
-       <TabsContent value="map">
-         <Card className="h-[calc(100vh-220px)] w-full overflow-hidden rounded-lg shadow-md">
-            <MapDisplay points={mapPoints} />
-         </Card>
-      </TabsContent>
-    </Tabs>
+                <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
+                <SuggestionSection title={t('flight_suggestions_title')} icon={<Plane className="h-6 w-6 text-primary" />} suggestions={flightSuggestions} renderItem={item => `${item.airline} - ${item.price} (${item.details})`} />
+                <SuggestionSection title={t('hotel_suggestions_title')} icon={<Hotel className="h-6 w-6 text-primary" />} suggestions={hotelSuggestions} renderItem={item => `${item.name} (${item.type}) - ${item.price}`} />
+                <SuggestionSection title={t('car_suggestions_title')} icon={<Car className="h-6 w-6 text-primary" />} suggestions={carRentalSuggestions} renderItem={item => `${item.company} (${item.type}) - ${item.price}`} />
+                </div>
+            </div>
+        </TabsContent>
+
+        <TabsContent value="map">
+            <Card className="h-[calc(100vh-220px)] w-full overflow-hidden rounded-lg shadow-md">
+                <MapDisplay points={mapPoints} />
+            </Card>
+        </TabsContent>
+        </Tabs>
+    </div>
 
   );
 }
@@ -104,7 +106,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
 const SuggestionSection = ({ title, icon, suggestions, renderItem }: { title: string, icon: React.ReactNode, suggestions: any[], renderItem: (item: any) => string }) => {
     if (!suggestions || suggestions.length === 0) return null;
     return (
-        <Card>
+        <Card className="shadow-lg">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-headline">
                     {icon}
@@ -145,3 +147,5 @@ const LoadingSkeleton = () => (
       </div>
   </div>
 );
+
+    
