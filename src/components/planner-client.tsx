@@ -12,6 +12,8 @@ import type { HotelSuggestion } from "@/services/travel-api";
 import { useLanguage } from "@/context/language-context";
 import { Country } from "@/lib/countries";
 import TourGuideChat from "./tour-guide-chat";
+import { VoyLogo } from "./icons/voy-logo";
+import Link from "next/link";
 
 export default function PlannerClient() {
     const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -64,11 +66,24 @@ export default function PlannerClient() {
     }
 
   return (
-    <div className="relative min-h-screen font-body">
+    <div className="relative min-h-screen font-body bg-background-light">
+      <header className="sticky top-0 z-50 w-full border-b bg-card">
+            <div className="container flex h-14 items-center justify-between">
+                <Link href="/" className="mr-4 flex items-center">
+                    <VoyLogo className="h-6 w-6 mr-2 text-primary" />
+                    <span className="font-bold text-xl font-headline text-primary">VoyGo</span>
+                </Link>
+                <Link href="/profile">
+                    <Button variant="outline">
+                        {t('profile_page_title')}
+                    </Button>
+                </Link>
+            </div>
+        </header>
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4 xl:col-span-3">
-                <div className="p-6 bg-card rounded-lg shadow-lg border">
+                <div className="p-6 bg-card rounded-lg shadow-xl border">
                     {itinerary ? (
                          <div className="text-center">
                             <h2 className="text-2xl font-bold font-headline mb-4">{t('your_trip_title')}</h2>
