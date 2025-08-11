@@ -105,11 +105,10 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
     onGenerate(formattedData);
   }
 
-  const handleNextStep = () => {
-    form.trigger(["country", "city", "travelDates", "transportMode"]);
-    const isStepValid = !form.getFieldState("country").invalid && !form.getFieldState("city").invalid && !form.getFieldState("travelDates").invalid && !form.getFieldState("transportMode").invalid;
+  const handleNextStep = async () => {
+    const isValid = await form.trigger(["country", "city", "travelDates", "transportMode"]);
 
-    if (isStepValid) {
+    if (isValid) {
       const values = form.getValues();
       const countryObj = countries.find(c => c.nameKey === values.country);
       const destination = `${t(values.city as any)}, ${t(countryObj?.nameKey as any) || values.country}`;
@@ -215,7 +214,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                         <PopoverTrigger asChild>
                             <FormControl>
                             <Button
-                                variant={"duo-secondary"}
+                                variant={"outline"}
                                 className={cn(
                                 "pl-3 text-left font-normal normal-case h-10 w-full justify-start",
                                 !field.value?.from && "text-muted-foreground"
@@ -271,7 +270,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             </FormControl>
                             <FormLabel
                               htmlFor="flight_bus"
-                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
                             >
                               <Plane className="mb-3 h-6 w-6" />
                               {t('form_transport_mode_flight_bus')}
@@ -283,7 +282,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                             </FormControl>
                              <FormLabel
                               htmlFor="car"
-                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                              className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
                             >
                               <Car className="mb-3 h-6 w-6" />
                               {t('form_transport_mode_car')}
@@ -296,7 +295,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                   )}
                 />
 
-                <Button type="button" onClick={handleNextStep} variant="duo" className="w-full text-lg py-6" disabled={isHotelLoading}>
+                <Button type="button" onClick={handleNextStep} variant="primary" className="w-full text-lg py-6" disabled={isHotelLoading}>
                     {isHotelLoading ? <Spinner /> : <>{t('form_hotel_button')}</>}
                 </Button>
             </div>
@@ -339,7 +338,7 @@ export default function ItineraryForm({ onGenerate, isLoading, onFetchHotels, is
                     )}
                     />
                 </div>
-                <Button type="submit" variant="duo" className="w-full text-lg py-6" disabled={isLoading}>
+                <Button type="submit" variant="primary" className="w-full text-lg py-6" disabled={isLoading}>
                     {isLoading ? (
                     <>
                         <Spinner className="mr-2 h-4 w-4" />
