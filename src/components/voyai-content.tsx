@@ -77,13 +77,13 @@ export default function VoyaiContent() {
             
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6 text-center md:text-left">
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter font-headline">Travel made easy</h1>
+                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter font-headline">{t('home_hero_title')}</h1>
                     <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-body">
-                        Plan and book your next trip with ease
+                        {t('home_hero_subtitle')}
                     </p>
                     <div className="flex justify-center md:justify-start">
                         <Link href="/">
-                             <Button variant="duo" size="lg" className="text-lg font-bold font-body">Get started</Button>
+                             <Button variant="duo" size="lg" className="text-lg font-bold font-body">{t('home_hero_cta')}</Button>
                         </Link>
                     </div>
                 </div>
