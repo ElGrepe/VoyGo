@@ -1,0 +1,159 @@
+
+"use client";
+
+import { Plane, Building, Bot, CheckCircle } from 'lucide-react';
+import Link from "next/link";
+import Image from "next/image";
+import { Button } from "./ui/button";
+import { VoyLogo } from "./icons/voy-logo";
+import { PlaneIcon } from "./icons/plane-icon";
+import { ThemeToggle } from './theme-toggle';
+import LanguageSelector from './language-selector';
+import { useLanguage } from '@/context/language-context';
+
+
+const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
+    <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow border">
+        <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 mb-4">
+            {icon}
+        </div>
+        <h3 className="text-lg font-headline font-bold mb-2">{title}</h3>
+        <p className="text-muted-foreground text-sm font-body">{description}</p>
+    </Link>
+);
+
+const DestinationCard = ({ image, name, description, href }: { image: string, name: string, description: string, href: string }) => (
+    <Link href={href} className="block group">
+        <div className="overflow-hidden rounded-lg mb-4">
+            <Image 
+                src={image} 
+                alt={name} 
+                width={400} 
+                height={300} 
+                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                data-ai-hint={`${name.toLowerCase()} city`}
+            />
+        </div>
+        <h3 className="text-xl font-headline font-bold">{name}</h3>
+        <p className="text-muted-foreground mt-1 font-body">{description}</p>
+    </Link>
+);
+
+
+export default function VoyaiContent() {
+  const { t } = useLanguage();
+  
+  return (
+    <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
+      <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm">
+        <div className="container flex h-20 items-center justify-between">
+          <Link href="/" className="mr-6 flex items-center space-x-2">
+            <VoyLogo className="h-7 w-7 text-primary" />
+            <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
+          </Link>
+          <nav className="flex-1 items-center space-x-6 hidden md:flex">
+             <Link href="#">
+                <Button variant="ghost" className="font-body">Features</Button>
+             </Link>
+             <Link href="#">
+                <Button variant="ghost" className="font-body">Destinations</Button>
+             </Link>
+             <Link href="#">
+                <Button variant="ghost" className="font-body">Help</Button>
+             </Link>
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <LanguageSelector />
+            <ThemeToggle />
+            <Link href="/profile">
+                <Button variant="default" size="lg" className="font-bold font-body">Signin</Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+      
+      <main className="flex-1">
+        <div className="container mx-auto px-4 py-16 sm:py-24">
+            
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-6 text-center md:text-left">
+                    <h1 className="text-5xl md:text-7xl font-bold tracking-tighter font-headline">Travel made easy</h1>
+                    <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-body">
+                        Plan and book your next trip with ease
+                    </p>
+                    <div className="flex justify-center md:justify-start">
+                        <Link href="/">
+                             <Button variant="duo" size="lg" className="text-lg font-bold font-body">Get started</Button>
+                        </Link>
+                    </div>
+                </div>
+                <div className="flex items-center justify-center">
+                   <PlaneIcon className="w-64 h-64 text-primary/80" />
+                </div>
+            </section>
+            
+            <section className="py-24">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <FeatureCard 
+                        icon={<Plane className="h-6 w-6 text-primary" />} 
+                        title="Book Flights"
+                        description="Find the best deals on flights to your destination"
+                        href="/deals"
+                    />
+                     <FeatureCard 
+                        icon={<Building className="h-6 w-6 text-primary" />} 
+                        title="Find Hotels"
+                        description="Choose from a wide selection of hotels worldwide"
+                        href="/"
+                    />
+                     <FeatureCard 
+                        icon={<Bot className="h-6 w-6 text-primary" />} 
+                        title="AI Itinerary"
+                        description="AI provides help and recommendations for your trip"
+                        href="/"
+                    />
+                    <FeatureCard 
+                        icon={<CheckCircle className="h-6 w-6 text-primary" />} 
+                        title="Track your trip"
+                        description="View your itinerary and receive travel updates"
+                        href="/profile"
+                    />
+                </div>
+            </section>
+
+             <section>
+                <h2 className="text-4xl font-bold text-center mb-12 font-headline">Popular Destinations</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <DestinationCard
+                        image="https://placehold.co/400x300.png"
+                        name="Paris"
+                        description="Find the best deals on flights to your destination."
+                        href="/"
+                    />
+                    <DestinationCard
+                        image="https://placehold.co/400x300.png"
+                        name="Tokyo"
+                        description="Choose from a wide selection of hotels worldwide."
+                        href="/"
+                    />
+                    <DestinationCard
+                        image="https://placehold.co/400x300.png"
+                        name="New York"
+                        description="View your itinerary and receive travel updates"
+                        href="/"
+                    />
+                </div>
+            </section>
+        </div>
+      </main>
+
+      <footer className="py-6 md:px-8 md:py-0 bg-muted/50 mt-12">
+        <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
+          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left font-body">
+            {t('footer_text')}
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
