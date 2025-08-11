@@ -36,7 +36,7 @@ export default function DealFinder() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background-light">
       <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-14 items-center justify-between">
           <div className="flex items-center gap-2">

@@ -37,7 +37,7 @@ export default function DreamExplorer() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full font-body text-white">
+    <div className="relative min-h-screen w-full font-body text-white bg-background-light">
       {/* Background Image */}
       <div className="fixed inset-0 z-0">
         {isLoading ? (
@@ -62,7 +62,7 @@ export default function DreamExplorer() {
         <div className="container mx-auto flex h-20 items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2">
             <VoyLogo className="h-8 w-8" />
-            <span className="font-bold text-2xl font-headline tracking-tighter">Voy</span>
+            <span className="font-bold text-2xl font-headline tracking-tighter">VoyGo</span>
           </Link>
           <Link href="/">
             <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">

@@ -60,7 +60,7 @@ export default function ProfilePage() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
+    <div className="flex flex-col min-h-screen bg-background-light text-foreground font-body">
          <header className="sticky top-0 z-50 w-full border-b bg-card">
             <div className="container flex h-14 items-center justify-between">
                 <Link href="/" className="mr-4 flex items-center">
