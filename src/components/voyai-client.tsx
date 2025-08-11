@@ -32,11 +32,11 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ name, description, image, href }: { name: string, description: string, image: string, href: string }) => (
+const DestinationCard = ({ name, description, image, href, "data-ai-hint": dataAiHint }: { name: string, description: string, image: string, href: string, "data-ai-hint": string }) => (
     <Link href={href}>
         <Card className="overflow-hidden group">
             <div className="relative h-80">
-                <Image src={image} alt={name} layout="fill" objectFit="cover" className="group-hover:scale-105 transition-transform duration-300"/>
+                <Image src={image} alt={name} layout="fill" objectFit="cover" className="group-hover:scale-105 transition-transform duration-300" data-ai-hint={dataAiHint}/>
             </div>
             <CardContent className="p-4">
                 <h3 className="font-bold text-lg">{name}</h3>
@@ -117,9 +117,6 @@ export default function VoyaiClient() {
             <VoyLogo className="h-6 w-6" />
             <span className="font-bold text-xl hidden sm:inline-block">VoyGo</span>
           </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
-             {/* Future nav links can go here */}
-          </nav>
           <div className="ml-auto flex items-center gap-4">
             <Link href="/profile">
                 <Button variant="default">Sign In</Button>
@@ -132,12 +129,12 @@ export default function VoyaiClient() {
         <div className="container mx-auto px-4 py-8 md:py-12">
             {!itinerary && (
                 <>
-                <section className="py-12 md:py-24 text-center">
+                <section className="py-12 md:py-24 text-center md:text-left">
                     <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                        <div className="text-left">
-                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4">Travel made easy</h1>
-                            <p className="text-lg text-muted-foreground mb-8">Plan and book your next trip with ease</p>
-                            <Button size="lg" onClick={handleShowForm}>Get started</Button>
+                        <div className="space-y-4">
+                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter">Travel made easy</h1>
+                            <p className="text-lg text-muted-foreground">Plan and book your next trip with ease</p>
+                            <Button size="lg" variant="duo" onClick={handleShowForm}>Get started</Button>
                         </div>
                         <div className="flex justify-center items-center">
                             <PlaneIcon className="w-48 h-48 text-primary/70"/>
