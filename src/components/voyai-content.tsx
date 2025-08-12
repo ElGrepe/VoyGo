@@ -9,7 +9,7 @@ import { VoyLogo } from "./icons/voy-logo";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
@@ -43,6 +43,7 @@ const DestinationCard = ({ image, name, description, href }: { image: string, na
 export default function VoyaiContent() {
   const { t } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [heroImage, setHeroImage] = useState('https://placehold.co/600x400.png');
 
   const handleImageChangeClick = () => {
     fileInputRef.current?.click();
@@ -51,10 +52,13 @@ export default function VoyaiContent() {
   const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      // In a real app, you would upload this file to a service
-      // and get a URL back to update the state.
-      console.log("Selected file:", file.name);
-      alert(`You selected ${file.name}. In a real app, this would now be uploaded!`);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          setHeroImage(e.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
     }
   };
   
@@ -104,11 +108,11 @@ export default function VoyaiContent() {
                 </div>
                 <div className="relative flex items-center justify-center group">
                    <Image 
-                     src="https://placehold.co/600x400.png"
+                     src={heroImage}
                      alt="Travel destination"
                      width={600}
                      height={400}
-                     className="rounded-xl shadow-2xl"
+                     className="rounded-xl shadow-2xl object-cover aspect-[3/2]"
                      data-ai-hint="travel destination"
                    />
                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
