@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { VoyLogo } from "./icons/voy-logo";
-import { PlaneIcon } from "./icons/plane-icon";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
@@ -75,7 +74,7 @@ export default function VoyaiContent() {
       <main className="flex-1">
         <div className="container mx-auto px-4 py-16 sm:py-24">
             
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6 text-center md:text-left">
                     <h1 className="text-5xl md:text-7xl font-bold tracking-tighter font-headline">{t('home_hero_title')}</h1>
                     <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-body">
@@ -88,7 +87,14 @@ export default function VoyaiContent() {
                     </div>
                 </div>
                 <div className="flex items-center justify-center">
-                   <PlaneIcon className="w-64 h-64 text-primary/80" />
+                   <Image 
+                     src="https://placehold.co/600x400.png"
+                     alt="Travel destination"
+                     width={600}
+                     height={400}
+                     className="rounded-xl shadow-2xl"
+                     data-ai-hint="travel destination"
+                   />
                 </div>
             </section>
             
