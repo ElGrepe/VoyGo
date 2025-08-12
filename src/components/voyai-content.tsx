@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart } from 'lucide-react';
+import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart, Camera } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -86,7 +86,7 @@ export default function VoyaiContent() {
                         </Link>
                     </div>
                 </div>
-                <div className="flex items-center justify-center">
+                <div className="relative flex items-center justify-center group">
                    <Image 
                      src="https://placehold.co/600x400.png"
                      alt="Travel destination"
@@ -95,6 +95,12 @@ export default function VoyaiContent() {
                      className="rounded-xl shadow-2xl"
                      data-ai-hint="travel destination"
                    />
+                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <Button variant="secondary">
+                            <Camera className="mr-2 h-4 w-4" />
+                            Change Image
+                        </Button>
+                   </div>
                 </div>
             </section>
             
