@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart, Camera } from 'lucide-react';
+import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -9,7 +9,6 @@ import { VoyLogo } from "./icons/voy-logo";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
-import { useRef, useState } from 'react';
 
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
@@ -22,80 +21,26 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ image: initialImage, name, description, href }: { image: string, name: string, description: string, href: string }) => {
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const [image, setImage] = useState(initialImage);
-
-    const handleImageChangeClick = () => {
-        fileInputRef.current?.click();
-    };
-
-    const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                if (e.target?.result) {
-                    setImage(e.target.result as string);
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-    };
-
-    return (
-        <Link href={href} className="block group">
-            <div className="relative overflow-hidden rounded-lg mb-4">
-                <Image
-                    src={image}
-                    alt={name}
-                    width={400}
-                    height={300}
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={`${name.toLowerCase()} city`}
-                />
-                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Button variant="secondary" size="sm" onClick={(e) => { e.preventDefault(); handleImageChangeClick(); }}>
-                        <Camera className="mr-2 h-4 w-4" />
-                        Change
-                    </Button>
-                    <input
-                        type="file"
-                        ref={fileInputRef}
-                        onChange={handleFileSelected}
-                        className="hidden"
-                        accept="image/*"
-                    />
-                </div>
-            </div>
-            <h3 className="text-xl font-headline font-bold">{name}</h3>
-            <p className="text-muted-foreground mt-1 font-body">{description}</p>
-        </Link>
-    );
-};
+const DestinationCard = ({ image, name, description, href }: { image: string, name: string, description: string, href: string }) => (
+    <Link href={href} className="block group">
+        <div className="overflow-hidden rounded-lg mb-4">
+            <Image 
+                src={image} 
+                alt={name} 
+                width={400} 
+                height={300} 
+                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                data-ai-hint={`${name.toLowerCase()} city`}
+            />
+        </div>
+        <h3 className="text-xl font-headline font-bold">{name}</h3>
+        <p className="text-muted-foreground mt-1 font-body">{description}</p>
+    </Link>
+);
 
 
 export default function VoyaiContent() {
   const { t } = useLanguage();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [heroImage, setHeroImage] = useState('https://placehold.co/600x400.png');
-
-  const handleImageChangeClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          setHeroImage(e.target.result as string);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
   
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
@@ -141,28 +86,15 @@ export default function VoyaiContent() {
                         </Link>
                     </div>
                 </div>
-                <div className="relative flex items-center justify-center group">
+                <div className="flex items-center justify-center">
                    <Image 
-                     src={heroImage}
+                     src="/images/hero.png"
                      alt="Travel destination"
                      width={600}
                      height={400}
-                     className="rounded-xl shadow-2xl object-cover aspect-[3/2]"
+                     className="rounded-xl shadow-2xl"
                      data-ai-hint="travel destination"
                    />
-                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <Button variant="secondary" onClick={handleImageChangeClick}>
-                            <Camera className="mr-2 h-4 w-4" />
-                            Change Image
-                        </Button>
-                        <input
-                            type="file"
-                            ref={fileInputRef}
-                            onChange={handleFileSelected}
-                            className="hidden"
-                            accept="image/*"
-                        />
-                   </div>
                 </div>
             </section>
             
@@ -199,19 +131,19 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
-                        image="https://placehold.co/400x300.png"
+                        image="/images/paris.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="https://placehold.co/400x300.png"
+                        image="/images/tokyo.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="https://placehold.co/400x300.png"
+                        image="/images/new-york.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
