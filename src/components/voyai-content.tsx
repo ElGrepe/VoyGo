@@ -9,6 +9,7 @@ import { VoyLogo } from "./icons/voy-logo";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
+import { useRef } from 'react';
 
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
@@ -41,6 +42,21 @@ const DestinationCard = ({ image, name, description, href }: { image: string, na
 
 export default function VoyaiContent() {
   const { t } = useLanguage();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageChangeClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      // In a real app, you would upload this file to a service
+      // and get a URL back to update the state.
+      console.log("Selected file:", file.name);
+      alert(`You selected ${file.name}. In a real app, this would now be uploaded!`);
+    }
+  };
   
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
@@ -96,10 +112,17 @@ export default function VoyaiContent() {
                      data-ai-hint="travel destination"
                    />
                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <Button variant="secondary">
+                        <Button variant="secondary" onClick={handleImageChangeClick}>
                             <Camera className="mr-2 h-4 w-4" />
                             Change Image
                         </Button>
+                        <input
+                            type="file"
+                            ref={fileInputRef}
+                            onChange={handleFileSelected}
+                            className="hidden"
+                            accept="image/*"
+                        />
                    </div>
                 </div>
             </section>
