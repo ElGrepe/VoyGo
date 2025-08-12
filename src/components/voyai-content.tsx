@@ -22,22 +22,57 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ image, name, description, href }: { image: string, name: string, description: string, href: string }) => (
-    <Link href={href} className="block group">
-        <div className="overflow-hidden rounded-lg mb-4">
-            <Image 
-                src={image} 
-                alt={name} 
-                width={400} 
-                height={300} 
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={`${name.toLowerCase()} city`}
-            />
-        </div>
-        <h3 className="text-xl font-headline font-bold">{name}</h3>
-        <p className="text-muted-foreground mt-1 font-body">{description}</p>
-    </Link>
-);
+const DestinationCard = ({ image: initialImage, name, description, href }: { image: string, name: string, description: string, href: string }) => {
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [image, setImage] = useState(initialImage);
+
+    const handleImageChangeClick = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (e.target?.result) {
+                    setImage(e.target.result as string);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    return (
+        <Link href={href} className="block group">
+            <div className="relative overflow-hidden rounded-lg mb-4">
+                <Image
+                    src={image}
+                    alt={name}
+                    width={400}
+                    height={300}
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                    data-ai-hint={`${name.toLowerCase()} city`}
+                />
+                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Button variant="secondary" size="sm" onClick={(e) => { e.preventDefault(); handleImageChangeClick(); }}>
+                        <Camera className="mr-2 h-4 w-4" />
+                        Change
+                    </Button>
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileSelected}
+                        className="hidden"
+                        accept="image/*"
+                    />
+                </div>
+            </div>
+            <h3 className="text-xl font-headline font-bold">{name}</h3>
+            <p className="text-muted-foreground mt-1 font-body">{description}</p>
+        </Link>
+    );
+};
 
 
 export default function VoyaiContent() {
