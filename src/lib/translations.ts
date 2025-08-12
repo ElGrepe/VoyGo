@@ -12,7 +12,7 @@ const translations = {
     header_features: 'Features',
     header_destinations: 'Destinations',
     header_help: 'Help',
-    header_signin: 'Signin',
+    header_signin: 'Planner',
 
     // Home Page
     home_hero_title: 'Your AI Travel Companion',
@@ -41,6 +41,16 @@ const translations = {
     destination_tokyo_desc: 'Choose from a wide selection of hotels worldwide.',
     destination_new_york_name: 'New York',
     destination_new_york_desc: 'View your itinerary and receive travel updates',
+
+    // Differentiator Section
+    differentiator_title: 'What makes us different?',
+    differentiator_subtitle: 'While other platforms help you book a trip, we help you experience it. VOY is your intelligent travel partner, crafting unique journeys that go beyond the transaction.',
+    differentiator_1_title: 'Intelligent Planning',
+    differentiator_1_desc: 'We go beyond basic filters. Our AI understands your mood, interests, and even real-time conditions like weather to create and adapt your perfect itinerary.',
+    differentiator_2_title: 'Creative Discovery',
+    differentiator_2_desc: 'Don\'t just search, discover. Tools like our Dream Explorer and AI Price Hunter are designed to spark wanderlust and help you find adventures you never imagined.',
+    differentiator_3_title: 'A Unified Experience',
+    differentiator_3_desc: 'From our integrated travel wallet to an AI tour guide in your pocket, we provide a seamless, all-in-one platform for your entire journey.',
 
 
     // ItineraryForm
@@ -258,7 +268,7 @@ const translations = {
     header_features: 'Funciones',
     header_destinations: 'Destinos',
     header_help: 'Ayuda',
-    header_signin: 'Acceder',
+    header_signin: 'Planificador',
 
     // Home Page
     home_hero_title: 'Tu Compañero de Viaje IA',
@@ -287,6 +297,16 @@ const translations = {
     destination_tokyo_desc: 'Elige entre una amplia selección de hoteles en todo el mundo.',
     destination_new_york_name: 'Nueva York',
     destination_new_york_desc: 'Consulta tu itinerario y recibe actualizaciones de tu viaje',
+
+    // Differentiator Section
+    differentiator_title: '¿Qué nos hace diferentes?',
+    differentiator_subtitle: 'Mientras que otras plataformas te ayudan a reservar un viaje, nosotros te ayudamos a vivirlo. VOY es tu compañero de viaje inteligente, creando viajes únicos que van más allá de la transacción.',
+    differentiator_1_title: 'Planificación Inteligente',
+    differentiator_1_desc: 'Vamos más allá de los filtros básicos. Nuestra IA entiende tu estado de ánimo, intereses e incluso condiciones en tiempo real como el clima para crear y adaptar tu itinerario perfecto.',
+    differentiator_2_title: 'Descubrimiento Creativo',
+    differentiator_2_desc: 'No solo busques, descubre. Herramientas como nuestro Explorador de Sueños y el Cazador de Precios IA están diseñadas para despertar la pasión por viajar y ayudarte a encontrar aventuras que nunca imaginaste.',
+    differentiator_3_title: 'Una Experiencia Unificada',
+    differentiator_3_desc: 'Desde nuestra cartera de viaje integrada hasta un guía turístico IA en tu bolsillo, ofrecemos una plataforma todo en uno y sin interrupciones para todo tu viaje.',
 
 
     // ItineraryForm
@@ -504,7 +524,7 @@ const translations = {
     header_features: 'Fonctionnalités',
     header_destinations: 'Destinations',
     header_help: 'Aide',
-    header_signin: 'Se connecter',
+    header_signin: 'Planificateur',
 
 
     // Home Page
@@ -534,6 +554,16 @@ const translations = {
     destination_tokyo_desc: 'Choisissez parmi une large sélection d\'hôtels dans le monde entier.',
     destination_new_york_name: 'New York',
     destination_new_york_desc: 'Consultez votre itinéraire et recevez les mises à jour de votre voyage',
+
+    // Differentiator Section
+    differentiator_title: 'Qu\'est-ce qui nous rend différents ?',
+    differentiator_subtitle: 'Alors que d\'autres plateformes vous aident à réserver un voyage, nous vous aidons à le vivre. VOY est votre partenaire de voyage intelligent, créant des voyages uniques qui vont au-delà de la transaction.',
+    differentiator_1_title: 'Planification Intelligente',
+    differentiator_1_desc: 'Nous allons au-delà des filtres de base. Notre IA comprend votre humeur, vos intérêts et même les conditions en temps réel comme la météo pour créer et adapter votre itinéraire parfait.',
+    differentiator_2_title: 'Découverte Créative',
+    differentiator_2_desc: 'Ne cherchez pas seulement, découvrez. Des outils comme notre Explorateur de Rêves et le Chasseur de Prix IA sont conçus pour susciter l\'envie de voyager et vous aider à trouver des aventures que vous n\'auriez jamais imaginées.',
+    differentiator_3_title: 'Une Expérience Unifiée',
+    differentiator_3_desc: 'De notre portefeuille de voyage intégré à un guide touristique IA dans votre poche, nous offrons une plateforme tout-en-un transparente pour l\'ensemble de votre voyage.',
 
     // ItineraryForm
     form_title: 'Créez le voyage de vos rêves',
@@ -750,7 +780,7 @@ const translations = {
     header_features: 'Funktionen',
     header_destinations: 'Reiseziele',
     header_help: 'Hilfe',
-    header_signin: 'Anmelden',
+    header_signin: 'Planer',
 
     // Home Page
     home_hero_title: 'Ihr KI-Reisebegleiter',
@@ -780,6 +810,15 @@ const translations = {
     destination_new_york_name: 'New York',
     destination_new_york_desc: 'Sehen Sie sich Ihre Reiseroute an und erhalten Sie Reise-Updates',
 
+    // Differentiator Section
+    differentiator_title: 'Was macht uns anders?',
+    differentiator_subtitle: 'Während andere Plattformen Ihnen bei der Buchung einer Reise helfen, helfen wir Ihnen, sie zu erleben. VOY ist Ihr intelligenter Reisepartner, der einzigartige Reisen zusammenstellt, die über die reine Transaktion hinausgehen.',
+    differentiator_1_title: 'Intelligente Planung',
+    differentiator_1_desc: 'Wir gehen über einfache Filter hinaus. Unsere KI versteht Ihre Stimmung, Interessen und sogar Echtzeitbedingungen wie das Wetter, um Ihre perfekte Reiseroute zu erstellen und anzupassen.',
+    differentiator_2_title: 'Kreative Entdeckung',
+    differentiator_2_desc: 'Suchen Sie nicht nur, entdecken Sie. Tools wie unser Traum-Explorer und KI-Preisjäger sollen die Reiselust wecken und Ihnen helfen, Abenteuer zu finden, die Sie sich nie vorgestellt hätten.',
+    differentiator_3_title: 'Ein einheitliches Erlebnis',
+    differentiator_3_desc: 'Von unserer integrierten Reisebrieftasche bis zum KI-Reiseführer in Ihrer Tasche bieten wir eine nahtlose All-in-One-Plattform für Ihre gesamte Reise.',
     
     // ItineraryForm
     form_title: 'Erstellen Sie Ihre Traumreise',

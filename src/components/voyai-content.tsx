@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2 } from 'lucide-react';
+import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -65,7 +65,7 @@ export default function VoyaiContent() {
           <div className="ml-auto flex items-center gap-2">
             <LanguageSelector />
             <ThemeToggle />
-            <Link href="/profile">
+            <Link href="/planner">
                 <Button variant="default" size="lg" className="font-bold font-body">{t('header_signin')}</Button>
             </Link>
           </div>
@@ -141,6 +141,31 @@ export default function VoyaiContent() {
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
+                    />
+                </div>
+            </section>
+            
+            <section className="py-24">
+                <h2 className="text-4xl font-bold text-center mb-4 font-headline">{t('differentiator_title')}</h2>
+                <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">{t('differentiator_subtitle')}</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <FeatureCard
+                        icon={<BrainCircuit className="h-6 w-6 text-primary" />}
+                        title={t('differentiator_1_title')}
+                        description={t('differentiator_1_desc')}
+                        href="/planner"
+                    />
+                    <FeatureCard
+                        icon={<Search className="h-6 w-6 text-primary" />}
+                        title={t('differentiator_2_title')}
+                        description={t('differentiator_2_desc')}
+                        href="/dreamer"
+                    />
+                    <FeatureCard
+                        icon={<Heart className="h-6 w-6 text-primary" />}
+                        title={t('differentiator_3_title')}
+                        description={t('differentiator_3_desc')}
+                        href="/profile"
                     />
                 </div>
             </section>
