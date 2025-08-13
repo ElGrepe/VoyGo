@@ -9,6 +9,7 @@ import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
 import { useRef, useState } from 'react';
+import TourGuideChat from './tour-guide-chat';
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
     <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow border">
@@ -189,6 +190,7 @@ export default function VoyaiContent() {
           </p>
         </div>
       </footer>
+      <TourGuideChat />
     </div>
   );
 }
