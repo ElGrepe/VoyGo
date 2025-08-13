@@ -135,19 +135,19 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
-                        image="/images/paris.png"
+                        image="/images/paris.webp"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="/images/tokyo.png"
+                        image="/images/tokyo.jpeg"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="/images/new-york.png"
+                        image="/images/newyork.webp"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
