@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart } from 'lucide-react';
+import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit, Search, Heart, Camera } from 'lucide-react';
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -9,6 +9,7 @@ import { VoyLogo } from "./icons/voy-logo";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
+import { useRef, useState } from 'react';
 
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
@@ -21,22 +22,24 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ image, name, description, href }: { image: string, name: string, description: string, href: string }) => (
-    <Link href={href} className="block group">
-        <div className="overflow-hidden rounded-lg mb-4">
-            <Image 
-                src={image} 
-                alt={name} 
-                width={400} 
-                height={300} 
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={`${name.toLowerCase()} city`}
-            />
-        </div>
-        <h3 className="text-xl font-headline font-bold">{name}</h3>
-        <p className="text-muted-foreground mt-1 font-body">{description}</p>
-    </Link>
-);
+const DestinationCard = ({ defaultImage, name, description, href }: { defaultImage: string, name: string, description: string, href: string }) => {
+    return (
+        <Link href={href} className="block group">
+            <div className="overflow-hidden rounded-lg mb-4 relative">
+                <Image 
+                    src={defaultImage}
+                    alt={name} 
+                    width={400} 
+                    height={300} 
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                    data-ai-hint={`${name.toLowerCase()} city`}
+                />
+            </div>
+            <h3 className="text-xl font-headline font-bold">{name}</h3>
+            <p className="text-muted-foreground mt-1 font-body">{description}</p>
+        </Link>
+    );
+};
 
 
 export default function VoyaiContent() {
@@ -86,7 +89,7 @@ export default function VoyaiContent() {
                         </Link>
                     </div>
                 </div>
-                <div className="flex items-center justify-center">
+                <div className="relative group flex items-center justify-center">
                    <Image 
                      src="/images/hero.png"
                      alt="Travel destination"
@@ -131,19 +134,19 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
-                        image="/images/paris.png"
+                        defaultImage="/images/paris.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="/images/tokyo.png"
+                        defaultImage="/images/tokyo.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        image="/images/new-york.png"
+                        defaultImage="/images/new-york.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
