@@ -12,6 +12,7 @@ import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { ArrowLeft, Bot, Sparkles, AlertTriangle, Search, Plane, Hotel } from 'lucide-react';
 import { Spinner } from './ui/spinner';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function DealFinder() {
   const [deal, setDeal] = useState<FindTravelDealOutput | null>(null);

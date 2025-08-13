@@ -48,7 +48,7 @@ export default function VoyaiContent() {
       <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm">
         <div className="container flex h-20 items-center justify-between">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={28} height={28} className="h-7 w-7 text-primary" />
+            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={32} height={32} className="h-8 w-8 text-primary" />
             <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
           </Link>
           <nav className="flex-1 items-center space-x-2 hidden md:flex">
