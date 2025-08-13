@@ -15,20 +15,19 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
   const { t } = useLanguage();
 
   return (
-    <Card className="w-full mt-4 animate-in fade-in duration-500">
-      <CardContent className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        <div className="relative h-40 md:h-full w-full rounded-lg overflow-hidden col-span-1">
-          <Image
-            unoptimized
-            src={country.image}
-            alt={country.nameKey}
-            layout="fill"
-            objectFit="cover"
-            data-ai-hint={`${t(country.nameKey)} landscape`}
-            key={country.code}
-          />
-        </div>
-        <div className="col-span-1 md:col-span-2 space-y-3">
+    <Card className="w-full mt-4 animate-in fade-in duration-500 overflow-hidden">
+      <CardContent className="p-0 grid grid-cols-1 md:grid-cols-3 gap-0 items-center">
+        <Image
+          unoptimized
+          src={country.image}
+          alt={country.nameKey}
+          width={400}
+          height={300}
+          className="w-full h-full object-cover col-span-1"
+          data-ai-hint={`${t(country.nameKey)} landscape`}
+          key={country.code}
+        />
+        <div className="col-span-1 md:col-span-2 space-y-3 p-4">
           <h3 className="font-headline text-2xl font-bold text-primary">{t(country.nameKey)}</h3>
           <p className="text-muted-foreground text-sm">{t(country.descriptionKey)}</p>
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm pt-2">
