@@ -17,16 +17,18 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
   return (
     <Card className="w-full mt-4 animate-in fade-in duration-500 overflow-hidden">
       <CardContent className="p-0 grid grid-cols-1 md:grid-cols-3 gap-0 items-center">
-        <Image
-          unoptimized
-          src={country.image}
-          alt={country.nameKey}
-          width={400}
-          height={300}
-          className="w-full h-full object-cover col-span-1"
-          data-ai-hint={`${t(country.nameKey)} landscape`}
-          key={country.code}
-        />
+        <div className="w-full h-full col-span-1">
+            <Image
+              unoptimized
+              src={country.image}
+              alt={t(country.nameKey)}
+              width={400}
+              height={300}
+              className="w-full h-auto object-cover"
+              data-ai-hint={`${t(country.nameKey)} landscape`}
+              key={country.code}
+            />
+        </div>
         <div className="col-span-1 md:col-span-2 space-y-3 p-4">
           <h3 className="font-headline text-2xl font-bold text-primary">{t(country.nameKey)}</h3>
           <p className="text-muted-foreground text-sm">{t(country.descriptionKey)}</p>
