@@ -20,14 +20,14 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ name, description, href }: { name: string, description: string, href: string }) => {
+const DestinationCard = ({ name, description, href, image }: { name: string, description: string, href: string, image: string }) => {
     
     return (
         <Link href={href} className="block group">
             <div className="overflow-hidden rounded-lg mb-4 relative">
                 <Image 
                     unoptimized
-                    src={`/images/${name.toLowerCase().replace(' ', '-')}.png`}
+                    src={image}
                     alt={name} 
                     width={400} 
                     height={300} 
@@ -96,6 +96,7 @@ export default function VoyaiContent() {
                      alt="Travel destination"
                      width={600}
                      height={400}
+                     className=""
                      data-ai-hint="travel destination"
                    />
                 </div>
@@ -134,16 +135,19 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
+                        image="/images/paris.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
+                        image="/images/tokyo.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
+                        image="/images/new-york.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
