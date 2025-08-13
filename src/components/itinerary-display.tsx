@@ -66,7 +66,7 @@ export default function ItineraryDisplay({ itinerary, isLoading, error }: Itiner
   const { dailyItinerary, flightSuggestions, hotelSuggestions, carRentalSuggestions } = itinerary;
 
   return (
-    <div className="animate-in fade-in-50 duration-500">
+    <div className="animate-in fade-in-50 slide-in-from-bottom-5 duration-500">
         <Tabs defaultValue="itinerary" className="w-full">
         <div className="flex justify-between items-center mb-4">
             <h2 className="text-3xl font-bold tracking-tight font-headline">{t('your_trip_title')}</h2>

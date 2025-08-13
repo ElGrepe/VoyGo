@@ -12,7 +12,7 @@ import { useRef, useState } from 'react';
 import TourGuideChat from './tour-guide-chat';
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
-    <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow border">
+    <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-transform border">
         <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 mb-4">
             {icon}
         </div>
@@ -84,7 +84,7 @@ export default function VoyaiContent() {
                     <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-body">
                         {t('home_hero_subtitle')}
                     </p>
-                    <div className="flex justify-center md:justify-start">
+                    <div className="flex justify-center md:justify-start group">
                         <Link href="/planner">
                              <Button variant="duo" size="lg" className="text-lg font-bold font-body">{t('home_hero_cta')}</Button>
                         </Link>
@@ -97,7 +97,7 @@ export default function VoyaiContent() {
                      alt="Travel destination"
                      width={600}
                      height={400}
-                     className=""
+                     className="transition-transform duration-300 group-hover:scale-110"
                      data-ai-hint="travel destination"
                    />
                 </div>
