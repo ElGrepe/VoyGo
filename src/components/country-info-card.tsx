@@ -21,7 +21,7 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
           <Image
             unoptimized
             src={country.image}
-            alt={t(country.nameKey)}
+            alt={country.nameKey}
             layout="fill"
             objectFit="cover"
             data-ai-hint={`${t(country.nameKey)} landscape`}
