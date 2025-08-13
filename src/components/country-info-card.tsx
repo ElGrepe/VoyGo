@@ -19,6 +19,7 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
       <CardContent className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div className="relative h-40 md:h-full w-full rounded-lg overflow-hidden col-span-1">
           <Image
+            unoptimized
             src={country.image}
             alt={t(country.nameKey)}
             layout="fill"
