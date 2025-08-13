@@ -27,6 +27,7 @@ const DestinationCard = ({ defaultImage, name, description, href }: { defaultIma
         <Link href={href} className="block group">
             <div className="overflow-hidden rounded-lg mb-4 relative">
                 <Image 
+                    unoptimized
                     src={defaultImage}
                     alt={name} 
                     width={400} 
@@ -91,6 +92,7 @@ export default function VoyaiContent() {
                 </div>
                 <div className="relative group flex items-center justify-center">
                    <Image 
+                     unoptimized
                      src="/images/hero.png"
                      alt="Travel destination"
                      width={600}
