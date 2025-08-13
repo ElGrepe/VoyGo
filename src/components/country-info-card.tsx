@@ -16,7 +16,7 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
 
   return (
     <Card className="w-full mt-4 animate-in fade-in duration-500 overflow-hidden">
-      <CardContent className="p-0 grid grid-cols-1 md:grid-cols-3 gap-0 items-center">
+      <CardContent className="p-0 grid grid-cols-3 gap-0 items-center">
         <div className="w-full h-full col-span-1">
             <Image
               unoptimized
@@ -24,15 +24,15 @@ export default function CountryInfoCard({ country }: CountryInfoCardProps) {
               alt={t(country.nameKey)}
               width={400}
               height={300}
-              className="w-full h-auto object-cover"
+              className="w-full h-full object-cover"
               data-ai-hint={`${t(country.nameKey)} landscape`}
               key={country.code}
             />
         </div>
-        <div className="col-span-1 md:col-span-2 space-y-3 p-4">
-          <h3 className="font-headline text-2xl font-bold text-primary">{t(country.nameKey)}</h3>
-          <p className="text-muted-foreground text-sm">{t(country.descriptionKey)}</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm pt-2">
+        <div className="col-span-2 space-y-3 p-4">
+          <h3 className="font-headline text-lg md:text-2xl font-bold text-primary">{t(country.nameKey)}</h3>
+          <p className="text-muted-foreground text-xs md:text-sm">{t(country.descriptionKey)}</p>
+          <div className="flex flex-col md:flex-row flex-wrap gap-x-4 gap-y-2 text-xs md:text-sm pt-2">
              <div className="flex items-center gap-1.5">
                 <Globe className="h-4 w-4 text-muted-foreground" />
                 <span className="font-medium">{t(country.continentKey)}</span>
