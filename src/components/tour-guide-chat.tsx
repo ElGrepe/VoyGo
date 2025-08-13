@@ -71,9 +71,9 @@ export default function TourGuideChat() {
                         <PopoverTrigger asChild>
                             <Button
                                 variant="primary"
-                                className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-lg bg-accent hover:bg-accent/90 p-0"
+                                className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
                             >
-                                <Image src="/images/Avo.png" alt="Avo Chat" width={80} height={80} className="rounded-full" />
+                                <MessageSquare className="h-8 w-8 text-primary-foreground" />
                             </Button>
                         </PopoverTrigger>
                     </TooltipTrigger>
@@ -96,7 +96,7 @@ export default function TourGuideChat() {
                     <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground rounded-t-lg">
                         <div className="flex items-center gap-2">
                              <Bot className="h-6 w-6" />
-                            <CardTitle className="text-lg font-headline">Chat with Avo</CardTitle>
+                            <CardTitle className="text-lg font-headline">{t('chat_title')}</CardTitle>
                         </div>
                         <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="h-8 w-8 hover:bg-primary/80">
                             <X className="h-5 w-5" />
