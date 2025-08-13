@@ -12,7 +12,6 @@ import type { HotelSuggestion } from "@/services/travel-api";
 import { useLanguage } from "@/context/language-context";
 import { Country } from "@/lib/countries";
 import TourGuideChat from "./tour-guide-chat";
-import { VoyLogo } from "./icons/voy-logo";
 import Link from "next/link";
 
 export default function PlannerClient() {
@@ -69,8 +68,8 @@ export default function PlannerClient() {
     <div className="relative min-h-screen font-body bg-background-light">
       <header className="sticky top-0 z-50 w-full border-b bg-card">
             <div className="container flex h-14 items-center justify-between">
-                <Link href="/" className="mr-4 flex items-center">
-                    <VoyLogo className="h-6 w-6 mr-2 text-primary" />
+                <Link href="/" className="mr-4 flex items-center gap-2">
+                    <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={24} height={24} className="h-6 w-6" />
                     <span className="font-bold text-xl font-headline text-primary">VoyGo</span>
                 </Link>
                 <Link href="/profile">

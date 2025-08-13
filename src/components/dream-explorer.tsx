@@ -12,7 +12,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Skeleton } from './ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { ArrowLeft, Lightbulb, MapPin, RefreshCw, AlertTriangle, Sparkles } from 'lucide-react';
-import { VoyLogo } from './icons/voy-logo';
 
 export default function DreamExplorer() {
   const [destination, setDestination] = useState<GenerateDreamDestinationOutput | null>(null);
@@ -61,7 +60,7 @@ export default function DreamExplorer() {
       <header className="sticky top-0 z-20 w-full">
         <div className="container mx-auto flex h-20 items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2">
-            <VoyLogo className="h-8 w-8" />
+            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={32} height={32} />
             <span className="font-bold text-2xl font-headline tracking-tighter">VoyGo</span>
           </Link>
           <Link href="/">

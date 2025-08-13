@@ -5,12 +5,9 @@ import { Plane, Building, Bot, CheckCircle, User, Sparkles, Wand2, BrainCircuit,
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
-import { VoyLogo } from "./icons/voy-logo";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
-import { useRef, useState } from 'react';
-
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
     <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow border">
@@ -51,7 +48,7 @@ export default function VoyaiContent() {
       <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm">
         <div className="container flex h-20 items-center justify-between">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <VoyLogo className="h-7 w-7 text-primary" />
+            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={28} height={28} className="h-7 w-7 text-primary" />
             <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
           </Link>
           <nav className="flex-1 items-center space-x-2 hidden md:flex">
@@ -93,7 +90,7 @@ export default function VoyaiContent() {
                 <div className="relative group flex items-center justify-center">
                    <Image 
                      unoptimized
-                     src="/images/hero.png"
+                     src="/images/Avo.png"
                      alt="Travel destination"
                      width={600}
                      height={400}
@@ -136,19 +133,19 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
-                        defaultImage="/images/paris.png"
+                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        defaultImage="/images/tokyo.png"
+                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        defaultImage="/images/new-york.png"
+                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"

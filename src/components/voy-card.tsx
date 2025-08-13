@@ -4,8 +4,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Cpu, ArrowRight } from "lucide-react";
-import { VoyLogo } from "./icons/voy-logo";
 import { useLanguage } from "@/context/language-context";
+import Image from "next/image";
 
 export default function VoyCard() {
     const { t } = useLanguage();
@@ -16,7 +16,7 @@ export default function VoyCard() {
                 <div>
                     <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 bg-primary/10 rounded-lg">
-                           <VoyLogo className="h-6 w-6 text-primary" />
+                           <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={24} height={24} className="h-6 w-6" />
                         </div>
                         <h3 className="font-headline text-2xl">{t('voy_card_title')}</h3>
                     </div>
@@ -25,7 +25,7 @@ export default function VoyCard() {
                     </p>
                     <div className="p-4 rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground mb-4">
                          <div className="flex justify-between items-center mb-4">
-                            <VoyLogo className="h-8 w-8 text-white/80"/>
+                            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={32} height={32} className="h-8 w-8 text-white/80" />
                             <Cpu className="h-8 w-8 text-white/80" />
                         </div>
                         <p className="font-code text-lg tracking-widest text-center">
