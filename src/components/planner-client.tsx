@@ -69,7 +69,7 @@ export default function PlannerClient() {
       <header className="sticky top-0 z-50 w-full border-b bg-card">
             <div className="container flex h-14 items-center justify-between">
                 <Link href="/" className="mr-4 flex items-center gap-2">
-                    <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={28} height={28} className="h-7 w-7" />
+                    <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={40} height={40} className="h-10 w-10" />
                     <span className="font-bold text-xl font-headline text-primary">VoyGo</span>
                 </Link>
                 <Link href="/profile">

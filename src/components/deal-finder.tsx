@@ -41,7 +41,7 @@ export default function DealFinder() {
       <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-14 items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-primary" />
+            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={40} height={40} />
             <span className="font-bold text-xl font-headline text-primary">{t('deal_finder_page_title')}</span>
           </div>
           <Link href="/">

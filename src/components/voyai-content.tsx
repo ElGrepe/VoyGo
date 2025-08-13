@@ -8,6 +8,7 @@ import { Button } from "./ui/button";
 import { ThemeToggle } from './theme-toggle';
 import LanguageSelector from './language-selector';
 import { useLanguage } from '@/context/language-context';
+import { useRef, useState } from 'react';
 
 const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
     <Link href={href} className="block p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow border">
@@ -19,13 +20,14 @@ const FeatureCard = ({ icon, title, description, href }: { icon: React.ReactNode
     </Link>
 );
 
-const DestinationCard = ({ defaultImage, name, description, href }: { defaultImage: string, name: string, description: string, href: string }) => {
+const DestinationCard = ({ name, description, href }: { name: string, description: string, href: string }) => {
+    
     return (
         <Link href={href} className="block group">
             <div className="overflow-hidden rounded-lg mb-4 relative">
                 <Image 
                     unoptimized
-                    src={defaultImage}
+                    src={`/images/${name.toLowerCase().replace(' ', '-')}.png`}
                     alt={name} 
                     width={400} 
                     height={300} 
@@ -48,7 +50,7 @@ export default function VoyaiContent() {
       <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm">
         <div className="container flex h-20 items-center justify-between">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={32} height={32} className="h-8 w-8 text-primary" />
+            <Image src="/images/Voylogo.png" alt="VoyGo Logo" width={40} height={40} className="h-10 w-10" />
             <span className="font-bold text-2xl font-headline hidden sm:inline-block">VoyGo</span>
           </Link>
           <nav className="flex-1 items-center space-x-2 hidden md:flex">
@@ -132,19 +134,16 @@ export default function VoyaiContent() {
                 <h2 className="text-4xl font-bold text-center mb-12 font-headline">{t('popular_destinations_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     <DestinationCard
-                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_paris_name')}
                         description={t('destination_paris_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
                     />
                     <DestinationCard
-                        defaultImage="https://placehold.co/400x300.png"
                         name={t('destination_new_york_name')}
                         description={t('destination_new_york_desc')}
                         href="/planner"
