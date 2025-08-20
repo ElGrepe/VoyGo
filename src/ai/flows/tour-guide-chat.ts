@@ -12,6 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { findFlights, findHotels, getPlaceDetails } from '../tools/travel-tools';
+import { Message, Part, role, toolRequest, toolResponse } from '@genkit-ai/googleai';
 
 const TourGuideChatInputSchema = z.object({
   message: z.string().describe('The user\'s message or question.'),
@@ -32,10 +33,10 @@ export async function tourGuideChat(input: TourGuideChatInput): Promise<TourGuid
   return tourGuideChatFlow(input);
 }
 
+const avoModel = ai.model('googleai/gemini-pro');
+
 const prompt = ai.definePrompt({
   name: 'tourGuideChatPrompt',
-  input: {schema: TourGuideChatInputSchema},
-  output: {schema: TourGuideChatOutputSchema},
   tools: [findFlights, findHotels, getPlaceDetails],
   system: `You are Avo, a friendly, enthusiastic, and knowledgeable AI travel assistant for the Voy travel app. 
 Your goal is to proactively help users plan their trips by answering questions and using your available tools.
@@ -54,19 +55,8 @@ You can search for flights, find hotels, and get details about specific places.
 - If you don't know an answer and your tools can't help, say so. Don't make up information.
 - Your response should be just the answer text, without any preamble.
 `,
-  prompt: `**Conversation History:**
-{{#if history}}
-{{#each history}}
-**{{role}}**: {{{content}}}
-{{/each}}
-{{/if}}
-
-**User's new message:**
-{{{message}}}
-
-**Your Answer:**
-`,
 });
+
 
 const tourGuideChatFlow = ai.defineFlow(
   {
@@ -74,9 +64,69 @@ const tourGuideChatFlow = ai.defineFlow(
     inputSchema: TourGuideChatInputSchema,
     outputSchema: TourGuideChatOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    
+    // Convert history to the format Genkit expects
+    const history: Message[] = (input.history || []).map(msg => new Message(
+      msg.role === 'user' ? 'user' : 'model',
+      [ { text: msg.content } ]
+    ));
+
+    const messages: Message[] = [
+      ...history,
+      role('user').message(input.message),
+    ];
+
+    let llmResponse = await ai.generate({
+      model: avoModel,
+      prompt: {
+        messages: messages,
+        // Pass language and other params to the prompt template
+        context: { language: input.language || 'en' },
+      },
+      tools: prompt.tools,
+      system: prompt.system,
+    });
+
+    // Loop to handle tool requests until the model gives a final answer
+    while (true) {
+      const toolRequestPart = llmResponse.part(Part.isToolRequest);
+      if (!toolRequestPart) {
+        break; // No more tool requests, we have the final answer.
+      }
+      
+      const tool = prompt.tools.find((t) => t.name === toolRequestPart.toolRequest.name);
+      if (!tool) {
+        throw new Error(`Unknown tool: ${toolRequestPart.toolRequest.name}`);
+      }
+      
+      // Execute the tool
+      const toolResult = await tool.fn(toolRequestPart.toolRequest.input);
+      
+      // Add the tool request and response to the conversation history
+      messages.push(
+        role('model').message(toolRequest(toolRequestPart.toolRequest)),
+        role('tool').message(toolResponse(toolRequestPart.toolRequest.name, toolResult))
+      );
+        
+      // Ask the model to continue, providing the tool's result
+      llmResponse = await ai.generate({
+        model: avoModel,
+        prompt: {
+            messages: messages,
+            context: { language: input.language || 'en' },
+        },
+        tools: prompt.tools,
+        system: prompt.system,
+      });
+    }
+
+    if (!llmResponse.text) {
+        throw new Error('The AI tour guide did not return a valid response.');
+    }
+
+    return {
+      answer: llmResponse.text,
+    };
   }
 );
-
