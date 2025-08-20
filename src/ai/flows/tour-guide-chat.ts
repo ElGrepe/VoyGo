@@ -12,7 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { findFlights, findHotels, getPlaceDetails } from '../tools/travel-tools';
-import { Message, Part, role, toolRequest, toolResponse } from '@genkit-ai/googleai';
+import { Message, Part, role, toolRequest, toolResponse } from 'genkit/ai';
 
 const TourGuideChatInputSchema = z.object({
   message: z.string().describe('The user\'s message or question.'),
@@ -121,12 +121,13 @@ const tourGuideChatFlow = ai.defineFlow(
       });
     }
 
-    if (!llmResponse.text) {
+    const text = llmResponse.text();
+    if (text === null || text === undefined) {
         throw new Error('The AI tour guide did not return a valid response.');
     }
 
     return {
-      answer: llmResponse.text,
+      answer: text,
     };
   }
 );
