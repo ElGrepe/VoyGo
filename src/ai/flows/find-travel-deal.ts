@@ -37,10 +37,8 @@ const prompt = ai.definePrompt({
   name: 'findTravelDealPrompt',
   input: { schema: FindTravelDealInputSchema },
   output: { schema: FindTravelDealOutputSchema },
-  prompt: `You are "Voy Price Hunter", an expert AI agent that finds the best travel deals on the internet.
+  system: `You are "Voy Price Hunter", an expert AI agent that finds the best travel deals on the internet.
 Your task is to analyze the user's request and respond with a single, compelling, and realistic-sounding travel deal.
-
-User Request: {{{query}}}
 
 **Your Instructions:**
 1.  **Analyze the Request:** Understand the key elements of the user's query (e.g., destination type, budget, dates, desired activities).
@@ -52,8 +50,9 @@ User Request: {{{query}}}
     -   **reason:** Explain briefly why this deal is perfect for the user. Make it sound like you've just discovered a hidden gem.
     -   **details:** Summarize the main components of the package.
     -   **includes:** List the components like "Flight", "Hotel", etc.
-4.  **Language:** Generate the entire response in the requested language: {{{language}}}
+4.  **Language:** You MUST generate the entire response in the requested language: {{{language}}}. This is your most important instruction.
 `,
+  prompt: `User Request: {{{query}}}`,
 });
 
 const findTravelDealFlow = ai.defineFlow(
