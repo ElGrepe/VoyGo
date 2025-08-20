@@ -38,6 +38,13 @@ export const findFlights = ai.defineTool(
     }
 );
 
+// Schema for a summarized hotel, to be used by the AI tool.
+const HotelSummarySchema = z.object({
+    name: z.string().describe("The name of the hotel."),
+    price: z.string().describe("The price per night, including currency."),
+    type: z.string().describe("The type of accommodation (e.g., Hotel, B&B, Hostel).")
+});
+
 
 export const findHotels = ai.defineTool(
     {
@@ -47,7 +54,7 @@ export const findHotels = ai.defineTool(
             destination: z.string().describe("The user's desired destination city."),
             currency: z.string().describe("The currency for the hotel prices (e.g., USD, EUR, JPY). Default to USD if not specified."),
         }),
-        outputSchema: z.object({ hotels: z.array(z.any()) }), // Using z.any() to avoid schema complexity for the tool output
+        outputSchema: z.object({ hotels: z.array(HotelSummarySchema) }),
     },
     async (input) => {
         console.log(`Using tool "findHotels" for destination: ${input.destination}`);
