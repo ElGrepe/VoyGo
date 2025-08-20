@@ -12,7 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { findFlights, findHotels, getPlaceDetails } from '../tools/travel-tools';
-import { Message, Part, role, toolRequest, toolResponse } from 'genkit/ai';
+import { Message, Part, role, toolRequest, toolResponse } from 'genkit';
 
 const TourGuideChatInputSchema = z.object({
   message: z.string().describe('The user\'s message or question.'),
@@ -32,8 +32,6 @@ export type TourGuideChatOutput = z.infer<typeof TourGuideChatOutputSchema>;
 export async function tourGuideChat(input: TourGuideChatInput): Promise<TourGuideChatOutput> {
   return tourGuideChatFlow(input);
 }
-
-const avoModel = ai.model('googleai/gemini-pro');
 
 const prompt = ai.definePrompt({
   name: 'tourGuideChatPrompt',
@@ -78,7 +76,7 @@ const tourGuideChatFlow = ai.defineFlow(
     ];
 
     let llmResponse = await ai.generate({
-      model: avoModel,
+      model: 'googleai/gemini-pro',
       prompt: {
         messages: messages,
         // Pass language and other params to the prompt template
@@ -111,7 +109,7 @@ const tourGuideChatFlow = ai.defineFlow(
         
       // Ask the model to continue, providing the tool's result
       llmResponse = await ai.generate({
-        model: avoModel,
+        model: 'googleai/gemini-pro',
         prompt: {
             messages: messages,
             context: { language: input.language || 'en' },
