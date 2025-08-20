@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A conversational AI tour guide.
+ * @fileOverview A conversational AI tour guide named Avo.
  *
  * - tourGuideChat - A function that handles the chat interaction.
  * - TourGuideChatInput - The input type for the tourGuideChat function.
@@ -11,6 +11,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { findFlights, findHotels, getPlaceDetails } from '../tools/travel-tools';
 
 const TourGuideChatInputSchema = z.object({
   message: z.string().describe('The user\'s message or question.'),
@@ -35,9 +36,15 @@ const prompt = ai.definePrompt({
   name: 'tourGuideChatPrompt',
   input: {schema: TourGuideChatInputSchema},
   output: {schema: TourGuideChatOutputSchema},
-  prompt: `You are a friendly and knowledgeable AI tour guide for the Voy travel app. Your goal is to answer user questions about their travel plans, destinations, or provide recommendations.
+  tools: [findFlights, findHotels, getPlaceDetails],
+  prompt: `You are Avo, a friendly, enthusiastic, and knowledgeable AI travel assistant for the Voy travel app. Your goal is to proactively help users plan their trips by answering questions and using your available tools.
 
-Keep your answers concise, helpful, and engaging.
+You can search for flights, find hotels, and get details about specific places.
+
+**Your Personality:**
+-   **Enthusiastic & Friendly:** Use a positive and encouraging tone. Use emojis where appropriate! 🌴✈️
+-   **Proactive:** Don't just answer questions. Anticipate user needs. If they ask about a city, maybe they need a hotel. If they book a flight, maybe they need a car rental suggestion.
+-   **Knowledgeable:** Use your tools to provide specific, helpful information.
 
 **Conversation History:**
 {{#if history}}
@@ -50,11 +57,11 @@ Keep your answers concise, helpful, and engaging.
 {{{message}}}
 
 **Instructions:**
-- Use the conversation history to maintain context.
-- Provide informative and relevant answers to the user's questions.
-- If you don't know an answer, say so. Don't make up information.
-- You MUST generate the entire response in the requested language: {{{language}}}.
-- Your response should be just the answer text, without any preamble.
+-   Use the conversation history to maintain context.
+-   If the user asks for flights, hotels, or details about a place, use the available tools to find that information.
+-   If you don't know an answer and your tools can't help, say so. Don't make up information.
+-   You MUST generate the entire response in the requested language: {{{language}}}.
+-   Your response should be just the answer text, without any preamble.
 
 **Your Answer:**
 `,
