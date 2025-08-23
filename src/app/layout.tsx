@@ -39,7 +39,7 @@ export default function RootLayout({
           <LanguageProvider>
             {children}
             <Toaster />
-          </Language-provider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

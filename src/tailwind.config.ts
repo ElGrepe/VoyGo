@@ -20,9 +20,9 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)"],
-        body: ["var(--font-inter)"],
-        headline: ["var(--font-poppins)"],
+        sans: ['var(--font-inter)'],
+        body: ['var(--font-inter)'],
+        headline: ['var(--font-poppins)'],
       },
       colors: {
         border: 'hsl(var(--border))',
