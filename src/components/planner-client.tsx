@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import ItineraryForm from "@/components/itinerary-form";
 import ItineraryDisplay from "@/components/itinerary-display";
@@ -13,6 +13,7 @@ import { useLanguage } from "@/context/language-context";
 import { Country } from "@/lib/countries";
 import TourGuideChat from "./tour-guide-chat";
 import Link from "next/link";
+import PriceInfoDialog from "./price-info-dialog";
 
 export default function PlannerClient() {
     const [itinerary, setItinerary] = useState<GeneratePersonalizedItineraryOutput | null>(null);
@@ -22,8 +23,19 @@ export default function PlannerClient() {
     const [hotelError, setHotelError] = useState<string | null>(null);
     const [allHotels, setAllHotels] = useState<HotelSuggestion[] | null>(null);
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const [showPriceInfo, setShowPriceInfo] = useState(false);
     
     const { language, t } = useLanguage();
+
+    useEffect(() => {
+        // In a real app, you'd check if the user has seen this before
+        // For this demo, we'll just show it on mount.
+        const timer = setTimeout(() => {
+            setShowPriceInfo(true);
+        }, 1000); // Show after 1 second
+        
+        return () => clearTimeout(timer);
+    }, []);
 
     const handleGenerate = async (data: Omit<GeneratePersonalizedItineraryInput, 'language' | 'currency'>) => {
         setIsLoading(true);
@@ -66,6 +78,7 @@ export default function PlannerClient() {
 
   return (
     <div className="relative min-h-screen font-body bg-background-light">
+      <PriceInfoDialog open={showPriceInfo} onOpenChange={setShowPriceInfo} />
       <header className="sticky top-0 z-50 w-full border-b bg-card">
             <div className="container flex h-14 items-center justify-between">
                 <Link href="/" className="mr-4 flex items-center gap-2">

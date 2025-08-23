@@ -255,6 +255,10 @@ const translations = {
     deal_finder_error_title: 'Search Error',
     deal_finder_result_title: 'I found a deal for you!',
     deal_finder_book_button: 'Book Now',
+
+    // Price Info Dialog
+    price_info_title: 'You\'ll now see a price for your trip, with all taxes and fees included.',
+    price_info_button: 'Got it',
   },
   es: {
     // VoyaiClient & Header
@@ -511,6 +515,10 @@ const translations = {
     deal_finder_error_title: 'Error de Búsqueda',
     deal_finder_result_title: '¡Encontré una oferta para ti!',
     deal_finder_book_button: 'Reservar Ahora',
+
+    // Price Info Dialog
+    price_info_title: 'Ahora verás un precio para tu viaje, con todas las tarifas incluidas.',
+    price_info_button: 'Entendido',
   },
   fr: {
     // VoyaiClient & Header
@@ -767,6 +775,10 @@ const translations = {
     deal_finder_error_title: 'Erreur de Recherche',
     deal_finder_result_title: 'J\'ai trouvé une offre pour vous !',
     deal_finder_book_button: 'Réserver Maintenant',
+
+    // Price Info Dialog
+    price_info_title: 'Vous verrez maintenant un prix pour votre voyage, avec toutes les taxes et frais inclus.',
+    price_info_button: 'Compris',
   },
   de: {
     // VoyaiClient & Header
@@ -1022,6 +1034,10 @@ const translations = {
     deal_finder_error_title: 'Suchfehler',
     deal_finder_result_title: 'Ich habe ein Angebot für Sie gefunden!',
     deal_finder_book_button: 'Jetzt buchen',
+
+    // Price Info Dialog
+    price_info_title: 'Sie sehen jetzt einen Preis für Ihre Reise, inklusive aller Steuern und Gebühren.',
+    price_info_button: 'Verstanden',
   },
 };
 
