@@ -1,15 +1,16 @@
+
 {
   "name": "VoyGo: Your AI Travel Companion",
   "short_name": "VoyGo",
   "description": "Plan your trips with personalized itineraries, find the best deals, and explore dream destinations, all with the power of AI.",
   "icons": [
     {
-      "src": "/images/VoyLogo.png",
+      "src": "/images/Voylogo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/VoyLogo.png",
+      "src": "/images/Voylogo.png",
       "sizes": "512x512",
       "type": "image/png"
     }

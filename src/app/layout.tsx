@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: 'Plan and book your next trip with ease.',
   manifest: '/manifest.json',
   icons: {
-    icon: '/images/VoyLogo.png',
+    icon: '/images/Voylogo.png',
   },
 };
 
