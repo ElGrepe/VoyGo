@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: 'VoyGo: Travel made easy',
   description: 'Plan and book your next trip with ease.',
   manifest: '/manifest.json',
+  icons: {
+    icon: '/images/VoyLogo.png',
+  },
 };
 
 export default function RootLayout({
