@@ -1,6 +1,5 @@
 
 import type {Config} from 'tailwindcss';
-import { fontFamily } from "tailwindcss/defaultTheme"
 
 const config = {
   darkMode: ['class'],
@@ -21,9 +20,9 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", ...fontFamily.sans],
-        body: ["var(--font-inter)", ...fontFamily.sans],
-        headline: ["var(--font-poppins)", ...fontFamily.sans],
+        sans: ["var(--font-inter)"],
+        body: ["var(--font-inter)"],
+        headline: ["var(--font-poppins)"],
       },
       colors: {
         border: 'hsl(var(--border))',

@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${poppins.variable} font-body antialiased`}>
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -39,7 +39,7 @@ export default function RootLayout({
           <LanguageProvider>
             {children}
             <Toaster />
-          </LanguageProvider>
+          </Language-provider>
         </ThemeProvider>
       </body>
     </html>
