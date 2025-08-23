@@ -142,7 +142,7 @@ export default function VoyaiContent() {
                         href="/planner"
                     />
                     <DestinationCard
-                        image="/images/tokyo.jpeg"
+                        image="/images/tokyo.jpg"
                         name={t('destination_tokyo_name')}
                         description={t('destination_tokyo_desc')}
                         href="/planner"
