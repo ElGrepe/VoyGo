@@ -97,7 +97,7 @@ export default function ProfileForm() {
                             <FormLabel>{t('profile_company_label')}</FormLabel>
                             <div className="relative">
                             <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ''}>
                                 <FormControl>
                                 <SelectTrigger className="pl-10">
                                     <SelectValue placeholder={t('form_company_placeholder')} />
@@ -124,7 +124,7 @@ export default function ProfileForm() {
                             <FormLabel>{t('profile_budget_label')}</FormLabel>
                             <div className="relative">
                             <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || ''}>
                                 <FormControl>
                                 <SelectTrigger className="pl-10">
                                     <SelectValue placeholder={t('form_budget_placeholder')} />
@@ -155,6 +155,7 @@ export default function ProfileForm() {
                                 placeholder={t('form_prefs_placeholder')}
                                 className="resize-y min-h-[100px] pl-10"
                                 {...field}
+                                value={field.value || ''}
                                 />
                             </FormControl>
                             </div>
@@ -175,5 +176,3 @@ export default function ProfileForm() {
     </Card>
   );
 }
-
-    
