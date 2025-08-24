@@ -1,6 +1,6 @@
 import VoyaiContent from '@/components/voyai-content';
 
-export default function Home() {
+export default function VoyaiPage() {
   return (
     <main>
       <VoyaiContent />
