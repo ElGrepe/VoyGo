@@ -5,12 +5,12 @@
   "description": "Plan your trips with personalized itineraries, find the best deals, and explore dream destinations, all with the power of AI.",
   "icons": [
     {
-      "src": "/images/Voylogo.png",
+      "src": "/images/voylogo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/Voylogo.png",
+      "src": "/images/voylogo.png",
       "sizes": "512x512",
       "type": "image/png"
     }
