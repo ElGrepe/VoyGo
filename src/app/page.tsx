@@ -1,7 +1,9 @@
+import VoyaiContent from '@/components/voyai-content';
+
 export default function Home() {
   return (
     <main>
-      <h1>VoyAI: Personalized AI Travel Agent</h1>
+      <VoyaiContent />
     </main>
   );
 }
