@@ -2,10 +2,10 @@
 # https://firebase.google.com/docs/app-hosting/configure
 
 runtime: nodejs18
+entrypoint: node server.js
 build:
   - npm install
   - npm run build
-start: npm run start
 runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
