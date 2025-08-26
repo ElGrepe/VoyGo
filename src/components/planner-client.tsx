@@ -4,7 +4,7 @@ import { useState } from 'react';
 import ItineraryForm from '@/components/itinerary-form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowUp, ArrowDown, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { ThumbsDown, ThumbsUp } from 'lucide-react';
 
 // Mock response for demonstration
 const mockItinerary = {
