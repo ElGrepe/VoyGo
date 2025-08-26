@@ -1,9 +1,7 @@
-import VoyaiContent from '@/components/voyai-content';
-
 export default function Home() {
   return (
-    <main>
-      <VoyaiContent />
+    <main style={{display:'grid',placeItems:'center',minHeight:'100vh'}}>
+      <h1>Home OK</h1>
     </main>
   );
 }
