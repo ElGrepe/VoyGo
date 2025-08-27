@@ -1,2 +1,13 @@
 /** @type {import('next').NextConfig} */
-module.exports = {};
+const nextConfig = {
+    images: {
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'picsum.photos',
+            },
+        ],
+    },
+};
+
+module.exports = nextConfig;
